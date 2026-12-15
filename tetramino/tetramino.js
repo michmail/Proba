@@ -1,9 +1,9 @@
-// tetramino.js — все полиомино 1..4 клеток (19 ориентаций) + AI, поле 9x9
+// tetramino.js — все полиомино 1..5 клеток (61 уникальная ориентация), автоочистка линий, AI
 
 const SIZE = 9;
 const BOX = 3;
 
-/* ---------- Генерация полиомино ---------- */
+/* ---------- Генерация полиомино 1..5 клеток с поворотами и отражениями ---------- */
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
@@ -13,20 +13,29 @@ function normalize(shape) {
 function rotate90(shape) {
   return normalize(shape.map(([r, c]) => [c, -r]));
 }
+function mirror(shape) {
+  return normalize(shape.map(([r, c]) => [r, -c]));
+}
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
 }
-function uniqueOrientations(shape) {
+function allOrientations(shape) {
   const out = [];
+  const seen = new Set();
+  const add = (s) => {
+    const k = keyOf(s);
+    if (!seen.has(k)) { seen.add(k); out.push(s); }
+  };
   let cur = normalize(shape);
   for (let i = 0; i < 4; i++) {
-    const k = keyOf(cur);
-    if (!out.some(v => keyOf(v) === k)) out.push(cur);
+    add(cur);
+    add(mirror(cur));
     cur = rotate90(cur);
   }
   return out;
 }
-function generatePolyominoes(maxCells = 4) {
+function generatePolyominoes(maxCells = 5) {
+  // базовые (свободные) полиомино без повторов по форме
   let shapes = [[[0, 0]]];
   const bySize = { 1: shapes };
   for (let n = 2; n <= maxCells; n++) {
@@ -45,19 +54,21 @@ function generatePolyominoes(maxCells = 4) {
     shapes = Array.from(set.values());
     bySize[n] = shapes;
   }
+  // собираем все уникальные ориентации (повороты + отражения)
   const all = [];
+  const seen = new Set();
   for (let n = 1; n <= maxCells; n++) {
     for (const base of bySize[n]) {
-      for (const orient of uniqueOrientations(base)) {
+      for (const orient of allOrientations(base)) {
         const k = keyOf(orient);
-        if (!all.some(o => keyOf(o) === k)) all.push(orient);
+        if (!seen.has(k)) { seen.add(k); all.push(orient); }
       }
     }
   }
   return all;
 }
 
-const ALL_SHAPES = generatePolyominoes(4);
+const ALL_SHAPES = generatePolyominoes(5); // 61 уникальная фигура
 const SHAPE_KEYS = ALL_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
@@ -95,7 +106,7 @@ const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
-/* ---------- Утилиты ---------- */
+/* ---------- Утилиты поля ---------- */
 function canPlace(shape, r0, c0) {
   return shape.every(([r, c]) => {
     const rr = r0 + r, cc = c0 + c;
@@ -107,13 +118,71 @@ function place(shape, r0, c0, val = 1) {
 }
 function variants(shape) {
   const out = [];
+  const seen = new Set();
   let cur = normalize(shape);
   for (let i = 0; i < 4; i++) {
     const k = keyOf(cur);
-    if (!out.some(v => keyOf(v) === k)) out.push(cur);
+    if (!seen.has(k)) { seen.add(k); out.push(cur); }
     cur = rotate90(cur);
   }
   return out;
+}
+
+/* ---------- Автоочистка собранных линий ---------- */
+function clearCompletedLines() {
+  const toClear = new Set();
+
+  // строки
+  for (let r = 0; r < SIZE; r++) {
+    if (board[r].every(v => v)) {
+      for (let c = 0; c < SIZE; c++) toClear.add(r * SIZE + c);
+    }
+  }
+  // столбцы
+  for (let c = 0; c < SIZE; c++) {
+    let full = true;
+    for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
+    if (full) for (let r = 0; r < SIZE; r++) toClear.add(r * SIZE + c);
+  }
+  // квадраты 3x3
+  for (let br = 0; br < SIZE; br += BOX) {
+    for (let bc = 0; bc < SIZE; bc += BOX) {
+      let full = true;
+      for (let r = 0; r < BOX && full; r++) {
+        for (let c = 0; c < BOX; c++) {
+          if (!board[br + r][bc + c]) { full = false; break; }
+        }
+      }
+      if (full) {
+        for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) toClear.add((br + r) * SIZE + (bc + c));
+      }
+    }
+  }
+
+  if (toClear.size === 0) return 0;
+
+  // количество линий для очков (до очистки)
+  let lines = 0;
+  for (let r = 0; r < SIZE; r++) if (board[r].every(v => v)) lines++;
+  for (let c = 0; c < SIZE; c++) {
+    let full = true;
+    for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
+    if (full) lines++;
+  }
+  for (let br = 0; br < SIZE; br += BOX) {
+    for (let bc = 0; bc < SIZE; bc += BOX) {
+      let full = true;
+      for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) if (!board[br + r][bc + c]) { full = false; break; }
+      if (full) lines++;
+    }
+  }
+
+  toClear.forEach(idx => {
+    const r = Math.floor(idx / SIZE), c = idx % SIZE;
+    board[r][c] = 0;
+  });
+
+  return lines * 9;
 }
 
 /* ---------- Рендер ---------- */
@@ -229,9 +298,10 @@ async function runAI() {
     history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
 
     place(mv.v, mv.r, mv.c, 1);
+    const gained = clearCompletedLines();
+    score += gained;
     deck[idx] = null;
     moves++;
-    score = countScore();
     renderBoard();
     renderDeck();
 
@@ -296,7 +366,7 @@ function makeShapePreview(key) {
   const shape = normalize(SHAPES[key]);
   const maxR = Math.max(...shape.map(p => p[0]));
   const maxC = Math.max(...shape.map(p => p[1]));
-  const size = Math.max(4, maxR + 1, maxC + 1);
+  const size = Math.max(5, maxR + 1, maxC + 1);
   const grid = Array.from({length: size}, () => Array(size).fill(0));
   shape.forEach(([r, c]) => { grid[r][c] = 1; });
 
@@ -389,7 +459,7 @@ function init() {
       if (idx < 0) return;
       const r = Math.floor(idx / SIZE), c = idx % SIZE;
       board[r][c] = board[r][c] ? 0 : 1;
-      score = countScore();
+      clearCompletedLines();
       renderBoard();
     });
   }
