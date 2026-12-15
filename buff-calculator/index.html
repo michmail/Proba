@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калькулятор войск Ant Legion — расчёт ресурсов и ускорений</title>
+<meta name="description" content="Калькулятор постройки войск Ant Legion: сколько юнитов, ресурсов и времени нужно для бафа на пне. Эффективность тиров, потери для бафа, восстановление войск и компоненты скорпиона.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Калькулятор войск Ant Legion — Ant Legion Helper">
+<meta property="og:description" content="Рассчитайте ресурсы и ускорения для постройки войск и закрытия бафа на пне.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Ant Legion Helper">
+<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ant Helper">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<script>
+  (function () {
+    var r = document.documentElement; r.classList.add('js');
+    try { var t = localStorage.getItem('alh-theme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="buff.css">
+<script src="../site-config.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">К содержимому</a>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-in">
+      <a class="brand" href="../" aria-label="Ant Legion Helper — на главную">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li class="has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="toolsMenu" data-menu>
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты
+            <svg class="i chev" aria-hidden="true"><use href="../icons.svg#i-chevron"/></svg>
+          </button>
+          <ul class="menu" id="toolsMenu">
+            <li><a href="./" aria-current="page"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Калькулятор постройки войск</span><span class="badge badge-test">BETA</span></a></li>
+            <li><a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a></li>
+            <li><a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a></li>
+            <li><a href="../flower-board/"><span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flower"/></svg></span><span>Цветочная Доска</span></a></li>
+            <li><a href="../legacy/"><span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg></span><span>Наследия Ant Legion</span></a></li>
+            <li><a href="../adventures/"><span class="hex hex--violet"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span><span>AI-помощник Приключений</span><span class="badge badge-test">BETA</span></a></li>
+            <li><a href="../sortirovka/"><span class="hex hex--sky"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg></span><span>Сортировка Колб</span><span class="badge badge-dev">DEV</span></a></li>
+            <li><a href="../hex/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg></span><span>Уничтожение блоков</span><span class="badge badge-dev">DEV</span></a></li>
+            <li><a href="../amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="../#support"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>Поддержать</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+      </button>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="i i-open" aria-hidden="true"><use href="../icons.svg#i-menu"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Главное меню">
+      <ul>
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mobileSub" data-sub style="width:100%">
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты
+            <svg class="i chev" aria-hidden="true" style="margin-left:auto"><use href="../icons.svg#i-chevron"/></svg>
+          </button>
+          <div class="sub" id="mobileSub">
+            <a href="./" aria-current="page"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Калькулятор постройки войск</span><span class="badge badge-test">BETA</span></a>
+            <a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a>
+            <a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a>
+            <a href="../flower-board/"><span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flower"/></svg></span><span>Цветочная Доска</span></a>
+            <a href="../legacy/"><span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg></span><span>Наследия Ant Legion</span></a>
+            <a href="../adventures/"><span class="hex hex--violet"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span><span>AI-помощник Приключений</span><span class="badge badge-test">BETA</span></a>
+            <a href="../sortirovka/"><span class="hex hex--sky"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg></span><span>Сортировка Колб</span><span class="badge badge-dev">DEV</span></a>
+            <a href="../hex/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg></span><span>Уничтожение блоков</span><span class="badge badge-dev">DEV</span></a>
+            <a href="../amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="../#support"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>Поддержать</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container tool-page">
+
+  <nav class="crumbs" aria-label="Вы здесь">
+    <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Калькулятор постройки войск</span>
+  </nav>
+
+  <header class="tool-head">
+    <span class="hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span>
+    <div>
+      <h1>Калькулятор постройки войск <span class="badge badge-test">BETA</span></h1>
+      <p>Прокачивайте войска без лишних трат: калькулятор покажет ресурсы и ускорения для закрытия бафа на пне.</p>
+    </div>
+  </header>
+
+  <div class="buff-toolbar" role="toolbar" aria-label="Дополнительные расчёты">
+    <button class="btn btn-sm btn-ghost" type="button" id="openInstructionModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>Инструкция</button>
+    <button class="btn btn-sm btn-leaf" type="button" id="openLossModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg>Потери для бафа</button>
+    <button class="btn btn-sm btn-leaf" type="button" id="openRecoveryModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg>Восстановление войск</button>
+    <button class="btn btn-sm btn-leaf" type="button" id="openScorpionModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-scorpion"/></svg>Компоненты скорпиона</button>
+    <button class="btn btn-sm btn-ghost" type="button" id="resetSettingsBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-reset"/></svg>Сбросить настройки</button>
+  </div>
+
+  <div class="buff-layout">
+
+    <!-- ========== ПАРАМЕТРЫ ========== -->
+    <section class="card panel buff-params" aria-labelledby="paramsTitle">
+      <h2 class="panel-title" id="paramsTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg></span>Параметры</h2>
+
+      <div class="buff-control">
+        <label class="buff-label" for="troopType">Тип войск</label>
+        <select class="select form-select select-field" id="troopType">
+          <option value="fighter" selected>Боец</option>
+          <option value="archer">Стрелок</option>
+          <option value="scout">Разведчик</option>
+          <option value="carrier">Носильщик</option>
+        </select>
+      </div>
+
+      <div class="buff-control">
+        <span class="buff-label" id="modeLabel">Режим расчёта</span>
+        <div class="buff-mode-switcher" role="group" aria-labelledby="modeLabel">
+          <button class="buff-mode-btn active" type="button" data-mode="time"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-clock"/></svg>По времени</button>
+          <button class="buff-mode-btn" type="button" data-mode="buff"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>По бафу</button>
+        </div>
+      </div>
+
+      <div class="buff-control" id="timeModeRow">
+        <label class="buff-label" for="speedupHours">Ускорения (часов)</label>
+        <input class="input form-control input-field" type="number" id="speedupHours" value="24" min="0" step="any" inputmode="decimal">
+        <span class="buff-hint">Сколько часов ускорений вы готовы потратить на строительство</span>
+      </div>
+
+      <div class="buff-control" id="buffModeRow" style="display:none">
+        <label class="buff-label" for="powerBuff"><span id="targetLabel">Баф мощи</span></label>
+        <input class="input form-control input-field" type="number" id="powerBuff" value="15000000" min="0" step="any" inputmode="numeric">
+        <span class="buff-hint">Сколько мощи нужно набрать для закрытия бафа</span>
+      </div>
+
+      <div class="buff-control">
+        <span class="buff-label" id="tierLabel">Уровень (Тир)</span>
+        <div class="buff-tier-buttons" id="tierButtons" role="group" aria-labelledby="tierLabel"></div>
+        <span class="buff-hint">Значок рядом с тиром — эффективность: ★ ✓ ! ×. Наведите курсор, чтобы увидеть мощь и ММ.</span>
+      </div>
+
+      <div class="buff-control">
+        <label class="buff-label" for="buildTime">Время строительства (сек/юнит)</label>
+        <input class="input form-control input-field" type="number" id="buildTime" value="30" min="0" step="any" inputmode="decimal">
+      </div>
+
+      <div class="buff-control">
+        <span class="buff-label" id="resLabel">Стоимость одного юнита</span>
+        <div class="buff-resources-grid" role="group" aria-labelledby="resLabel">
+          <div class="buff-resource-item"><label class="buff-resource-label" for="foodCost"><span class="res-dot res-food"></span>Пища</label><input class="input form-control input-field" type="number" id="foodCost" value="100" min="0" step="any" inputmode="decimal"></div>
+          <div class="buff-resource-item"><label class="buff-resource-label" for="leavesCost"><span class="res-dot res-leaves"></span>Листья</label><input class="input form-control input-field" type="number" id="leavesCost" value="50" min="0" step="any" inputmode="decimal"></div>
+          <div class="buff-resource-item"><label class="buff-resource-label" for="waterCost"><span class="res-dot res-water"></span>Вода</label><input class="input form-control input-field" type="number" id="waterCost" value="30" min="0" step="any" inputmode="decimal"></div>
+          <div class="buff-resource-item"><label class="buff-resource-label" for="mushroomsCost"><span class="res-dot res-mush"></span>Грибы</label><input class="input form-control input-field" type="number" id="mushroomsCost" value="20" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-block" type="button" id="calculateBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg>Рассчитать строительство</button>
+    </section>
+
+    <!-- ========== РЕЗУЛЬТАТ ========== -->
+    <aside class="card panel buff-results" aria-labelledby="modeTitle" aria-live="polite">
+      <div class="buff-results-head">
+        <span class="buff-results-kicker">Результат</span>
+        <h2 id="modeTitle">По времени: <span id="modeValue">24</span>ч</h2>
+      </div>
+
+      <div class="tool-stats">
+        <div class="tool-stat"><span class="tool-stat-label">Юнитов</span><span class="tool-stat-value" id="totalUnits">0</span></div>
+        <div class="tool-stat"><span class="tool-stat-label">Мощь</span><span class="tool-stat-value" id="totalPower">0</span></div>
+        <div class="tool-stat"><span class="tool-stat-label">Часов</span><span class="tool-stat-value" id="totalTime">0</span></div>
+        <div class="tool-stat"><span class="tool-stat-label">Дней</span><span class="tool-stat-value" id="totalDays">0</span></div>
+      </div>
+
+      <div class="buff-result-block">
+        <h3 class="buff-result-title"><span class="res-dot res-food"></span>Ресурсы</h3>
+        <div class="buff-result-item"><span class="buff-result-label">Пища</span><span class="buff-result-value" id="totalFood">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Листья</span><span class="buff-result-value" id="totalLeaves">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Вода</span><span class="buff-result-value" id="totalWater">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Грибы</span><span class="buff-result-value" id="totalMushrooms">0</span></div>
+      </div>
+
+      <div class="buff-result-block">
+        <h3 class="buff-result-title"><span class="res-dot res-time"></span>Время строительства</h3>
+        <div class="buff-result-item"><span class="buff-result-label">На один юнит</span><span class="buff-result-value" id="timePerUnit">0 сек</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Всего секунд</span><span class="buff-result-value" id="totalSeconds">0 сек</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Часов</span><span class="buff-result-value" id="timeHours">0 ч</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Дней</span><span class="buff-result-value" id="timeDays">0 д</span></div>
+      </div>
+
+      <div class="buff-result-block">
+        <h3 class="buff-result-title"><span class="res-dot res-power"></span>Мощь и эффективность</h3>
+        <div class="buff-result-item"><span class="buff-result-label">Мощь за юнит</span><span class="buff-result-value" id="powerPerUnit">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">ММ за юнит</span><span class="buff-result-value" id="mmPerUnit">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Коэффициент эффективности</span><span class="buff-result-value" id="efficiency">0.00</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Целевая мощь</span><span class="buff-result-value" id="buffPower">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Всего мощи</span><span class="buff-result-value" id="finalPower">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Юнитов для цели</span><span class="buff-result-value" id="unitsForBuff">0</span></div>
+      </div>
+    </aside>
+
+    <!-- ========== ЭФФЕКТИВНОСТЬ ========== -->
+    <section class="card panel buff-effcard" aria-labelledby="effTitle">
+      <h2 class="panel-title" id="effTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span>Эффективность тиров (ММ / Мощь)</h2>
+      <p class="panel-lede">Чем выше коэффициент, тем больше ММ даёт каждая единица мощи. Значки: <b>★</b> — от 2.1, <b>✓</b> — от 2.0, <b>!</b> — от 1.8, <b>×</b> — ниже.</p>
+      <div class="buff-efficiency-grid">
+        <div class="buff-eff-group is-high"><span class="buff-eff-sym" aria-hidden="true">★</span><div class="buff-eff-body"><div class="buff-eff-name">Самые выгодные <span class="buff-eff-range">(от 2.1)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т7 · 2.20</span><span class="buff-eff-chip">Т8 · 2.12</span></div></div></div>
+        <div class="buff-eff-group is-medium"><span class="buff-eff-sym" aria-hidden="true">✓</span><div class="buff-eff-body"><div class="buff-eff-name">Выгодные <span class="buff-eff-range">(от 2.0)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т5 · 2.00</span><span class="buff-eff-chip">Т6 · 2.00</span></div></div></div>
+        <div class="buff-eff-group is-low"><span class="buff-eff-sym" aria-hidden="true">!</span><div class="buff-eff-body"><div class="buff-eff-name">Средние <span class="buff-eff-range">(от 1.8)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т9 · 1.89</span><span class="buff-eff-chip">Т3 · 1.88</span><span class="buff-eff-chip">Т4 · 1.83</span><span class="buff-eff-chip">Т10 · 1.83</span></div></div></div>
+        <div class="buff-eff-group is-vlow"><span class="buff-eff-sym" aria-hidden="true">×</span><div class="buff-eff-body"><div class="buff-eff-name">Менее выгодные <span class="buff-eff-range">(ниже 1.8)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т2 · 1.67</span><span class="buff-eff-chip">Т11 · 1.56</span><span class="buff-eff-chip">Т12 · 1.50</span><span class="buff-eff-chip">Т13 · 1.28</span><span class="buff-eff-chip">Т1 · 1.25</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- ========== СТРАТЕГИЯ ========== -->
+    <section class="card panel buff-stratcard" aria-labelledby="stratTitle">
+      <h2 class="panel-title" id="stratTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span>Стратегия по Т7</h2>
+      <p class="panel-lede">Т7 — самый выгодный тир по эффективности (2.20 ММ на единицу мощи). Есть два способа им распорядиться:</p>
+      <div class="buff-strategy-grid">
+        <div class="buff-strategy-item"><span class="buff-strategy-num">1</span><div><div class="buff-strategy-title">Перетренировка на ивентах</div><p>Перетренировывайте Т7 в ивентах, где засчитываются только ускорения.</p></div></div>
+        <div class="buff-strategy-item"><span class="buff-strategy-num">2</span><div><div class="buff-strategy-title">Копить и отправлять на баф</div><p>Накапливайте Т7 и отправляйте их на баф, когда лазареты заполнены.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== ЧАСТЫЕ ВОПРОСЫ ========== -->
+  <section class="buff-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Частые вопросы</h2>
+    <details class="faq-item"><summary>Как работают два режима расчёта?</summary>
+      <p><b>По времени</b>: вы указываете часы ускорений, калькулятор делит их на время строительства одного юнита (округляя вниз) и показывает, сколько юнитов, ресурсов и мощи это даст.<br>
+      <b>По бафу</b>: вы указываете нужную мощь, калькулятор делит её на мощь юнита выбранного тира (округляя вверх) и показывает, сколько юнитов, ресурсов и времени понадобится.</p></details>
+    <details class="faq-item"><summary>Что такое эффективность и значки ★ ✓ ! ×?</summary>
+      <p>Эффективность — это ММ одного юнита, делённые на его мощь. Чем она выше, тем выгоднее тир: ★ — от 2.1, ✓ — от 2.0, ! — от 1.8, × — ниже 1.8. Мощь и ММ конкретного тира видны во всплывающей подсказке на кнопке тира.</p></details>
+    <details class="faq-item"><summary>Откуда брать стоимость и время строительства?</summary>
+      <p>Из игры: откройте строительство нужного тира и перепишите стоимость одного юнита в четырёх ресурсах и время в секундах. Ресурсы можно оставить нулями, если важны только время и мощь.</p></details>
+    <details class="faq-item"><summary>Сохраняются ли мои настройки?</summary>
+      <p>Да, все значения автоматически сохраняются в этом браузере и возвращаются при следующем заходе. Кнопка «Сбросить настройки» вверху страницы очищает всё сохранённое.</p></details>
+    <details class="faq-item"><summary>Для чего окна «Потери для бафа», «Восстановление войск» и «Компоненты скорпиона»?</summary>
+      <p><b>Потери для бафа</b> показывают, сколько мощи и ММ даст потеря войск выбранного тира при заданном свободном месте в Пещере. <b>Восстановление войск</b> считает секреции, время и алмазы для лечения войск. <b>Компоненты скорпиона</b> считают, сколько зелёных компонентов нужно, чтобы поднять скорпиона до нужного уровня.</p></details>
+  </section>
+
+  <section class="buff-support" aria-label="Связь">
+    <p>Нашли ошибку или есть идея, как улучшить калькулятор?</p>
+    <div class="buff-support-buttons">
+      <a class="btn btn-sm btn-leaf" data-link="vk" data-label-on="Написать в чат" aria-disabled="true" role="link"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg><span data-label>Чат — скоро</span></a>
+      <a class="btn btn-sm btn-ghost" aria-disabled="true" role="link"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>Поддержать — скоро</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="walkers" aria-hidden="true">
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+  </div>
+  <div class="container">
+    <div class="footer-grid">
+      <a class="brand" href="../">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+      <div class="footer-love"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>С любовью к стратегиям и муравьям</div>
+      <div class="footer-copy">
+        ANT LEGION HELPER 2025–2026
+        <span data-link-wrap="vk" hidden> · <a href="../#community" data-link="vk">Сообщество ВК</a></span>
+      </div>
+    </div>
+    <p class="footer-note">Неофициальный сайт для игроков. Не связан с разработчиками игры Ant Legion.</p>
+  </div>
+</footer>
+
+<!-- ============ ОКНА ============ -->
+
+<!-- Инструкция -->
+<div class="modal" id="instructionModal" tabindex="-1" aria-hidden="true" aria-labelledby="instructionTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="instructionTitle">Как пользоваться калькулятором</h2>
+      <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body buff-instruction-content">
+      <section class="buff-instruction-section"><h3>Режим «По времени»</h3>
+        <p>Введите, сколько часов ускорений у вас есть, и время строительства одного юнита. Калькулятор покажет, сколько юнитов вы успеете построить, сколько на это уйдёт ресурсов и какую мощь они дадут.</p></section>
+      <section class="buff-instruction-section"><h3>Режим «По бафу»</h3>
+        <p>Введите мощь, которую нужно набрать для бафа. Калькулятор покажет, сколько юнитов выбранного тира для этого нужно, а также время и ресурсы на их постройку.</p></section>
+      <section class="buff-instruction-section"><h3>Тиры и значки эффективности</h3>
+        <div class="buff-instruction-item"><span class="buff-instruction-icon">★</span><span class="buff-instruction-text">Самые выгодные тиры — эффективность от 2.1</span></div>
+        <div class="buff-instruction-item"><span class="buff-instruction-icon">✓</span><span class="buff-instruction-text">Выгодные — от 2.0</span></div>
+        <div class="buff-instruction-item"><span class="buff-instruction-icon">!</span><span class="buff-instruction-text">Средние — от 1.8</span></div>
+        <div class="buff-instruction-item"><span class="buff-instruction-icon">×</span><span class="buff-instruction-text">Наименее выгодные — ниже 1.8</span></div></section>
+      <section class="buff-instruction-section"><h3>Ресурсы</h3>
+        <p>В поля «Пища», «Листья», «Вода» и «Грибы» впишите стоимость <b>одного</b> юнита из игры. Если ресурсы не важны, оставьте нули.</p></section>
+      <section class="buff-instruction-section"><h3>Настройки</h3>
+        <p>Все значения сохраняются автоматически в вашем браузере. Кнопка «Сбросить настройки» в верхней панели возвращает всё к начальным значениям.</p></section>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm" type="button" data-bs-dismiss="modal">Понятно</button></div>
+  </div></div>
+</div>
+
+<!-- Потери для бафа -->
+<div class="modal" id="lossModal" tabindex="-1" aria-hidden="true" aria-labelledby="lossTitle">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="lossTitle">Потери для бафа</h2>
+      <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <p class="buff-modal-intro">Сколько войск можно потерять и сколько мощи и ММ это даст.</p>
+      <div class="buff-control"><span class="buff-label" id="lossTierLabel">Тир войск</span>
+        <div class="buff-tier-buttons" id="lossTierButtons" role="group" aria-labelledby="lossTierLabel"></div></div>
+      <div class="buff-control"><label class="buff-label" for="caveCapacity">Свободное место в Пещере</label>
+        <input class="input form-control input-field" type="number" id="caveCapacity" value="1000000" min="0" step="1" inputmode="numeric"></div>
+      <div class="buff-result-block" id="lossResult">
+        <div class="buff-result-item"><span class="buff-result-label">Можно потерять</span><span class="buff-result-value" id="lossUnits">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Мощь за юнит</span><span class="buff-result-value" id="lossPowerPerUnit">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">ММ за юнит</span><span class="buff-result-value" id="lossMM">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Эффективность</span><span class="buff-result-value" id="lossEfficiency">0.00</span></div>
+        <div class="buff-result-item buff-total-power"><span class="buff-result-label">Всего мощи</span><span class="buff-result-value" id="lossTotalPower">0</span></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm btn-ghost" type="button" data-bs-dismiss="modal">Закрыть</button><button class="btn btn-sm" type="button" id="calculateLossBtn">Рассчитать</button></div>
+  </div></div>
+</div>
+
+<!-- Восстановление войск -->
+<div class="modal" id="recoveryModal" tabindex="-1" aria-hidden="true" aria-labelledby="recoveryTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="recoveryTitle">Восстановление войск</h2>
+      <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <p class="buff-modal-intro">Сколько секреций, времени и алмазов нужно, чтобы восстановить войска.</p>
+      <div class="buff-control"><label class="buff-label" for="condensationRate">Конденсация (секр/час)</label>
+        <input class="input form-control input-field" type="number" id="condensationRate" value="7500" min="0" step="1" inputmode="numeric"></div>
+      <div class="buff-control buff-daily-quests">
+        <label class="buff-label" for="dailyQuestsPoints">Ежедневные секреции</label>
+        <div class="buff-daily-quests-row">
+          <input class="input form-control input-field" type="number" id="dailyQuestsPoints" value="195" min="0" max="195" step="1" inputmode="numeric">
+          <span class="buff-daily-quests-meta">очков (макс. 195)</span>
+          <span class="buff-daily-quests-total">= <b id="dailyQuestsTotal">195K</b> секр/день</span>
+        </div>
+        <div class="buff-points-controls" role="group" aria-label="Быстрый выбор очков">
+          <button class="buff-points-btn" type="button" data-value="0">0</button>
+          <button class="buff-points-btn" type="button" data-value="50">50</button>
+          <button class="buff-points-btn" type="button" data-value="100">100</button>
+          <button class="buff-points-btn" type="button" data-value="150">150</button>
+          <button class="buff-points-btn" type="button" data-value="195">Макс</button>
+        </div>
+        <span class="buff-daily-quests-hint">1 очко = 1000 секреций, максимум 195 000 в сутки</span>
+      </div>
+      <div class="buff-control"><span class="buff-label">Список войск</span>
+        <div class="buff-troop-list" id="troopList"><p class="buff-troop-empty">Добавьте войска для восстановления</p></div>
+        <button class="btn btn-sm btn-ghost" type="button" id="addTroopBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg>Добавить войска</button></div>
+      <div class="buff-result-block" id="recoveryResult" style="display:none">
+        <div class="buff-result-item"><span class="buff-result-label">Всего секреций</span><span class="buff-result-value" id="totalSecretion">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Ежедневные секреции</span><span class="buff-result-value" id="dailySecretion">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Требуется часов</span><span class="buff-result-value" id="recoveryHours">0</span></div>
+        <div class="buff-result-item"><span class="buff-result-label">Требуется дней</span><span class="buff-result-value" id="recoveryDays">0</span></div>
+        <div class="buff-result-item buff-total-power"><span class="buff-result-label">Нужно алмазов</span><span class="buff-result-value" id="totalDiamonds">0</span></div>
+      </div>
+      <div class="buff-diamond-info" id="diamondInfo" style="display:none">
+        <div class="buff-label">Ставки алмазов</div>
+        <div id="diamondRatesList"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm btn-ghost" type="button" data-bs-dismiss="modal">Закрыть</button><button class="btn btn-sm" type="button" id="calculateRecoveryBtn">Рассчитать восстановление</button></div>
+  </div></div>
+</div>
+
+<!-- Добавить войска -->
+<div class="modal" id="troopModal" tabindex="-1" aria-hidden="true" aria-labelledby="troopTitle">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="troopTitle">Добавить войска</h2>
+      <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <div class="buff-control"><span class="buff-label" id="modalTierLabel">Тир войск</span>
+        <div class="buff-tier-buttons" id="modalTierButtons" role="group" aria-labelledby="modalTierLabel"></div></div>
+      <div class="buff-control"><label class="buff-label" for="troopCount">Количество войска</label>
+        <input class="input form-control input-field" type="number" id="troopCount" value="1000" min="1" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm btn-ghost" type="button" data-bs-dismiss="modal">Отмена</button><button class="btn btn-sm" type="button" id="saveTroop">Добавить</button></div>
+  </div></div>
+</div>
+
+<!-- Компоненты скорпиона -->
+<div class="modal" id="scorpionModal" tabindex="-1" aria-hidden="true" aria-labelledby="scorpionTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><div style="flex:1;min-width:0"><h2 class="modal-title" id="scorpionTitle">Компоненты скорпиона</h2><p class="buff-scorpion-sub">Расчёт необходимых компонентов для улучшения скорпиона до нужного уровня</p></div>
+      <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <div class="buff-levels-container">
+        <div class="buff-level-selector"><span class="buff-label">Текущий уровень:</span><div class="buff-level-buttons" id="currentLevelButtons"></div><div class="buff-level-display" id="currentLevelDisplay"></div></div>
+        <div class="buff-level-arrow" aria-hidden="true"><svg class="i"><use href="../icons.svg#i-arrow"/></svg></div>
+        <div class="buff-level-selector"><span class="buff-label">Целевой уровень:</span><div class="buff-level-buttons" id="targetLevelButtons"></div><div class="buff-level-display" id="targetLevelDisplay"></div></div>
+      </div>
+      <div class="buff-level-summary">
+        <span>Уровней для улучшения: <b id="levelsCount">1</b></span>
+        <span>Компонентов нужно: <b id="componentsCount">3</b></span>
+        <span>Макс. уровень компонента: <b id="maxComponentLevel">1</b></span>
+      </div>
+
+      <div class="buff-scorpion-section">
+        <div class="buff-scorpion-section-title">Ваши компоненты</div>
+        <div class="buff-components-quick-actions">
+          <button class="btn btn-sm btn-leaf" type="button" id="addGreen100Btn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg>+100 зелёных</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="clearComponentsBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-trash"/></svg>Очистить</button>
+          <div class="buff-components-total">Всего: <b id="componentsTotalCount">0</b> компонентов (<b id="componentsTotalGreen">0</b> зелёных)</div>
+        </div>
+        <div id="componentsContainer"></div>
+      </div>
+
+      <div class="buff-scorpion-results hidden" id="scorpionResults">
+        <div class="buff-results-header"><div class="buff-upgrade-path" id="upgradePath"></div><div class="buff-total-green-needed" id="totalGreenNeeded"></div></div>
+        <div class="buff-scorpion-section-title">Необходимые компоненты:</div>
+        <div class="buff-components-needed" id="componentsNeededList"></div>
+        <div class="buff-scorpion-section-title">Расчёт в зелёных компонентах:</div>
+        <div class="buff-green-calculation" id="greenCalculation"></div>
+        <div class="buff-final-message" id="finalMessage"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm btn-ghost" type="button" id="resetScorpionBtn">Сбросить</button><button class="btn btn-sm" type="button" id="calculateScorpionBtn">Рассчитать</button></div>
+  </div></div>
+</div>
+
+<div class="pwa-bar" id="pwaBar" role="dialog" aria-label="Установка приложения" hidden></div>
+
+<script src="../alh.js"></script>
+<script src="../alh-modal.js"></script>
+<script src="buff.js"></script>
+<script src="../pwa-install.js"></script>
+</body>
+</html>
