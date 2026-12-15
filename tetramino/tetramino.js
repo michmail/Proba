@@ -1,20 +1,71 @@
-// tetramino.js — восстановленная логика под разметку ant.foxsash.com/tetramino
-// Поле 9x9, 3 слота фигур, AI-размещение, очки +9 за строку/столбец/квадрат 3x3.
+// tetramino.js — полиомино (1–4 клетки) + AI, поле 9x9, 3 слота, очки +9
 
 const SIZE = 9;
 const BOX = 3;
 
-const SHAPES = {
-  I: [[0,0],[0,1],[0,2],[0,3]],
-  O: [[0,0],[0,1],[1,0],[1,1]],
-  T: [[0,0],[0,1],[0,2],[1,1]],
-  L: [[0,0],[1,0],[2,0],[2,1]],
-  J: [[0,1],[1,1],[2,1],[2,0]],
-  S: [[0,1],[0,2],[1,0],[1,1]],
-  Z: [[0,0],[0,1],[1,1],[1,2]],
-};
-const SHAPE_KEYS = Object.keys(SHAPES);
+/* ---------- Генерация всех уникальных полиомино 1..4 клеток ---------- */
+function normalize(shape) {
+  const minR = Math.min(...shape.map(p => p[0]));
+  const minC = Math.min(...shape.map(p => p[1]));
+  return shape.map(([r, c]) => [r - minR, c - minC])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+function rotate90(shape) {
+  return normalize(shape.map(([r, c]) => [c, -r]));
+}
+function keyOf(shape) {
+  return shape.map(p => p.join(',')).join(';');
+}
+function uniqueOrientations(shape) {
+  const out = [];
+  let cur = normalize(shape);
+  for (let i = 0; i < 4; i++) {
+    const k = keyOf(cur);
+    if (!out.some(v => keyOf(v) === k)) out.push(cur);
+    cur = rotate90(cur);
+  }
+  return out;
+}
+function generatePolyominoes(maxCells = 4) {
+  // стартуем с мономино
+  let shapes = [[[0, 0]]];
+  const bySize = {1: shapes};
+  for (let n = 2; n <= maxCells; n++) {
+    const set = new Map();
+    for (const s of shapes) {
+      for (const [r, c] of s) {
+        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (s.some(([sr, sc]) => sr === nr && sc === nc)) continue;
+          const cand = normalize([...s, [nr, nc]]);
+          const k = keyOf(cand);
+          if (!set.has(k)) set.set(k, cand);
+        }
+      }
+    }
+    shapes = Array.from(set.values());
+    bySize[n] = shapes;
+  }
+  // собираем все ориентации (повороты) для каждой формы
+  const all = [];
+  for (let n = 1; n <= maxCells; n++) {
+    for (const base of bySize[n]) {
+      for (const orient of uniqueOrientations(base)) {
+        const k = keyOf(orient);
+        if (!all.some(o => keyOf(o) === k)) all.push(orient);
+      }
+    }
+  }
+  return all;
+}
 
+/* ---------- Каталог фигур ---------- */
+const ALL_SHAPES = generatePolyominoes(4); // 1 + 1 + 2 + 5 свободных + повороты => 19 ориентаций
+const SHAPE_KEYS = ALL_SHAPES.map((s, i) => `P${i}`);
+const SHAPES = {};
+ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
+
+/* ---------- Состояние ---------- */
 let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
 let score = 0;
 let moves = 0;
@@ -47,27 +98,7 @@ const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
-function rotate(shape) {
-  const pts = shape.map(([r, c]) => [c, -r]);
-  const minR = Math.min(...pts.map(p => p[0]));
-  const minC = Math.min(...pts.map(p => p[1]));
-  return pts.map(([r, c]) => [r - minR, c - minC]);
-}
-function normalize(shape) {
-  const minR = Math.min(...shape.map(p => p[0]));
-  const minC = Math.min(...shape.map(p => p[1]));
-  return shape.map(([r, c]) => [r - minR, c - minC]);
-}
-function variants(shape) {
-  const out = [];
-  let cur = normalize(shape);
-  for (let i = 0; i < 4; i++) {
-    const key = JSON.stringify(cur);
-    if (!out.some(v => JSON.stringify(v) === key)) out.push(cur);
-    cur = rotate(cur);
-  }
-  return out;
-}
+/* ---------- Утилиты ---------- */
 function canPlace(shape, r0, c0) {
   return shape.every(([r, c]) => {
     const rr = r0 + r, cc = c0 + c;
@@ -77,7 +108,18 @@ function canPlace(shape, r0, c0) {
 function place(shape, r0, c0, val = 1) {
   shape.forEach(([r, c]) => { board[r0 + r][c0 + c] = val; });
 }
+function variants(shape) {
+  const out = [];
+  let cur = normalize(shape);
+  for (let i = 0; i < 4; i++) {
+    const k = keyOf(cur);
+    if (!out.some(v => keyOf(v) === k)) out.push(cur);
+    cur = rotate90(cur);
+  }
+  return out;
+}
 
+/* ---------- Рендер ---------- */
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
@@ -102,6 +144,7 @@ function renderDeck() {
     const sh = deck[i];
     if (!sh) continue;
     const shape = SHAPES[sh];
+    if (!shape) continue;
     shape.forEach(([r, c]) => {
       const idx = r * 5 + c;
       if (tds[idx]) tds[idx].className = 'filled';
@@ -237,6 +280,7 @@ function togglePause() {
   }
 }
 
+/* ---------- Модалка выбора фигур ---------- */
 let selectedSlot = null;
 let selectedShapes = [];
 
@@ -251,39 +295,22 @@ function openPiecesModal(slot) {
   }
 }
 
-/**
- * Рисует мини-превью фигуры в виде таблицы 4x4.
- */
 function makeShapePreview(key) {
   const tbl = document.createElement('table');
   tbl.className = 'tetr-shape-preview';
-  tbl.style.width = '64px';
-  tbl.style.height = '64px';
-  tbl.style.borderCollapse = 'collapse';
-  tbl.style.tableLayout = 'fixed';
-  tbl.style.margin = '0 auto';
-  tbl.style.display = 'table';
-
   const tbody = document.createElement('tbody');
   const shape = normalize(SHAPES[key]);
-  const grid = Array.from({length: 4}, () => Array(4).fill(0));
-  shape.forEach(([r, c]) => { if (r < 4 && c < 4) grid[r][c] = 1; });
+  const maxR = Math.max(...shape.map(p => p[0]));
+  const maxC = Math.max(...shape.map(p => p[1]));
+  const size = Math.max(4, maxR + 1, maxC + 1);
+  const grid = Array.from({length: size}, () => Array(size).fill(0));
+  shape.forEach(([r, c]) => { grid[r][c] = 1; });
 
-  for (let r = 0; r < 4; r++) {
+  for (let r = 0; r < size; r++) {
     const tr = document.createElement('tr');
-    for (let c = 0; c < 4; c++) {
+    for (let c = 0; c < size; c++) {
       const td = document.createElement('td');
-      td.style.width = '16px';
-      td.style.height = '16px';
-      td.style.padding = '0';
-      td.style.border = '1px solid transparent';
-      td.style.background = 'transparent';
-      td.style.boxSizing = 'border-box';
-      if (grid[r][c]) {
-        td.className = 'filled';
-        td.style.background = '#c6a259';
-        td.style.borderRadius = '2px';
-      }
+      if (grid[r][c]) td.className = 'filled';
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -297,42 +324,16 @@ function renderPiecesGrid() {
   gridEl.innerHTML = '';
   const cols = parseInt(colsSelect?.value || '6', 10);
   gridEl.className = `row row-cols-${cols} g-2`;
-  gridEl.style.display = 'flex';
-  gridEl.style.flexWrap = 'wrap';
 
   SHAPE_KEYS.forEach(key => {
     const col = document.createElement('div');
     col.className = 'col';
-    col.style.flex = `0 0 calc(${100 / cols}% - 8px)`;
-    col.style.maxWidth = `calc(${100 / cols}% - 8px)`;
-    col.style.padding = '4px';
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-action tool-action-ghost tetr-shape-btn';
     btn.dataset.shape = key;
     btn.setAttribute('aria-label', 'Фигура ' + key);
-
-    // Инлайн-стили, перебивающие серый фон и вытягивание темы
-    btn.style.display = 'flex';
-    btn.style.alignItems = 'center';
-    btn.style.justifyContent = 'center';
-    btn.style.width = '100%';
-    btn.style.height = '88px';
-    btn.style.minHeight = '88px';
-    btn.style.padding = '8px';
-    btn.style.margin = '0';
-    btn.style.boxSizing = 'border-box';
-    btn.style.background = '#1c1a10';
-    btn.style.border = '2px solid #2c2818';
-    btn.style.borderRadius = '8px';
-    btn.style.color = 'transparent';
-    btn.style.fontSize = '0';
-    btn.style.lineHeight = '1';
-    btn.style.cursor = 'pointer';
-    btn.style.overflow = 'hidden';
-    btn.style.boxShadow = 'none';
-
     btn.appendChild(makeShapePreview(key));
 
     btn.addEventListener('click', () => {
@@ -343,13 +344,7 @@ function renderPiecesGrid() {
         selectedShapes.push(key);
       }
       updatePlaceBtn();
-      const active = selectedShapes.includes(key);
-      btn.classList.toggle('active', active);
-      btn.style.background = active ? '#c6a259' : '#1c1a10';
-      btn.style.borderColor = active ? '#8a6a2a' : '#2c2818';
-      btn.querySelectorAll('.tetr-shape-preview td.filled').forEach(td => {
-        td.style.background = active ? '#16150e' : '#c6a259';
-      });
+      btn.classList.toggle('active', selectedShapes.includes(key));
     });
 
     col.appendChild(btn);
@@ -382,6 +377,7 @@ function confirmPieces() {
   selectedShapes = [];
 }
 
+/* ---------- Инициализация ---------- */
 function init() {
   for (let i = 0; i < 3; i++) {
     const tbl = $('tetrPieceOnDeck' + i);
