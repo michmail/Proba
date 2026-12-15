@@ -253,20 +253,37 @@ function openPiecesModal(slot) {
 
 /**
  * Рисует мини-превью фигуры в виде таблицы 4x4.
- * Клетки фигуры получают класс .filled.
  */
 function makeShapePreview(key) {
   const tbl = document.createElement('table');
   tbl.className = 'tetr-shape-preview';
+  tbl.style.width = '64px';
+  tbl.style.height = '64px';
+  tbl.style.borderCollapse = 'collapse';
+  tbl.style.tableLayout = 'fixed';
+  tbl.style.margin = '0 auto';
+  tbl.style.display = 'table';
+
   const tbody = document.createElement('tbody');
   const shape = normalize(SHAPES[key]);
   const grid = Array.from({length: 4}, () => Array(4).fill(0));
   shape.forEach(([r, c]) => { if (r < 4 && c < 4) grid[r][c] = 1; });
+
   for (let r = 0; r < 4; r++) {
     const tr = document.createElement('tr');
     for (let c = 0; c < 4; c++) {
       const td = document.createElement('td');
-      if (grid[r][c]) td.className = 'filled';
+      td.style.width = '16px';
+      td.style.height = '16px';
+      td.style.padding = '0';
+      td.style.border = '1px solid transparent';
+      td.style.background = 'transparent';
+      td.style.boxSizing = 'border-box';
+      if (grid[r][c]) {
+        td.className = 'filled';
+        td.style.background = '#c6a259';
+        td.style.borderRadius = '2px';
+      }
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -280,17 +297,44 @@ function renderPiecesGrid() {
   gridEl.innerHTML = '';
   const cols = parseInt(colsSelect?.value || '6', 10);
   gridEl.className = `row row-cols-${cols} g-2`;
+  gridEl.style.display = 'flex';
+  gridEl.style.flexWrap = 'wrap';
+
   SHAPE_KEYS.forEach(key => {
     const col = document.createElement('div');
     col.className = 'col';
+    col.style.flex = `0 0 calc(${100 / cols}% - 8px)`;
+    col.style.maxWidth = `calc(${100 / cols}% - 8px)`;
+    col.style.padding = '4px';
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-action tool-action-ghost tetr-shape-btn';
-    btn.style.width = '100%';
-    btn.style.minHeight = '60px';
     btn.dataset.shape = key;
     btn.setAttribute('aria-label', 'Фигура ' + key);
+
+    // Инлайн-стили, перебивающие серый фон и вытягивание темы
+    btn.style.display = 'flex';
+    btn.style.alignItems = 'center';
+    btn.style.justifyContent = 'center';
+    btn.style.width = '100%';
+    btn.style.height = '88px';
+    btn.style.minHeight = '88px';
+    btn.style.padding = '8px';
+    btn.style.margin = '0';
+    btn.style.boxSizing = 'border-box';
+    btn.style.background = '#1c1a10';
+    btn.style.border = '2px solid #2c2818';
+    btn.style.borderRadius = '8px';
+    btn.style.color = 'transparent';
+    btn.style.fontSize = '0';
+    btn.style.lineHeight = '1';
+    btn.style.cursor = 'pointer';
+    btn.style.overflow = 'hidden';
+    btn.style.boxShadow = 'none';
+
     btn.appendChild(makeShapePreview(key));
+
     btn.addEventListener('click', () => {
       if (selectedShapes.includes(key)) {
         selectedShapes = selectedShapes.filter(s => s !== key);
@@ -299,8 +343,15 @@ function renderPiecesGrid() {
         selectedShapes.push(key);
       }
       updatePlaceBtn();
-      btn.classList.toggle('active', selectedShapes.includes(key));
+      const active = selectedShapes.includes(key);
+      btn.classList.toggle('active', active);
+      btn.style.background = active ? '#c6a259' : '#1c1a10';
+      btn.style.borderColor = active ? '#8a6a2a' : '#2c2818';
+      btn.querySelectorAll('.tetr-shape-preview td.filled').forEach(td => {
+        td.style.background = active ? '#16150e' : '#c6a259';
+      });
     });
+
     col.appendChild(btn);
     gridEl.appendChild(col);
   });
