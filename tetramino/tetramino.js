@@ -1,9 +1,9 @@
-// tetramino.js — полиомино (1–4 клетки) + AI, поле 9x9, 3 слота, очки +9
+// tetramino.js — все полиомино 1..4 клеток (19 ориентаций) + AI, поле 9x9
 
 const SIZE = 9;
 const BOX = 3;
 
-/* ---------- Генерация всех уникальных полиомино 1..4 клеток ---------- */
+/* ---------- Генерация полиомино ---------- */
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
@@ -27,9 +27,8 @@ function uniqueOrientations(shape) {
   return out;
 }
 function generatePolyominoes(maxCells = 4) {
-  // стартуем с мономино
   let shapes = [[[0, 0]]];
-  const bySize = {1: shapes};
+  const bySize = { 1: shapes };
   for (let n = 2; n <= maxCells; n++) {
     const set = new Map();
     for (const s of shapes) {
@@ -46,7 +45,6 @@ function generatePolyominoes(maxCells = 4) {
     shapes = Array.from(set.values());
     bySize[n] = shapes;
   }
-  // собираем все ориентации (повороты) для каждой формы
   const all = [];
   for (let n = 1; n <= maxCells; n++) {
     for (const base of bySize[n]) {
@@ -59,9 +57,8 @@ function generatePolyominoes(maxCells = 4) {
   return all;
 }
 
-/* ---------- Каталог фигур ---------- */
-const ALL_SHAPES = generatePolyominoes(4); // 1 + 1 + 2 + 5 свободных + повороты => 19 ориентаций
-const SHAPE_KEYS = ALL_SHAPES.map((s, i) => `P${i}`);
+const ALL_SHAPES = generatePolyominoes(4);
+const SHAPE_KEYS = ALL_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
 
@@ -296,9 +293,6 @@ function openPiecesModal(slot) {
 }
 
 function makeShapePreview(key) {
-  const tbl = document.createElement('table');
-  tbl.className = 'tetr-shape-preview';
-  const tbody = document.createElement('tbody');
   const shape = normalize(SHAPES[key]);
   const maxR = Math.max(...shape.map(p => p[0]));
   const maxC = Math.max(...shape.map(p => p[1]));
@@ -306,6 +300,9 @@ function makeShapePreview(key) {
   const grid = Array.from({length: size}, () => Array(size).fill(0));
   shape.forEach(([r, c]) => { grid[r][c] = 1; });
 
+  const tbl = document.createElement('table');
+  tbl.className = 'tetr-shape-preview';
+  const tbody = document.createElement('tbody');
   for (let r = 0; r < size; r++) {
     const tr = document.createElement('tr');
     for (let c = 0; c < size; c++) {
@@ -323,12 +320,12 @@ function renderPiecesGrid() {
   if (!gridEl) return;
   gridEl.innerHTML = '';
   const cols = parseInt(colsSelect?.value || '6', 10);
-  gridEl.className = `row row-cols-${cols} g-2`;
+  gridEl.style.display = 'grid';
+  gridEl.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  gridEl.style.gap = '8px';
+  gridEl.style.padding = '8px';
 
   SHAPE_KEYS.forEach(key => {
-    const col = document.createElement('div');
-    col.className = 'col';
-
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-action tool-action-ghost tetr-shape-btn';
@@ -347,8 +344,7 @@ function renderPiecesGrid() {
       btn.classList.toggle('active', selectedShapes.includes(key));
     });
 
-    col.appendChild(btn);
-    gridEl.appendChild(col);
+    gridEl.appendChild(btn);
   });
 }
 
