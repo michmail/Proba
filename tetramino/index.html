@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мудрость муравьев: тетрамино — Ant Legion Helper</title>
-<meta name="description" content="Решатель головоломки тетрамино из Ant Legion: поле 9×9, AI-подсказки, подсчёт очков.">
+<meta name="description" content="Решатель головоломки тетрамино из Ant Legion: поле 9×9, алгоритм-подсказки, подсчёт очков.">
 <meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -47,7 +47,7 @@
 <main id="main" class="site-main">
   <div class="tool-wrap">
 
-    <div class="tool-toolbar">
+    <div class="tool-toolbar tetr-topbar">
       <div class="tool-toolbar-left">
         <a href="../" class="tool-btn" title="Главная" aria-label="Главная"><i class="fas fa-home" aria-hidden="true"></i></a>
         <div class="tool-badge tool-badge-ready tetr-score-badge" title="Очки">
@@ -122,8 +122,8 @@
         <div class="tool-toolbar-eyebrow">Управление</div>
         <div class="tool-toolbar-heading"><span id="tetrMoveCounter" class="tetr-move-counter">Ход: 0 / 0</span></div>
       </div>
-      <div class="tool-toolbar-center">
-        <button id="tetrPauseButton" class="tool-btn tool-btn-accent tetr-btn-play" type="button" title="Выставить (запустить AI)"><i class="fas fa-play" aria-hidden="true"></i></button>
+      <div class="tool-toolbar-right">
+        <button id="tetrPauseButton" class="tool-btn tool-btn-accent tetr-btn-play" type="button" title="Расставить (алгоритм)"><i class="fas fa-play" aria-hidden="true"></i></button>
       </div>
     </div>
 
@@ -139,10 +139,10 @@
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
-        <div class="modal-body"><div id="tetrPiecesGrid" class="row row-cols-6 g-2"></div></div>
+        <div class="modal-body"><div id="tetrPiecesGrid"></div></div>
         <div class="modal-footer">
           <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button>
-          <button id="tetrPlaceButton" type="button" class="tool-action tool-action-primary" disabled><i class="fas fa-play-circle" aria-hidden="true"></i> Разместить и запустить AI</button>
+          <button id="tetrPlaceButton" type="button" class="tool-action tool-action-primary" disabled><i class="fas fa-play-circle" aria-hidden="true"></i> Разместить</button>
         </div>
       </div>
     </div>
