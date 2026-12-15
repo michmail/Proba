@@ -251,6 +251,30 @@ function openPiecesModal(slot) {
   }
 }
 
+/**
+ * Рисует мини-превью фигуры в виде таблицы 4x4.
+ * Клетки фигуры получают класс .filled.
+ */
+function makeShapePreview(key) {
+  const tbl = document.createElement('table');
+  tbl.className = 'tetr-shape-preview';
+  const tbody = document.createElement('tbody');
+  const shape = normalize(SHAPES[key]);
+  const grid = Array.from({length: 4}, () => Array(4).fill(0));
+  shape.forEach(([r, c]) => { if (r < 4 && c < 4) grid[r][c] = 1; });
+  for (let r = 0; r < 4; r++) {
+    const tr = document.createElement('tr');
+    for (let c = 0; c < 4; c++) {
+      const td = document.createElement('td');
+      if (grid[r][c]) td.className = 'filled';
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  tbl.appendChild(tbody);
+  return tbl;
+}
+
 function renderPiecesGrid() {
   if (!gridEl) return;
   gridEl.innerHTML = '';
@@ -261,11 +285,12 @@ function renderPiecesGrid() {
     col.className = 'col';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'tool-action tool-action-ghost';
+    btn.className = 'tool-action tool-action-ghost tetr-shape-btn';
     btn.style.width = '100%';
     btn.style.minHeight = '60px';
-    btn.textContent = key;
     btn.dataset.shape = key;
+    btn.setAttribute('aria-label', 'Фигура ' + key);
+    btn.appendChild(makeShapePreview(key));
     btn.addEventListener('click', () => {
       if (selectedShapes.includes(key)) {
         selectedShapes = selectedShapes.filter(s => s !== key);
