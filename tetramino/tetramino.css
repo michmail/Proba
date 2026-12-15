@@ -107,3 +107,43 @@
   color: var(--on-amber, #16150e);
   border-color: var(--amber-edge, #8a6a2a);
 }
+/* --- Превью фигур в модалке выбора --- */
+.tetr-shape-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.tetr-shape-preview {
+  width: 100%;
+  max-width: 72px;
+  aspect-ratio: 1 / 1;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tetr-shape-preview td {
+  width: 25%;
+  height: 25%;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.tetr-shape-preview td.filled {
+  background: var(--amber, #c6a259);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
+}
+
+/* активная выбранная фигура — подсветка кнопки */
+.tetr-shape-btn.active {
+  background: var(--amber, #c6a259);
+  border-color: var(--amber-edge, #8a6a2a);
+}
+
+.tetr-shape-btn.active .tetr-shape-preview td.filled {
+  background: var(--on-amber, #16150e);
+  box-shadow: none;
+}
