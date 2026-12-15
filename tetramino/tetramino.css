@@ -1,5 +1,36 @@
 /* ===== Тетрамино: поле 9x9 и слоты фигур ===== */
 
+/* Центрирование общих панелей инструмента */
+.site-main .tool-toolbar {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.site-main .tool-toolbar > .tool-toolbar-left {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+.site-main .tool-toolbar > .tool-toolbar-title {
+  text-align: center !important;
+  justify-self: center !important;
+}
+
+.site-main .tool-toolbar > .tool-toolbar-right,
+.site-main .tool-toolbar > .tool-toolbar-center {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
 .tetr-layout {
   display: flex;
   flex-direction: column;
