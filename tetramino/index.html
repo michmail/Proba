@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Мудрость муравьев: тетрамино — Ant Legion Helper</title>
-<meta name="description" content="Решатель головоломки тетрамино из Ant Legion: поле 9?9, AI-подсказки, подсчёт очков.">
+<title>РњСѓРґСЂРѕСЃС‚СЊ РјСѓСЂР°РІСЊРµРІ: С‚РµС‚СЂР°РјРёРЅРѕ вЂ” Ant Legion Helper</title>
+<meta name="description" content="Р РµС€Р°С‚РµР»СЊ РіРѕР»РѕРІРѕР»РѕРјРєРё С‚РµС‚СЂР°РјРёРЅРѕ РёР· Ant Legion: РїРѕР»Рµ 9Г—9, AI-РїРѕРґСЃРєР°Р·РєРё, РїРѕРґСЃС‡С‘С‚ РѕС‡РєРѕРІ.">
 <meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="../home.css">
 <link rel="stylesheet" href="tetramino.css">
@@ -27,15 +28,15 @@
 <header class="nav" id="nav">
   <div class="container">
     <div class="nav-in">
-      <a class="brand" href="../" aria-label="Ant Legion Helper — на главную">
+      <a class="brand" href="../" aria-label="Ant Legion Helper вЂ” РЅР° РіР»Р°РІРЅСѓСЋ">
         <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
         <span>Ant Legion Helper</span>
       </a>
       <ul class="nav-links">
-        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
-        <li><a class="nav-link" href="../#projects"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты</a></li>
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Р“Р»Р°РІРЅР°СЏ</a></li>
+        <li><a class="nav-link" href="../#projects"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>РРЅСЃС‚СЂСѓРјРµРЅС‚С‹</a></li>
       </ul>
-      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="РџРµСЂРµРєР»СЋС‡РёС‚СЊ С‚РµРјСѓ" aria-pressed="false">
         <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
         <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
       </button>
@@ -48,30 +49,30 @@
 
     <div class="tool-toolbar">
       <div class="tool-toolbar-left">
-        <a href="../" class="tool-btn" title="Главная" aria-label="Главная"><i class="fas fa-home" aria-hidden="true"></i></a>
-        <div class="tool-badge tool-badge-ready tetr-score-badge" title="Очки">
+        <a href="../" class="tool-btn" title="Р“Р»Р°РІРЅР°СЏ" aria-label="Р“Р»Р°РІРЅР°СЏ"><i class="fas fa-home" aria-hidden="true"></i></a>
+        <div class="tool-badge tool-badge-ready tetr-score-badge" title="РћС‡РєРё">
           <i class="fas fa-star" aria-hidden="true"></i>
           <span id="tetrScore">0</span>
         </div>
       </div>
       <div class="tool-toolbar-title">
-        <div class="tool-toolbar-eyebrow">Мудрость муравьёв</div>
-        <div class="tool-toolbar-heading">Тетрамино</div>
+        <div class="tool-toolbar-eyebrow">РњСѓРґСЂРѕСЃС‚СЊ РјСѓСЂР°РІСЊС‘РІ</div>
+        <div class="tool-toolbar-heading">РўРµС‚СЂР°РјРёРЅРѕ</div>
       </div>
       <div class="tool-toolbar-right">
         <div class="tetr-zoom-controls">
-          <button id="tetrZoomOut" class="tool-btn" type="button" title="Уменьшить" aria-label="Уменьшить"><i class="fas fa-search-minus" aria-hidden="true"></i></button>
+          <button id="tetrZoomOut" class="tool-btn" type="button" title="РЈРјРµРЅСЊС€РёС‚СЊ" aria-label="РЈРјРµРЅСЊС€РёС‚СЊ"><i class="fas fa-search-minus" aria-hidden="true"></i></button>
           <span id="tetrZoomLevel" class="tetr-zoom-label">100%</span>
-          <button id="tetrZoomIn" class="tool-btn" type="button" title="Увеличить" aria-label="Увеличить"><i class="fas fa-search-plus" aria-hidden="true"></i></button>
+          <button id="tetrZoomIn" class="tool-btn" type="button" title="РЈРІРµР»РёС‡РёС‚СЊ" aria-label="РЈРІРµР»РёС‡РёС‚СЊ"><i class="fas fa-search-plus" aria-hidden="true"></i></button>
         </div>
-        <button id="tetrSettingsButton" class="tool-btn tool-btn-accent" type="button" title="Настройки" aria-label="Настройки" data-bs-toggle="modal" data-bs-target="#tetrSettingsModal"><i class="fas fa-cog" aria-hidden="true"></i></button>
+        <button id="tetrSettingsButton" class="tool-btn tool-btn-accent" type="button" title="РќР°СЃС‚СЂРѕР№РєРё" aria-label="РќР°СЃС‚СЂРѕР№РєРё" data-bs-toggle="modal" data-bs-target="#tetrSettingsModal"><i class="fas fa-cog" aria-hidden="true"></i></button>
       </div>
     </div>
 
     <div class="tetr-layout">
       <div class="tetr-board-wrap">
         <div id="tetrGameTableContainer">
-          <table id="tetrGameBoard" class="tetr-game-board" role="grid" aria-label="Игровое поле 9 на 9">
+          <table id="tetrGameBoard" class="tetr-game-board" role="grid" aria-label="РРіСЂРѕРІРѕРµ РїРѕР»Рµ 9 РЅР° 9">
             <tbody>
               <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
               <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -114,67 +115,67 @@
 
     <div class="tool-toolbar tetr-actionbar">
       <div class="tool-toolbar-left">
-        <button id="tetrClearButton" class="tool-btn" type="button" title="Новая игра" aria-label="Новая игра"><i class="fas fa-gamepad" aria-hidden="true"></i></button>
-        <button id="tetrRepeatButton" class="tool-btn" type="button" title="Повтор" disabled><i class="fas fa-redo" aria-hidden="true"></i></button>
+        <button id="tetrClearButton" class="tool-btn" type="button" title="РќРѕРІР°СЏ РёРіСЂР°" aria-label="РќРѕРІР°СЏ РёРіСЂР°"><i class="fas fa-gamepad" aria-hidden="true"></i></button>
+        <button id="tetrRepeatButton" class="tool-btn" type="button" title="РџРѕРІС‚РѕСЂ" disabled><i class="fas fa-redo" aria-hidden="true"></i></button>
       </div>
       <div class="tool-toolbar-title">
-        <div class="tool-toolbar-eyebrow">Управление</div>
-        <div class="tool-toolbar-heading"><span id="tetrMoveCounter" class="tetr-move-counter">Ход: 0 / 0</span></div>
+        <div class="tool-toolbar-eyebrow">РЈРїСЂР°РІР»РµРЅРёРµ</div>
+        <div class="tool-toolbar-heading"><span id="tetrMoveCounter" class="tetr-move-counter">РҐРѕРґ: 0 / 0</span></div>
       </div>
       <div class="tool-toolbar-center">
-        <button id="tetrPauseButton" class="tool-btn tool-btn-accent tetr-btn-play" type="button" title="Выставить (запустить AI)"><i class="fas fa-play" aria-hidden="true"></i></button>
+        <button id="tetrPauseButton" class="tool-btn tool-btn-accent tetr-btn-play" type="button" title="Р’С‹СЃС‚Р°РІРёС‚СЊ (Р·Р°РїСѓСЃС‚РёС‚СЊ AI)"><i class="fas fa-play" aria-hidden="true"></i></button>
       </div>
     </div>
 
   </div>
 
-  <!-- Модалка выбора фигур -->
+  <!-- РњРѕРґР°Р»РєР° РІС‹Р±РѕСЂР° С„РёРіСѓСЂ -->
   <div id="tetrPiecesModal" class="modal fade" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title"><i class="fas fa-shapes me-2" aria-hidden="true"></i>Выберите до 3 фигур
+          <h5 class="modal-title"><i class="fas fa-shapes me-2" aria-hidden="true"></i>Р’С‹Р±РµСЂРёС‚Рµ РґРѕ 3 С„РёРіСѓСЂ
             <span id="tetrSelectedCounter" class="tetr-score-badge ms-2" style="display:none;">0/3</span>
           </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Р—Р°РєСЂС‹С‚СЊ"></button>
         </div>
         <div class="modal-body"><div id="tetrPiecesGrid" class="row row-cols-6 g-2"></div></div>
         <div class="modal-footer">
-          <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button>
-          <button id="tetrPlaceButton" type="button" class="tool-action tool-action-primary" disabled><i class="fas fa-play-circle" aria-hidden="true"></i> Разместить и запустить AI</button>
+          <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Р—Р°РєСЂС‹С‚СЊ</button>
+          <button id="tetrPlaceButton" type="button" class="tool-action tool-action-primary" disabled><i class="fas fa-play-circle" aria-hidden="true"></i> Р Р°Р·РјРµСЃС‚РёС‚СЊ Рё Р·Р°РїСѓСЃС‚РёС‚СЊ AI</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Модалка настроек -->
+  <!-- РњРѕРґР°Р»РєР° РЅР°СЃС‚СЂРѕРµРє -->
   <div class="modal fade" id="tetrSettingsModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content tetr-settings-modal">
         <div class="modal-header">
-          <h5 class="modal-title"><i class="fas fa-cog" aria-hidden="true"></i> Настройки</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          <h5 class="modal-title"><i class="fas fa-cog" aria-hidden="true"></i> РќР°СЃС‚СЂРѕР№РєРё</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Р—Р°РєСЂС‹С‚СЊ"></button>
         </div>
         <div class="modal-body">
           <label class="tetr-switch" for="tetrAutoPauseSwitch">
             <input type="checkbox" id="tetrAutoPauseSwitch" class="tetr-switch-input">
-            <span class="tetr-switch-text"><span class="tetr-switch-label">Автопауза</span></span>
+            <span class="tetr-switch-text"><span class="tetr-switch-label">РђРІС‚РѕРїР°СѓР·Р°</span></span>
           </label>
           <div class="tetr-field">
-            <label class="tetr-field-label" for="tetrModalSpeed">Скорость</label>
+            <label class="tetr-field-label" for="tetrModalSpeed">РЎРєРѕСЂРѕСЃС‚СЊ</label>
             <input type="range" id="tetrModalSpeed" min="1" max="10" value="3">
             <span id="tetrModalSpeedValue">3</span>
           </div>
           <div class="tetr-field">
-            <label for="tetrGridColumnsSelect" class="tetr-field-label">Колонок в модалке</label>
+            <label for="tetrGridColumnsSelect" class="tetr-field-label">РљРѕР»РѕРЅРѕРє РІ РјРѕРґР°Р»РєРµ</label>
             <select class="tetr-select" id="tetrGridColumnsSelect">
-              <option value="3">3 — крупно</option>
-              <option value="4">4 — средне</option>
-              <option value="6" selected>6 — компактно</option>
+              <option value="3">3 вЂ” РєСЂСѓРїРЅРѕ</option>
+              <option value="4">4 вЂ” СЃСЂРµРґРЅРµ</option>
+              <option value="6" selected>6 вЂ” РєРѕРјРїР°РєС‚РЅРѕ</option>
             </select>
           </div>
         </div>
-        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button></div>
+        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Р—Р°РєСЂС‹С‚СЊ</button></div>
       </div>
     </div>
   </div>
