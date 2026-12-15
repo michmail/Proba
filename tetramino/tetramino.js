@@ -1,4 +1,4 @@
-// tetramino.js — 61 полиомино (1..5 клеток), ручное рисование фигур,
+// tetramino.js — 61 полиомино (1..5 клеток), рисование своих фигур,
 // автоудаление линий, детерминированный алгоритм (без ИИ).
 
 const SIZE = 9;
@@ -350,50 +350,56 @@ function togglePause() {
   }
 }
 
-/* ---------- Модалка: два постоянных контейнера ---------- */
+/* ---------- Модалка: стабильная структура ---------- */
 let selectedSlot = null;
 let selectedShapes = [];
 let modalMode = 'pick';
 let drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
 
+let tabsWrap = null;
+let pickTab = null;
+let drawTab = null;
 let pickPane = null;
 let drawPane = null;
-let tabsWrap = null;
+let modalStructureReady = false;
 
 function ensureModalStructure() {
-  if (!gridEl) return;
-  if (pickPane && drawPane && tabsWrap) return;
-
+  if (modalStructureReady || !gridEl) return;
   gridEl.innerHTML = '';
 
   tabsWrap = document.createElement('div');
   tabsWrap.className = 'tetr-mode-tabs';
 
-  const pickTab = document.createElement('button');
+  pickTab = document.createElement('button');
   pickTab.type = 'button';
   pickTab.className = 'tool-action tool-action-ghost';
   pickTab.textContent = 'Выбор фигур';
-  pickTab.addEventListener('click', () => { modalMode = 'pick'; renderPiecesModal(); });
+  pickTab.addEventListener('click', () => switchModalMode('pick'));
 
-  const drawTab = document.createElement('button');
+  drawTab = document.createElement('button');
   drawTab.type = 'button';
   drawTab.className = 'tool-action tool-action-ghost';
   drawTab.textContent = 'Нарисовать свою';
-  drawTab.addEventListener('click', () => { modalMode = 'draw'; renderPiecesModal(); });
+  drawTab.addEventListener('click', () => switchModalMode('draw'));
 
   tabsWrap.append(pickTab, drawTab);
   gridEl.appendChild(tabsWrap);
 
   pickPane = document.createElement('div');
   pickPane.id = 'tetrPickPane';
-  pickPane.className = 'tetr-pick-pane';
   gridEl.appendChild(pickPane);
 
   drawPane = document.createElement('div');
   drawPane.id = 'tetrDrawPane';
   drawPane.className = 'tetr-draw-wrap';
-  drawPane.style.display = 'none';
   gridEl.appendChild(drawPane);
+
+  modalStructureReady = true;
+}
+
+function switchModalMode(mode) {
+  modalMode = mode;
+  renderPiecesModal();
 }
 
 function makeShapePreview(shape) {
@@ -426,8 +432,6 @@ function renderPickPane() {
   const cols = parseInt(colsSelect?.value || '6', 10);
   pickPane.style.display = 'grid';
   pickPane.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-  pickPane.style.gap = '6px';
-  pickPane.style.padding = '8px';
 
   SHAPE_KEYS.forEach(key => {
     const btn = document.createElement('button');
@@ -500,8 +504,7 @@ function renderDrawPane() {
     if (!SHAPE_KEYS.includes(key)) SHAPE_KEYS.push(key);
     if (selectedShapes.length < 3) selectedShapes.push(key);
     drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
-    modalMode = 'pick';
-    renderPiecesModal();
+    switchModalMode('pick');
     updatePlaceBtn();
   });
 
@@ -511,13 +514,10 @@ function renderDrawPane() {
 
 function renderPiecesModal() {
   ensureModalStructure();
-  if (!gridEl) return;
+  if (!modalStructureReady) return;
 
-  if (tabsWrap) {
-    const buttons = tabsWrap.querySelectorAll('button');
-    if (buttons[0]) buttons[0].classList.toggle('active', modalMode === 'pick');
-    if (buttons[1]) buttons[1].classList.toggle('active', modalMode === 'draw');
-  }
+  pickTab.classList.toggle('active', modalMode === 'pick');
+  drawTab.classList.toggle('active', modalMode === 'draw');
 
   if (modalMode === 'pick') {
     pickPane.style.display = 'grid';
