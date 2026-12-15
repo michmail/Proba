@@ -107,43 +107,61 @@
   color: var(--on-amber, #16150e);
   border-color: var(--amber-edge, #8a6a2a);
 }
-/* --- Превью фигур в модалке выбора --- */
-.tetr-shape-btn {
-  display: flex;
+
+/* --- Превью фигур в модалке выбора (исправлено) --- */
+#tetrPiecesGrid .tetr-shape-btn {
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  width: 100% !important;
+  height: 88px !important;
+  min-height: 88px !important;
+  padding: 8px !important;
+  background: var(--panel-2, #1c1a10) !important;
+  border: 2px solid var(--line-strong, #2c2818) !important;
+  border-radius: 8px !important;
+  color: inherit !important;
+  line-height: 1 !important;
+  font-size: 0 !important; /* убирает возможный текст/псевдоэлементы */
+  overflow: hidden;
 }
 
-.tetr-shape-preview {
-  width: 100%;
-  max-width: 72px;
-  aspect-ratio: 1 / 1;
+#tetrPiecesGrid .tetr-shape-btn:hover {
+  border-color: var(--amber, #c6a259) !important;
+  background: var(--panel-3, #24221a) !important;
+}
+
+#tetrPiecesGrid .tetr-shape-btn.active {
+  background: var(--amber, #c6a259) !important;
+  border-color: var(--amber-edge, #8a6a2a) !important;
+}
+
+#tetrPiecesGrid .tetr-shape-preview {
+  width: 64px !important;
+  height: 64px !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
   border-collapse: collapse;
   table-layout: fixed;
+  margin: 0 auto;
+  display: table;
 }
 
-.tetr-shape-preview td {
-  width: 25%;
-  height: 25%;
-  padding: 0;
-  border: 1px solid transparent;
-  background: transparent;
+#tetrPiecesGrid .tetr-shape-preview td {
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
 }
 
-.tetr-shape-preview td.filled {
-  background: var(--amber, #c6a259);
+#tetrPiecesGrid .tetr-shape-preview td.filled {
+  background: var(--amber, #c6a259) !important;
   border-radius: 2px;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
 }
 
-/* активная выбранная фигура — подсветка кнопки */
-.tetr-shape-btn.active {
-  background: var(--amber, #c6a259);
-  border-color: var(--amber-edge, #8a6a2a);
-}
-
-.tetr-shape-btn.active .tetr-shape-preview td.filled {
-  background: var(--on-amber, #16150e);
+#tetrPiecesGrid .tetr-shape-btn.active .tetr-shape-preview td.filled {
+  background: var(--on-amber, #16150e) !important;
   box-shadow: none;
 }
