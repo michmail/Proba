@@ -1,9 +1,10 @@
-// tetramino.js — все полиомино 1..5 клеток (61 уникальная ориентация), автоочистка линий, AI
+// tetramino.js — полиомино 1..5 клеток (61 уникальная ориентация),
+// автоочистка линий, детерминированный алгоритм расстановки (без ИИ).
 
 const SIZE = 9;
 const BOX = 3;
 
-/* ---------- Генерация полиомино 1..5 клеток с поворотами и отражениями ---------- */
+/* ---------- Генерация полиомино 1..5 клеток ---------- */
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
@@ -35,7 +36,7 @@ function allOrientations(shape) {
   return out;
 }
 function generatePolyominoes(maxCells = 5) {
-  // базовые (свободные) полиомино без повторов по форме
+  // Все связные наборы клеток (включая отражения как отдельные формы)
   let shapes = [[[0, 0]]];
   const bySize = { 1: shapes };
   for (let n = 2; n <= maxCells; n++) {
@@ -54,7 +55,7 @@ function generatePolyominoes(maxCells = 5) {
     shapes = Array.from(set.values());
     bySize[n] = shapes;
   }
-  // собираем все уникальные ориентации (повороты + отражения)
+  // Разворачиваем все формы во все повороты + отражения
   const all = [];
   const seen = new Set();
   for (let n = 1; n <= maxCells; n++) {
@@ -68,7 +69,8 @@ function generatePolyominoes(maxCells = 5) {
   return all;
 }
 
-const ALL_SHAPES = generatePolyominoes(5); // 61 уникальная фигура
+// 61 уникальная фигура (1+1+2+5+12 свободных с поворотами/зеркалами)
+const ALL_SHAPES = generatePolyominoes(5);
 const SHAPE_KEYS = ALL_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
@@ -132,19 +134,16 @@ function variants(shape) {
 function clearCompletedLines() {
   const toClear = new Set();
 
-  // строки
   for (let r = 0; r < SIZE; r++) {
     if (board[r].every(v => v)) {
       for (let c = 0; c < SIZE; c++) toClear.add(r * SIZE + c);
     }
   }
-  // столбцы
   for (let c = 0; c < SIZE; c++) {
     let full = true;
     for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
     if (full) for (let r = 0; r < SIZE; r++) toClear.add(r * SIZE + c);
   }
-  // квадраты 3x3
   for (let br = 0; br < SIZE; br += BOX) {
     for (let bc = 0; bc < SIZE; bc += BOX) {
       let full = true;
@@ -161,7 +160,6 @@ function clearCompletedLines() {
 
   if (toClear.size === 0) return 0;
 
-  // количество линий для очков (до очистки)
   let lines = 0;
   for (let r = 0; r < SIZE; r++) if (board[r].every(v => v)) lines++;
   for (let c = 0; c < SIZE; c++) {
@@ -199,6 +197,7 @@ function renderBoard() {
   }
   if (scoreEl) scoreEl.textContent = score;
   if (moveEl) moveEl.textContent = `Ход: ${moves} / ${totalMoves}`;
+  if (repeatBtn) repeatBtn.disabled = history.length === 0;
 }
 
 function renderDeck() {
@@ -257,7 +256,8 @@ function heuristic() {
   return h;
 }
 
-function bestMove(shape) {
+/* ---------- Детерминированный алгоритм подбора места ---------- */
+function findBestPlacement(shape) {
   let best = null;
   for (const v of variants(shape)) {
     for (let r = 0; r <= SIZE; r++) {
@@ -277,7 +277,8 @@ function bestMove(shape) {
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
-async function runAI() {
+/* ---------- Автоматическая расстановка (алгоритм) ---------- */
+async function runAutoPlace() {
   if (running) return;
   running = true;
   paused = false;
@@ -293,8 +294,9 @@ async function runAI() {
     if (paused) { await sleep(100); continue; }
     let idx = deck.findIndex(Boolean);
     const shape = SHAPES[deck[idx]];
-    const mv = bestMove(shape);
+    const mv = findBestPlacement(shape);
     if (!mv) { deck[idx] = null; renderDeck(); continue; }
+
     history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
 
     place(mv.v, mv.r, mv.c, 1);
@@ -304,6 +306,7 @@ async function runAI() {
     moves++;
     renderBoard();
     renderDeck();
+    if (repeatBtn) repeatBtn.disabled = history.length === 0;
 
     if (autoPause) {
       paused = true;
@@ -333,8 +336,12 @@ function newGame() {
 function undo() {
   const last = history.pop();
   if (!last) return;
-  board = last.board; score = last.score; moves = last.moves; deck = last.deck;
-  renderBoard(); renderDeck();
+  board = last.board;
+  score = last.score;
+  moves = last.moves;
+  deck = last.deck;
+  renderBoard();
+  renderDeck();
   if (repeatBtn) repeatBtn.disabled = history.length === 0;
 }
 
@@ -343,7 +350,7 @@ function togglePause() {
     paused = !paused;
     if (pauseBtn) pauseBtn.innerHTML = paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
   } else {
-    runAI();
+    runAutoPlace();
   }
 }
 
@@ -392,7 +399,7 @@ function renderPiecesGrid() {
   const cols = parseInt(colsSelect?.value || '6', 10);
   gridEl.style.display = 'grid';
   gridEl.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-  gridEl.style.gap = '8px';
+  gridEl.style.gap = '6px';
   gridEl.style.padding = '8px';
 
   SHAPE_KEYS.forEach(key => {
