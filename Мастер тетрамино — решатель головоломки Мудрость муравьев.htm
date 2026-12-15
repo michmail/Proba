@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<!-- saved from url=(0034)https://ant.foxsash.com/tetramino/ -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script crossorigin="anonymous" src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/tag_phono.js" type="text/javascript" charset="utf-8" async=""></script>
+    
+<!-- ========== META-TEAGI ========== -->
+<title>Мастер тетрамино — решатель головоломки Мудрость муравьев</title>
+<meta name="description" content="Решатель головоломки &quot;Мудрость муравьев: тетрамино&quot; для Ant Legion. AI-помощник подскажет оптимальное размещение фигур, просчитает ходы и поможет набрать максимум очков.">
+<link rel="canonical" href="https://ant.foxsash.com/tetramino/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Мастер тетрамино — решатель Мудрости муравьев">
+<meta property="og:description" content="AI-решатель головоломки тетрамино из Ant Legion. Подсказки, автопауза и настройки сложности.">
+<meta property="og:url" content="https://ant.foxsash.com/tetramino/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ant.foxsash.com/icons/og-image-tetramino.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Ant Legion Helper">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Мастер тетрамино — решатель Мудрости муравьев">
+<meta name="twitter:description" content="AI-решатель головоломки тетрамино из Ant Legion.">
+<meta name="twitter:image" content="https://ant.foxsash.com/icons/og-image-tetramino.png">
+
+<!-- Базовые -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16150e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ЛЕГИОН">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Авторство -->
+<meta name="author" content="FoxSash">
+<meta name="copyright" content="FoxSash">
+
+<!-- Robots -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<link rel="manifest" href="https://ant.foxsash.com/tetramino/manifest.json">
+
+<!-- PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Ant Legion Helper">
+
+<!-- JSON-LD: Organization -->
+<script async="" src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/tag.js"></script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Ant Legion Helper",
+  "url": "https://ant.foxsash.com/",
+  "description": "Решатель головоломки &quot;Мудрость муравьев: тетрамино&quot; для Ant Legion. AI-помощник подскажет оптимальное размещение фигур, просчитает ходы и поможет набрать максимум очков.",
+  "inLanguage": "ru-RU",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://ant.foxsash.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<!-- ========== /META-TEAGI ========== -->
+    <link href="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/css2" rel="stylesheet">
+
+    <link rel="stylesheet" href="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/styles.css">
+
+   	<link rel="stylesheet" href="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/tetramino.css">
+	
+    <script>
+        window.LANG = {"theme_light":"\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u0442\u0435\u043c\u0430","theme_dark":"\u0422\u0451\u043c\u043d\u0430\u044f \u0442\u0435\u043c\u0430","theme_light_label":"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0441\u0432\u0435\u0442\u043b\u0443\u044e \u0442\u0435\u043c\u0443","theme_dark_label":"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0442\u0451\u043c\u043d\u0443\u044e \u0442\u0435\u043c\u0443"};
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.dataset.theme = 'light';
+                }
+                var lang = localStorage.getItem('lang') || 'ru';
+                document.documentElement.lang = lang;
+            } catch (error) {}
+        }());
+    </script>
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112173167', 'ym');
+        ym(112173167, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/112173167" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body style="">
+    <div class="scroll-progress" id="scrollProgress" style="width: 26.1993%;"></div>
+    <div class="cursor-glow" id="cursorGlow" style="transform: translate(651px, 309px) translate(-50%, -50%);"></div>
+
+    <nav class="navbar navbar-expand-lg main-navbar scrolled" id="mainNavbar">
+    <div class="container-fluid">
+        <a class="nav-brand" href="https://ant.foxsash.com/">
+            <span class="nav-brand-mark">
+                <img src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/main_icon.png" alt="Logo">
+            </span>
+            <span>Ant Legion Helper</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link " href="https://ant.foxsash.com/">
+                        <i class="fas fa-home"></i> Главная                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="https://ant.foxsash.com/tetramino/#" id="projectsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-tools"></i> Проекты                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="projectsDropdown">
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/buff-calculator/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Калькулятор постройки войск</span>
+                                                                <span class="nav-badge beta ms-auto">BETA</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item active" href="https://ant.foxsash.com/tetramino/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Мудрость муравьев: тетрамино</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/trap/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Муравьи в ловушке</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/flower-board/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Цветочная Доска</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/legacy/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Наследия Ant Legion</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/adventures/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>AI-помощник Приключений</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/sortirovka/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Сортировка Колб</span>
+                                                                <span class="nav-badge dev ms-auto">DEV</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/hex/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Уничтожение блоков</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="https://ant.foxsash.com/amber-forge/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Симулятор получения наследий</span>
+                                                                <span class="nav-badge dev ms-auto">DEV</span>
+                                                            </a>
+                        </li>
+                                                                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://pay.cloudtips.ru/p/b4b054df" target="_blank">
+                        <i class="fas fa-heart" style="color: #d97a45;"></i> Поддержать проект                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" target="_blank">
+                        <i class="fa-brands fa-vk"></i> Связь                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <form method="POST" action="https://ant.foxsash.com/tetramino/" class="d-inline" id="langForm">
+                    <input type="hidden" name="lang" id="langInput" value="ru">
+                    <button type="button" class="btn lang-toggle" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>RU</span>
+                    </button>
+                </form>
+
+                <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-thumb">
+                            <i class="fa-solid fa-sun icon-sun"></i>
+                            <i class="fa-solid fa-moon icon-moon"></i>
+                        </span>
+                    </span>
+                    <span class="theme-toggle-label">Светлая тема</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Language toggle
+    var t = document.getElementById('langToggle');
+    var i = document.getElementById('langInput');
+    var f = document.getElementById('langForm');
+    if (t && i && f) {
+        t.addEventListener('click', function() {
+            i.value = i.value === 'ru' ? 'en' : 'ru';
+            f.submit();
+        });
+    }
+
+    // НЕ трогаем dropdown — Bootstrap сам справится.
+    // На мобильном просто фиксируем позиционирование через CSS,
+    // без вмешательства в JS-логику Bootstrap.
+});
+</script>	
+	
+    <main class="site-main" id="project-tetramino">
+		<div class="alh-mini-banner-wrapper">
+    <a href="https://alh-app.ru/" target="_blank" rel="noopener" class="alh-mini-banner" title="Играй в мини-игры Ant Legion и зарабатывай быстрее!">        
+        <img src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/alh-banner-mini.png" alt="Попробуй мини-игры Ant Legion бесплатно">
+    </a>
+</div>
+
+<div class="tool-wrap">
+
+    <!-- ===== Верхний тулбар (на всю ширину .tool-wrap) ===== -->
+    <div class="tool-toolbar">
+
+        <div class="tool-toolbar-left">
+            <a href="https://ant.foxsash.com/" class="tool-btn" title="Главная" aria-label="Главная">
+                <i class="fas fa-home" aria-hidden="true"></i>
+            </a>
+            <div class="tool-badge tool-badge-ready tetr-score-badge" title="Очки">
+                <i class="fas fa-star" aria-hidden="true"></i>
+                <span id="tetrScore">0</span>
+            </div>
+        </div>
+
+        <div class="tool-toolbar-title">
+            <div class="tool-toolbar-eyebrow">Мудрость муравьёв</div>
+            <div class="tool-toolbar-heading">Тетрамино</div>
+        </div>
+
+        <div class="tool-toolbar-right">
+            <div class="tetr-zoom-controls">
+                <button id="tetrZoomOut" class="tool-btn" type="button" title="Уменьшить" aria-label="Уменьшить">
+                    <i class="fas fa-search-minus" aria-hidden="true"></i>
+                </button>
+                <span id="tetrZoomLevel" class="tetr-zoom-label">100%</span>
+                <button id="tetrZoomIn" class="tool-btn" type="button" title="Увеличить" aria-label="Увеличить">
+                    <i class="fas fa-search-plus" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <button id="tetrSettingsButton" class="tool-btn tool-btn-accent" type="button" title="Настройки" aria-label="Настройки" data-bs-toggle="modal" data-bs-target="#tetrSettingsModal">
+                <i class="fas fa-cog" aria-hidden="true"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ===== Игровое поле + дека (внутри .tetr-layout, фиксированная ширина 430px) ===== -->
+    <div class="tetr-layout" style="transform: scale(1); transform-origin: center top; margin-bottom: 0px;">
+
+        <div class="tetr-board-wrap">
+            <div id="tetrGameTableContainer">
+                <table id="tetrGameBoard" class="tetr-game-board" title="Игровое поле. Коснитесь квадрата, чтобы добавить или удалить блок." role="grid" aria-label="Игровое поле 9 на 9">
+                    <tbody>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                        <td class="" role="gridcell" tabindex="-1"></td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+            </div>
+
+            <div id="tetrPiecesOnDeckContainer" class="tetr-pieces-on-deck-container" title="Фигуры, которые у вас есть в наличии. Нажмите на квадрат, чтобы изменить форму фигуры.">
+                                <table class="tetr-piece-on-deck" id="tetrPieceOnDeck0" data-piece-index="0">
+                    <tbody>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+                                <table class="tetr-piece-on-deck" id="tetrPieceOnDeck1" data-piece-index="1">
+                    <tbody>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+                                <table class="tetr-piece-on-deck" id="tetrPieceOnDeck2" data-piece-index="2">
+                    <tbody>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                                <tr>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+                            </div>
+        </div>
+
+    </div><!-- /.tetr-layout -->
+
+    
+   <div class="tool-toolbar tetr-actionbar">
+
+    <div class="tool-toolbar-left">
+        <button id="tetrClearButton" class="tool-btn" type="button" title="Новая игра" aria-label="Новая игра">
+            <i class="fas fa-gamepad" aria-hidden="true"></i>
+        </button>
+        <button id="tetrRepeatButton" class="tool-btn" type="button" title="Нет сохранённых состояний для повторения" disabled=""><i class="fas fa-redo" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="tool-toolbar-title">
+        <div class="tool-toolbar-eyebrow">Управление</div>
+        <div class="tool-toolbar-heading">
+            <span id="tetrMoveCounter" class="tetr-move-counter">Ход: 0 / 0</span>
+        </div>
+    </div>
+
+    <div class="tool-toolbar-center">
+        <button id="tetrPauseButton" class="tool-btn tool-btn-accent tetr-btn-play" type="button" title="Выставить (запустить AI)"><i class="fas fa-play" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="tool-toolbar-right tetr-actions">
+        <a href="https://pay.cloudtips.ru/p/b4b054df" class="tool-btn tool-btn-accent" target="_blank" rel="noopener noreferrer" title="Чаевые" aria-label="Чаевые">
+            <i class="fas fa-mug-hot" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" target="_blank" rel="noopener noreferrer" class="tool-btn tool-btn-vk" title="Чат поддержки в VK" aria-label="Чат поддержки в VK">
+            <i class="fab fa-vk" aria-hidden="true"></i>
+        </a>
+    </div>
+
+</div>
+
+</div><!-- /.tool-wrap -->
+
+<!-- ===== Модалки — СНАРУЖИ .tool-wrap ===== -->
+
+<!-- Модалка выбора фигур -->
+<div id="tetrPiecesModal" class="modal fade" tabindex="-1" data-bs-backdrop="false" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-shapes me-2" aria-hidden="true"></i>
+                    Выберите до 3 фигур
+                    <span id="tetrSelectedCounter" class="tetr-score-badge ms-2" style="display: none;">0/3</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div id="tetrPiecesGrid" class="row row-cols-6 g-2"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">
+                    Закрыть
+                </button>
+                <button id="tetrPlaceButton" type="button" class="tool-action tool-action-primary" disabled="">
+                    <i class="fas fa-play-circle" aria-hidden="true"></i>
+                    Разместить и запустить AI
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка настроек -->
+<div class="modal fade" id="tetrSettingsModal" tabindex="-1" aria-labelledby="tetrSettingsModalLabel" aria-hidden="true" data-bs-backdrop="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content tetr-settings-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tetrSettingsModalLabel">
+                    <i class="fas fa-cog" aria-hidden="true"></i>
+                    Настройки
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+
+            <div class="modal-body tetr-settings-body">
+
+                <section class="tetr-settings-section">
+                    <h6 class="tetr-settings-section-title">
+                        <i class="fas fa-gamepad" aria-hidden="true"></i>
+                        Игровой процесс
+                    </h6>
+
+                    <label class="tetr-switch" for="tetrAutoPauseSwitch">
+                        <input type="checkbox" id="tetrAutoPauseSwitch" class="tetr-switch-input">
+                        <span class="tetr-switch-track" aria-hidden="true">
+                            <span class="tetr-switch-thumb"></span>
+                        </span>
+                        <span class="tetr-switch-text">
+                            <span class="tetr-switch-label">Автопауза</span>
+                            <span class="tetr-switch-hint">Пауза после подсветки каждого хода</span>
+                        </span>
+                    </label>
+                </section>
+
+                <div class="tetr-settings-divider" role="separator"></div>
+
+                <section class="tetr-settings-section">
+                    <h6 class="tetr-settings-section-title">
+                        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                        Скорость игры
+                    </h6>
+
+                    <div class="tetr-speed">
+                        <div class="tetr-speed-row">
+                            <i class="fas fa-turtle tetr-speed-icon" aria-hidden="true"></i>
+                            <input type="range" id="tetrModalSpeed" class="tetr-range" min="1" max="10" value="3" style="--progress: 22.22222222222222%;">
+                            <i class="fas fa-rabbit tetr-speed-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="tetr-speed-labels">
+                            <span class="tetr-muted">Медленно</span>
+                            <span id="tetrModalSpeedValue" class="tetr-speed-value">Медленно</span>
+                            <span class="tetr-muted">Быстро</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tetr-settings-divider" role="separator"></div>
+
+                <section class="tetr-settings-section">
+                    <h6 class="tetr-settings-section-title">
+                        <i class="fas fa-th" aria-hidden="true"></i>
+                        Отображение фигур
+                    </h6>
+
+                    <div class="tetr-field">
+                        <label for="tetrGridColumnsSelect" class="tetr-field-label">Колонок в модалке выбора</label>
+                        <select class="tetr-select" id="tetrGridColumnsSelect">
+                            <option value="3">3 — крупно</option>
+                            <option value="4">4 — средне</option>
+                            <option value="6" selected="">6 — компактно</option>
+                        </select>
+                    </div>
+
+                    <div class="tetr-field">
+                        <label class="tetr-field-label" for="tetrModalZoomLevel">Масштаб</label>
+                        <div class="tetr-zoom-row">
+                            <button id="tetrModalZoomOut" class="tool-btn" type="button" aria-label="Уменьшить">
+                                <i class="fas fa-search-minus" aria-hidden="true"></i>
+                            </button>
+                            <span id="tetrModalZoomLevel" class="tetr-zoom-value">100%</span>
+                            <button id="tetrModalZoomIn" class="tool-btn" type="button" aria-label="Увеличить">
+                                <i class="fas fa-search-plus" aria-hidden="true"></i>
+                            </button>
+                            <button id="tetrModalZoomReset" class="tool-action tool-action-ghost tetr-zoom-reset" type="button">
+                                Сброс
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tetr-settings-divider" role="separator"></div>
+
+                <section class="tetr-settings-section">
+                    <h6 class="tetr-settings-section-title">
+                        <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                        Помощь и поддержка
+                    </h6>
+
+                    <div class="tetr-help-grid">
+                        <a href="https://pay.cloudtips.ru/p/b4b054df" class="tool-action tool-action-primary" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-mug-hot" aria-hidden="true"></i>
+                            Чаевые
+                        </a>
+
+                        <a href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" class="tool-action tool-action-vk" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-vk" aria-hidden="true"></i>
+                            Чат ВК
+                        </a>
+
+                        <button type="button" class="tool-action tool-action-ghost tetr-help-instructions" data-bs-toggle="modal" data-bs-target="#tetrInstructionsModal" data-bs-dismiss="modal">
+                            <i class="fas fa-book" aria-hidden="true"></i>
+                            Инструкция
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">
+                    Закрыть
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Модалка инструкции -->
+<div class="modal fade" id="tetrInstructionsModal" tabindex="-1" aria-labelledby="tetrInstructionsModalLabel" aria-hidden="true" data-bs-backdrop="false">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tetrInstructionsModalLabel">
+                    <i class="fas fa-book me-2" aria-hidden="true"></i>Инструкция по игре Tetramino AI
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body tetr-instructions-content">
+
+                <div class="mb-4">
+                    <h4 class="tetr-instructions-heading"><i class="fas fa-chess-board me-2" aria-hidden="true"></i>Цель игры</h4>
+                    <p class="lead">Расположить фигуры тетрамино на игровом поле 9×9 клеток, заполняя строки, столбцы и квадраты 3×3 для получения очков.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="tetr-instructions-heading"><i class="fas fa-play-circle me-2" aria-hidden="true"></i>Как начать игру</h4>
+                    <ol class="tetr-instructions-list">
+                        <li><strong>Выберите 3 фигуры</strong> — кликните на любую из трёх ячеек под игровой доской</li>
+                        <li><strong>Выберите фигуру</strong> — в модальном окне выберите одну из доступных</li>
+                        <li><strong>Повторите для всех трёх слотов</strong></li>
+                        <li><strong>Нажмите «Выставить»</strong> — начнётся автоматическая игра</li>
+                    </ol>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="tetr-instructions-heading"><i class="fas fa-sliders-h me-2" aria-hidden="true"></i>Управление</h4>
+                    <div class="tetr-instructions-grid">
+                        <div class="tetr-instructions-cell">
+                            <h6><i class="fas fa-pause me-2" aria-hidden="true"></i>Пауза/Выставить</h6>
+                            <p>Останавливает или возобновляет автоматическую игру AI.</p>
+                        </div>
+                        <div class="tetr-instructions-cell">
+                            <h6><i class="fas fa-redo me-2" aria-hidden="true"></i>Повтор</h6>
+                            <p>Отменяет последнее размещение фигур и возвращает их в колоду.</p>
+                        </div>
+                        <div class="tetr-instructions-cell">
+                            <h6><i class="fas fa-gamepad me-2" aria-hidden="true"></i>Новая игра</h6>
+                            <p>Полностью сбрасывает игру к начальному состоянию.</p>
+                        </div>
+                        <div class="tetr-instructions-cell">
+                            <h6><i class="fas fa-cog me-2" aria-hidden="true"></i>Настройки</h6>
+                            <p>Масштаб, скорость, автопауза, плотность грида.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="tetr-instructions-heading"><i class="fas fa-star me-2" aria-hidden="true"></i>Очки</h4>
+                    <div class="tetr-score-table-wrap">
+                        <table class="tetr-score-table">
+                            <thead>
+                                <tr>
+                                    <th>Действие</th>
+                                    <th>Очки</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Строка</td><td class="tetr-score-plus">+9</td><td>Все 9 клеток в строке заполнены</td></tr>
+                                <tr><td>Столбец</td><td class="tetr-score-plus">+9</td><td>Все 9 клеток в столбце заполнены</td></tr>
+                                <tr><td>Квадрат 3×3</td><td class="tetr-score-plus">+9</td><td>Все 9 клеток в квадрате 3×3 заполнены</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tetr-alert tetr-alert-info">
+                    <h5 class="tetr-alert-heading">
+                        <i class="fas fa-lightbulb me-2" aria-hidden="true"></i>Советы
+                    </h5>
+                    <ul>
+                        <li>Используйте «Повтор», если AI сделал неудачный ход</li>
+                        <li>Нажмите пробел для экстренной остановки всех процессов</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <a href="https://ant.foxsash.com/" class="tool-action tool-action-ghost">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    На главную
+                </a>
+                <button type="button" class="tool-action tool-action-primary" data-bs-dismiss="modal">
+                    Понятно
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- tetramino.js — ES-модуль -->
+<script type="module" src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/tetramino.js"></script>
+
+</main>    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand-mark">
+                    <img src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/main_icon.png" alt="">
+                </span>
+                <span>Ant Legion Helper</span>
+            </div>
+            <div class="footer-signature">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+                С любовью к стратегиям и муравьям            </div>
+            <div class="footer-copy">
+                ANT LEGION HELPER 2025-2026<br>
+                <a href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" target="_blank">Сообщество ВК</a>
+                                    · <span style="color: var(--rust);">2026-12-15 19:41</span>
+                            </div>
+        </div>
+    </footer>
+
+    <script src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/bootstrap.bundle.min.js"></script>
+    <script src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/script.js"></script>
+
+	
+    <script src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/tip-modal.js"></script>
+    <script src="./Мастер тетрамино — решатель головоломки Мудрость муравьев_files/pwa-install.js"></script>
+
+
+<div id="tip-modal-host"><template shadowrootmode="open"><style>
+        :host {
+            all: initial;
+            display: block;
+            font-family: var(--font-body, 'Inter', 'Segoe UI', sans-serif);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .tip-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: tipFadeIn 0.4s ease;
+        }
+
+        .tip-overlay.active {
+            display: flex;
+        }
+
+        @keyframes tipFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tip-modal {
+            background: var(--panel-alt, #1c1a10);
+            border-radius: 10px;
+            max-width: 440px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--line, #2c2818);
+            border-top: 2px solid var(--brass, #c6a259);
+            position: relative;
+            animation: tipSlideUp 0.5s ease;
+            color: var(--ink, #ece5d3);
+        }
+
+        @keyframes tipSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tip-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--line, #2c2818);
+            color: var(--ink-dim, #a39c86);
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            font-family: inherit;
+        }
+
+        .tip-close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--brass, #c6a259);
+            color: var(--ink, #ece5d3);
+        }
+
+        .tip-header {
+            padding: 30px 30px 0 30px;
+            text-align: center;
+        }
+
+        .tip-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            background: var(--panel-raised, #201e12);
+            border: 2px solid var(--brass, #c6a259);
+            border-radius: 50%;
+            margin-bottom: 15px;
+            font-size: 34px;
+            line-height: 1;
+        }
+
+        .tip-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink, #ece5d3);
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+
+        .tip-subtitle {
+            font-size: 14px;
+            color: var(--ink-dim, #a39c86);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .tip-body {
+            padding: 20px 30px 30px 30px;
+        }
+
+        .tip-message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .tip-message p {
+            color: var(--ink-dim, #a39c86);
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 8px;
+        }
+
+        .tip-message .highlight {
+            color: var(--brass-light, #e8d19a);
+            font-weight: 600;
+        }
+
+        .tip-badge {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .tip-badge-item {
+            font-size: 11px;
+            color: var(--ink-faint, #6f6a58);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tip-badge-item .badge-icon {
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .tip-badge-item .dot {
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--brass, #c6a259);
+            margin: 0 2px;
+        }
+
+        .tip-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .tip-pay-btn,
+        .tip-support-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+        }
+
+        .tip-pay-btn {
+            border: 1px solid var(--brass, #c6a259);
+            background: var(--panel-raised, #201e12);
+            color: var(--ink, #ece5d3);
+        }
+
+        .tip-pay-btn:hover {
+            transform: translateY(-2px);
+            background: var(--brass, #c6a259);
+            color: var(--bg, #0c0b08);
+            border-color: var(--brass-light, #e8d19a);
+        }
+
+        .tip-pay-btn:active,
+        .tip-support-btn:active {
+            transform: scale(0.97);
+        }
+
+        .tip-support-btn {
+            border: 1px solid var(--line, #2c2818);
+            background: var(--panel, #16150e);
+            color: var(--ink, #ece5d3);
+        }
+
+        .tip-support-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--brass, #c6a259);
+            background: var(--panel-raised, #201e12);
+        }
+
+        .btn-icon {
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .btn-label {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-sub {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.75;
+        }
+
+        .tip-later-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .tip-later-link a {
+            color: var(--ink-faint, #6f6a58);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .tip-later-link a:hover {
+            opacity: 1;
+            color: var(--brass, #c6a259);
+        }
+
+        .tip-footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line, #2c2818);
+            text-align: center;
+        }
+
+        .tip-footer p {
+            font-size: 10px;
+            color: var(--ink-faint, #6f6a58);
+            opacity: 0.7;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .tip-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-size: 14px;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: tipFadeIn 0.3s ease;
+            transition: opacity 0.3s ease;
+        }
+
+        .tip-toast.success { background: #4c7a3f; }
+        .tip-toast.info { background: #3d6a7a; }
+
+        @media (max-width: 576px) {
+            .tip-modal { max-width: 100%; border-radius: 10px; margin: 10px; }
+            .tip-header { padding: 20px 20px 0 20px; }
+            .tip-icon-wrapper { width: 64px; height: 64px; font-size: 28px; }
+            .tip-title { font-size: 20px; }
+            .tip-body { padding: 15px 20px 20px 20px; }
+            .tip-message p { font-size: 14px; }
+            .tip-buttons { gap: 10px; }
+            .tip-pay-btn, .tip-support-btn { padding: 14px 16px; }
+            .btn-icon { font-size: 22px; }
+            .btn-label { font-size: 14px; }
+            .btn-sub { font-size: 11px; }
+            .tip-badge { flex-wrap: wrap; gap: 10px; }
+            .tip-footer p { font-size: 9px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tip-overlay, .tip-modal, .tip-toast {
+                animation-duration: 0.01ms !important;
+            }
+        }
+
+        :host-context(body.light-theme) .tip-modal {
+            background: #ffffff;
+            border-color: #ddd;
+            color: #222;
+        }
+
+        :host-context(body.light-theme) .tip-close-btn {
+            color: #666;
+        }
+
+        :host-context(body.light-theme) .tip-footer {
+            border-top-color: #eee;
+        }
+
+        :host-context(body.light-theme) .tip-footer p,
+        :host-context(body.light-theme) .tip-badge-item {
+            color: #888;
+        }
+    </style><div class="tip-overlay" id="tipModal">
+                <div class="tip-modal" role="dialog" aria-modal="true" aria-labelledby="tipTitle">
+                    <button class="tip-close-btn" id="tipCloseBtn" aria-label="Закрыть" type="button">✕</button>
+
+                    <div class="tip-header">
+                        <div class="tip-icon-wrapper" aria-hidden="true">☕</div>
+                        <h2 class="tip-title" id="tipTitle">Поддержите развитие инструментов для Ant Legion</h2>
+                        <p class="tip-subtitle">Ваша помощь мотивирует создавать новые утилиты и улучшать существующие!</p>
+                    </div>
+
+                    <div class="tip-body">
+                        <div class="tip-message">
+                            <p>
+                                <span class="highlight">Спасибо</span>, что пользуетесь нашим
+                                сервисом! Вы можете помочь нам стать лучше:
+                            </p>
+                        </div>
+
+                        <div class="tip-badge">
+                            <span class="tip-badge-item"><span class="badge-icon">💳</span><span class="dot"></span>Оплата онлайн</span>
+                            <span class="tip-badge-item"><span class="badge-icon">🛡️</span><span class="dot"></span>Безопасно</span>
+                        </div>
+
+                        <div class="tip-buttons">
+                            <button class="tip-pay-btn" id="tipPayBtn" type="button">
+                                <span class="btn-icon">💳</span>
+                                <span class="btn-label">Чаевые</span>
+                                <span class="btn-sub">Банковской картой / СБП</span>
+                            </button>
+
+                            <button class="tip-support-btn" id="tipSupportBtn" type="button">
+                                <span class="btn-icon">💬</span>
+                                <span class="btn-label">Чат поддержки</span>
+                                <span class="btn-sub">ВКонтакте</span>
+                            </button>
+                        </div>
+
+                        <div class="tip-later-link">
+                            <a id="tipLaterLink" role="button" tabindex="0">Напомнить позже</a>
+                        </div>
+
+                        <div class="tip-footer">
+                            <p>
+                                Нажимая кнопку оплаты, вы соглашаетесь с условиями и
+                                предоставляете согласие на обработку персональных данных.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div></template></div></body></html>
