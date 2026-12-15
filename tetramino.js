@@ -4,8 +4,6 @@
 const SIZE = 9;
 const BOX = 3;
 
-// ---------- Фигуры (тетрамино + вариации) ----------
-// Каждая фигура — массив координат [r,c] в рамке 5x5 (как слоты на странице).
 const SHAPES = {
   I: [[0,0],[0,1],[0,2],[0,3]],
   O: [[0,0],[0,1],[1,0],[1,1]],
@@ -17,20 +15,18 @@ const SHAPES = {
 };
 const SHAPE_KEYS = Object.keys(SHAPES);
 
-// ---------- Состояние ----------
-let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0)); // 0 пусто, >0 занято
+let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
 let score = 0;
 let moves = 0;
 let totalMoves = 0;
-let deck = [null, null, null];        // выбранные фигуры в 3 слотах
+let deck = [null, null, null];
 let running = false;
 let paused = false;
-let history = [];                     // для «Повтор»
+let history = [];
 let autoPause = false;
-let speed = 3;                        // 1..10
+let speed = 3;
 let zoom = 1;
 
-// ---------- DOM ----------
 const $ = (id) => document.getElementById(id);
 const boardEl = $('tetrGameBoard');
 const scoreEl = $('tetrScore');
@@ -45,16 +41,13 @@ const modalEl = $('tetrPiecesModal');
 const gridEl = $('tetrPiecesGrid');
 const placeBtn = $('tetrPlaceButton');
 const counterEl = $('tetrSelectedCounter');
-const settingsModal = $('tetrSettingsModal');
 const autoPauseSwitch = $('tetrAutoPauseSwitch');
 const speedInput = $('tetrModalSpeed');
 const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
-// ---------- Утилиты ----------
 function rotate(shape) {
-  // поворот на 90° вокруг (0,0) с нормализацией
   const pts = shape.map(([r, c]) => [c, -r]);
   const minR = Math.min(...pts.map(p => p[0]));
   const minC = Math.min(...pts.map(p => p[1]));
@@ -85,7 +78,6 @@ function place(shape, r0, c0, val = 1) {
   shape.forEach(([r, c]) => { board[r0 + r][c0 + c] = val; });
 }
 
-// ---------- Отрисовка ----------
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
@@ -110,7 +102,6 @@ function renderDeck() {
     const sh = deck[i];
     if (!sh) continue;
     const shape = SHAPES[sh];
-    // кладём в левый верхний угол 5x5
     shape.forEach(([r, c]) => {
       const idx = r * 5 + c;
       if (tds[idx]) tds[idx].className = 'filled';
@@ -118,18 +109,14 @@ function renderDeck() {
   }
 }
 
-// ---------- Очки ----------
 function countScore() {
   let pts = 0;
-  // строки
   for (let r = 0; r < SIZE; r++) if (board[r].every(v => v)) pts += 9;
-  // столбцы
   for (let c = 0; c < SIZE; c++) {
     let full = true;
     for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
     if (full) pts += 9;
   }
-  // квадраты 3x3
   for (let br = 0; br < SIZE; br += BOX) {
     for (let bc = 0; bc < SIZE; bc += BOX) {
       let full = true;
@@ -140,7 +127,6 @@ function countScore() {
   return pts;
 }
 
-// эвристика «почти собранных» линий для AI
 function heuristic() {
   let h = 0;
   for (let r = 0; r < SIZE; r++) {
@@ -162,7 +148,6 @@ function heuristic() {
   return h;
 }
 
-// ---------- AI ----------
 function bestMove(shape) {
   let best = null;
   for (const v of variants(shape)) {
@@ -181,7 +166,6 @@ function bestMove(shape) {
   return best;
 }
 
-// ---------- Игровой цикл ----------
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
 async function runAI() {
@@ -190,7 +174,6 @@ async function runAI() {
   paused = false;
   if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
 
-  // если в колоде не хватает фигур — добираем случайные
   for (let i = 0; i < 3; i++) if (!deck[i]) deck[i] = SHAPE_KEYS[Math.floor(Math.random() * SHAPE_KEYS.length)];
   renderDeck();
 
@@ -199,14 +182,10 @@ async function runAI() {
 
   while (running && deck.some(Boolean)) {
     if (paused) { await sleep(100); continue; }
-    // берём первую доступную фигуру
     let idx = deck.findIndex(Boolean);
     const shape = SHAPES[deck[idx]];
     const mv = bestMove(shape);
-    if (!mv) { // некуда поставить — сбрасываем слот
-      deck[idx] = null; renderDeck(); continue;
-    }
-    // сохраняем для отката
+    if (!mv) { deck[idx] = null; renderDeck(); continue; }
     history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
 
     place(mv.v, mv.r, mv.c, 1);
@@ -230,7 +209,6 @@ async function runAI() {
   if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-play"></i>';
 }
 
-// ---------- Управление ----------
 function newGame() {
   board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
   score = 0; moves = 0; totalMoves = 0;
@@ -259,7 +237,6 @@ function togglePause() {
   }
 }
 
-// ---------- Модалка выбора фигур ----------
 let selectedSlot = null;
 let selectedShapes = [];
 
@@ -269,7 +246,6 @@ function openPiecesModal(slot) {
   renderPiecesGrid();
   updatePlaceBtn();
   if (modalEl) {
-    // используем alh-modal, если подключён, иначе bootstrap
     if (window.bootstrap && window.bootstrap.Modal) window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
     else modalEl.classList.add('is-open', 'is-in');
   }
@@ -316,7 +292,6 @@ function updatePlaceBtn() {
 function confirmPieces() {
   if (selectedSlot == null) return;
   if (selectedShapes.length === 0) return;
-  // распределяем выбранные фигуры по слотам (начиная с выбранного)
   let k = 0;
   for (let i = 0; i < 3 && k < selectedShapes.length; i++) {
     const slot = (selectedSlot + i) % 3;
@@ -331,15 +306,12 @@ function confirmPieces() {
   selectedShapes = [];
 }
 
-// ---------- Инициализация ----------
 function init() {
-  // клики по слотам
   for (let i = 0; i < 3; i++) {
     const tbl = $('tetrPieceOnDeck' + i);
     if (!tbl) continue;
     tbl.addEventListener('click', () => openPiecesModal(i));
   }
-  // клики по клеткам поля (ручной режим — переключает занятость)
   if (boardEl) {
     boardEl.addEventListener('click', (e) => {
       const td = e.target.closest('td');
@@ -353,13 +325,11 @@ function init() {
       renderBoard();
     });
   }
-  // кнопки
   if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
   if (repeatBtn) repeatBtn.addEventListener('click', undo);
   if (clearBtn) clearBtn.addEventListener('click', newGame);
   if (placeBtn) placeBtn.addEventListener('click', confirmPieces);
 
-  // зум
   function applyZoom() {
     if (layoutEl) layoutEl.style.transform = `scale(${zoom})`;
     if (zoomLevel) zoomLevel.textContent = Math.round(zoom * 100) + '%';
@@ -368,7 +338,6 @@ function init() {
   if (zoomOut) zoomOut.addEventListener('click', () => { zoom = Math.max(0.5, zoom - 0.1); applyZoom(); });
   applyZoom();
 
-  // настройки
   if (autoPauseSwitch) autoPauseSwitch.addEventListener('change', () => { autoPause = autoPauseSwitch.checked; });
   if (speedInput) {
     speed = parseInt(speedInput.value, 10) || 3;
@@ -376,12 +345,10 @@ function init() {
   }
   if (colsSelect) colsSelect.addEventListener('change', renderPiecesGrid);
 
-  // пробел — стоп
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') { e.preventDefault(); running = false; paused = true; if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-play"></i>'; }
   });
 
-  // начальная отрисовка
   renderBoard();
   renderDeck();
 }
