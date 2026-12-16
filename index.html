@@ -33,7 +33,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
 
 <script>
-  /* тема и «js» ставятся до отрисовки, чтобы не мигало */
   (function () {
     var r = document.documentElement;
     r.classList.add('js');
@@ -48,7 +47,6 @@
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">К содержимому</a>
 
-<!-- ============ ШАПКА ============ -->
 <header class="nav" id="nav">
   <div class="container">
     <div class="nav-in">
@@ -118,7 +116,6 @@
 
 <main id="main">
 
-  <!-- ============ ГЕРОЙ ============ -->
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -134,17 +131,29 @@
       <div class="hero-art reveal" style="--d:100ms" aria-hidden="true">
         <span class="orbit"></span>
         <svg class="mascot" viewBox="0 0 420 452" role="img" aria-label="Муравей-техник Ant Legion Helper в защитных очках с гаечным ключом и янтарным шестигранником"><use href="icons.svg#mascot"/></svg>
-        <span class="hex float-hex fh1"><svg class="i"><use href="icons.svg#i-calc"/></svg></span>
-        <span class="hex hex--pink float-hex fh2"><svg class="i"><use href="icons.svg#i-flower"/></svg></span>
-        <span class="hex hex--wood float-hex fh3"><svg class="i"><use href="icons.svg#i-book"/></svg></span>
-        <span class="hex hex--violet float-hex fh4"><svg class="i"><use href="icons.svg#i-spark"/></svg></span>
-        <span class="hex hex--sky float-hex fh5"><svg class="i"><use href="icons.svg#i-flask"/></svg></span>
-        <span class="hex hex--leaf float-hex fh6"><svg class="i"><use href="icons.svg#i-tetris"/></svg></span>
+
+        <a class="hex float-hex fh1" href="buff-calculator/" title="Калькулятор войск" aria-label="Калькулятор войск">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-calc"/></svg>
+        </a>
+        <a class="hex hex--pink float-hex fh2" href="flower-board/" title="Цветочная Доска" aria-label="Цветочная Доска">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-flower"/></svg>
+        </a>
+        <a class="hex hex--wood float-hex fh3" href="legacy/" title="Наследия Ant Legion" aria-label="Наследия Ant Legion">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-book"/></svg>
+        </a>
+        <a class="hex hex--violet float-hex fh4" href="adventures/" title="AI-помощник Приключений" aria-label="AI-помощник Приключений">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-spark"/></svg>
+        </a>
+        <a class="hex hex--sky float-hex fh5" href="sortirovka/" title="Сортировка Колб" aria-label="Сортировка Колб">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-flask"/></svg>
+        </a>
+        <a class="hex hex--leaf float-hex fh6" href="tetramino/" title="Тетрамино" aria-label="Тетрамино">
+          <svg class="i" aria-hidden="true"><use href="icons.svg#i-tetris"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ МУРАВЕЙНИК РАСТЁТ ============ -->
   <section class="container" aria-labelledby="colonyTitle">
     <div class="card colony reveal">
       <div class="colony-head">
@@ -171,7 +180,6 @@
     </div>
   </section>
 
-  <!-- ============ КАТАЛОГ ============ -->
   <section class="section" id="projects">
     <div class="container">
       <span class="eyebrow reveal">Каталог</span>
@@ -263,7 +271,6 @@
     </div>
   </section>
 
-  <!-- ============ ПОДДЕРЖКА ============ -->
   <section class="section" id="support">
     <div class="container">
       <div class="card support reveal">
@@ -292,7 +299,6 @@
     </div>
   </section>
 
-  <!-- ============ СООБЩЕСТВО ============ -->
   <section class="section" id="community" style="padding-top:0">
     <div class="container">
       <div class="cta reveal">
@@ -307,7 +313,6 @@
   </section>
 </main>
 
-<!-- ============ ПОДВАЛ ============ -->
 <footer class="footer">
   <div class="walkers" aria-hidden="true">
     <span class="walker"><svg class="i"><use href="icons.svg#ant-side"/></svg></span>
