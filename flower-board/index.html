@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Цветочная доска — оптимизатор бонусов — Ant Legion Helper</title>
+<meta name="description" content="Цветочная доска Ant Legion: расставляйте цветы, собирайте комбинации, получайте бонусы для войск.">
+<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="flower.css">
+<script>
+  (function () {
+    var r = document.documentElement;
+    r.classList.add('js');
+    try { var t = localStorage.getItem('alh-theme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
+  })();
+</script>
+<script src="../site-config.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-in">
+      <a class="brand" href="../" aria-label="Ant Legion Helper — на главную">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li><a class="nav-link" href="../#projects"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты</a></li>
+      </ul>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="site-main" id="project-flower-board">
+  <div class="tool-wrap">
+
+    <div class="tool-toolbar">
+      <div class="tool-toolbar-left">
+        <a class="tool-btn" href="../" title="Главная" aria-label="Главная"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg></a>
+        <button id="fbExportBtn" class="tool-btn" type="button" title="Экспорт / Импорт" aria-label="Экспорт / Импорт">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-code"/></svg>
+        </button>
+      </div>
+      <div class="tool-toolbar-title">
+        <div class="tool-toolbar-eyebrow">Ant Legion Helper</div>
+        <div class="tool-toolbar-heading">Цветочная доска</div>
+      </div>
+      <div class="tool-toolbar-right">
+        <button id="fbPresetBtn" class="tool-btn" type="button" title="Оптимальные комбинации" aria-label="Оптимальные комбинации">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>
+        </button>
+        <button id="fbInstructionsBtn" class="tool-btn" type="button" title="Инструкция" aria-label="Инструкция">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="fb-layout">
+
+      <!-- Левая колонка -->
+      <div class="fb-col-left">
+        <div class="fb-card fb-board-card">
+          <div class="fb-card-header">
+            <h4><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg> Игровое поле</h4>
+            <div class="fb-card-header-right">
+              <span class="tool-badge tool-badge-testing" id="fbFlowerCountDisplay">0/35</span>
+              <div class="fb-power" id="fbPowerDisplay">
+                <span class="fb-power-label">Мощь:</span>
+                <span class="fb-power-value" id="fbTotalPowerValue">+0</span>
+              </div>
+            </div>
+          </div>
+          <div class="fb-grid-wrap">
+            <div class="fb-grid" id="fbGrid"></div>
+          </div>
+        </div>
+
+        <div class="fb-card fb-results-card">
+          <div class="fb-card-header">
+            <h5><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg> Найденные комбинации</h5>
+            <span class="tool-badge tool-badge-ready" id="fbCombinationsCount">0</span>
+          </div>
+          <div class="fb-combos-list" id="fbCombinationsListContainer">
+            <div class="fb-empty">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>
+              <h5>Комбинации не найдены</h5>
+              <p>Разместите цветки на доске или нажмите «Найти»</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="fb-col-right">
+        <div class="fb-card fb-settings-card">
+          <div class="fb-card-title">Настройки</div>
+
+          <div class="fb-control-group">
+            <div class="fb-soldier-group">
+              <button type="button" class="fb-soldier-btn active" data-type="scout">Разведчик</button>
+              <button type="button" class="fb-soldier-btn" data-type="fighter">Боец</button>
+              <button type="button" class="fb-soldier-btn" data-type="shooter">Стрелок</button>
+            </div>
+          </div>
+
+          <div class="fb-control-group">
+            <div class="fb-color-controls" id="fbFlowerColorDistribution"></div>
+          </div>
+
+          <div class="fb-control-group">
+            <div class="fb-mode-group">
+              <button type="button" class="fb-mode-btn active" data-mode="combos">Макс. бонусы</button>
+              <button type="button" class="fb-mode-btn" data-mode="power">Макс. мощь</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-card fb-actions-card">
+          <div class="fb-actions">
+            <button class="fb-action primary" id="fbApplyAiBtn">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg> Найти
+            </button>
+            <button class="fb-action success" id="fbLoadPresetBtn">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg> Лучшая
+            </button>
+            <button class="fb-action outline" id="fbResetBtn">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-reset"/></svg> Сбросить
+            </button>
+            <button class="fb-action outline" id="fbViewAllCombinationsBtn">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg> Все комб.
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: все комбинации -->
+  <div class="modal fade" id="fbAllCombinationsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Все комбинации цветков</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-3"><div id="fbAllCombinationsList"></div></div>
+        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: пресеты -->
+  <div class="modal fade" id="fbPresetCombinationsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Оптимальные комбинации для всех типов войск</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fb-hint">Эти комбинации гарантируют максимальное количество бонусов для каждого типа войск. Нажмите «Загрузить», чтобы применить к доске.</p>
+          <div class="fb-preset-list">
+            <div class="fb-preset-block" data-soldier-type="shooter">
+              <div class="fb-preset-head">
+                <h5>Для стрелка (максимальная атака)</h5>
+                <button type="button" class="tool-action tool-action-primary load-preset-btn" data-soldier-type="shooter">Загрузить</button>
+              </div>
+              <div class="fb-preset-body"><div class="fb-preset-board" id="fbPresetBoardShooter"></div></div>
+            </div>
+            <div class="fb-preset-block" data-soldier-type="scout">
+              <div class="fb-preset-head">
+                <h5>Для разведчика (максимальная атака)</h5>
+                <button type="button" class="tool-action tool-action-primary load-preset-btn" data-soldier-type="scout">Загрузить</button>
+              </div>
+              <div class="fb-preset-body"><div class="fb-preset-board" id="fbPresetBoardScout"></div></div>
+            </div>
+            <div class="fb-preset-block" data-soldier-type="fighter">
+              <div class="fb-preset-head">
+                <h5>Для бойца (максимальная атака)</h5>
+                <button type="button" class="tool-action tool-action-primary load-preset-btn" data-soldier-type="fighter">Загрузить</button>
+              </div>
+              <div class="fb-preset-body"><div class="fb-preset-board" id="fbPresetBoardFighter"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: инструкция -->
+  <div class="modal fade" id="fbInstructionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Инструкция и оптимальные комбинации</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <h5>Как использовать оптимизатор</h5>
+          <ol class="fb-instructions-list">
+            <li>Выберите тип солдата (Разведчик / Боец / Стрелок).</li>
+            <li>Настройте количество цветков каждого цвета.</li>
+            <li>Нажмите «Найти» — алгоритм подберёт лучшую расстановку (без ИИ, перебор).</li>
+            <li>Нажмите «Лучшая» — загрузится пресет для выбранного типа войск.</li>
+            <li>Изучите найденные комбинации и бонусы.</li>
+          </ol>
+          <h5>Правила</h5>
+          <p>Комбинации — это горизонтальные и вертикальные линии из 3 или 4 цветков одинаковых цветов в определённом порядке. За каждую комбинацию даётся бонус (атака/защита/здоровье) и мощность. Комбинации ищутся в поле 7×5.</p>
+          <h5>Цветы</h5>
+          <p>Белый (Б), Синий (С), Фиолетовый (Ф), Жёлтый (Ж), Красный (К).</p>
+        </div>
+        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: экспорт/импорт -->
+  <div class="modal fade" id="fbExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Экспорт / Импорт данных</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="fb-export-tabs">
+            <button class="tool-action tool-action-primary" id="fbExportTab">Экспорт</button>
+            <button class="tool-action tool-action-ghost" id="fbImportTab">Импорт</button>
+          </div>
+          <div id="fbExportPanel">
+            <div class="fb-export-json-container">
+              <pre class="fb-export-json-code" id="fbExportJsonCode">{"v":"3.0","s":["scout"],"b":""}</pre>
+              <div class="fb-export-json-actions">
+                <button class="tool-action tool-action-ghost" id="fbCopyExportBtn" type="button">Копировать</button>
+                <button class="tool-action tool-action-primary" id="fbDownloadExportBtn" type="button">Скачать</button>
+              </div>
+            </div>
+          </div>
+          <div id="fbImportPanel" style="display:none">
+            <textarea class="fb-import-textarea" id="fbImportJsonInput" rows="6" placeholder="Вставьте JSON данные для импорта..."></textarea>
+            <div class="fb-import-actions">
+              <button class="tool-action tool-action-primary" id="fbImportExecuteBtn" type="button">Импортировать</button>
+              <button class="tool-action tool-action-ghost" id="fbImportClearBtn" type="button">Очистить</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../alh-modal.js"></script>
+<script src="../alh.js"></script>
+<script src="./flower.js"></script>
+</body>
+</html>
