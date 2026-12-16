@@ -37,4 +37,408 @@
         { id: 17, type: "vertical", colors: ['white','white','white','white'], length: 4, unit: 'fighter', bonusType: 'attack', bonusId: 6, rarity: 'rare', name: "В - Б Б Б Б", description: "Атака солдата-бойца +20%", power: 5000 },
         { id: 18, type: "vertical", colors: ['blue','blue','blue','blue'], length: 4, unit: 'scout', bonusType: 'attack', bonusId: 3, rarity: 'rare', name: "В - С С С С", description: "Атака солдата-разведчика +20%", power: 5000 },
         { id: 19, type: "vertical", colors: ['purple','purple','purple','purple'], length: 4, unit: 'army', bonusType: 'defense', bonusId: 12, rarity: 'rare', name: "В - Ф Ф Ф Ф", description: "Защита армии +20%", power: 5000 },
-        { id: 20, type: "vertical", colors: ['yellow','yellow','yellow','yellow'], length:
+        { id: 20, type: "vertical", colors: ['yellow','yellow','yellow','yellow'], length: 4, unit: 'army', bonusType: 'health', bonusId: 13, rarity: 'rare', name: "В - Ж Ж Ж Ж", description: "Здоровье армии +20%", power: 5000 }
+    ];
+
+    const presetCombinations = {
+        shooter: [
+            ['red','red','red','red','blue','white','red'],
+            ['red','yellow','yellow','yellow','yellow','purple','white'],
+            ['red','yellow','purple','purple','purple','purple','blue'],
+            ['red','yellow','red','white','blue','purple','white'],
+            ['blue','yellow','purple','white','yellow','purple','red']
+        ],
+        scout: [
+            ['blue','blue','blue','blue','yellow','purple','blue'],
+            ['blue','yellow','yellow','yellow','yellow','purple','white'],
+            ['blue','white','red','purple','yellow','purple','red'],
+            ['blue','yellow','yellow','white','yellow','purple','white'],
+            ['purple','purple','purple','purple','red','white','blue']
+        ],
+        fighter: [
+            ['white','white','white','white','red','white','blue'],
+            ['white','yellow','yellow','yellow','yellow','purple','white'],
+            ['white','yellow','purple','purple','purple','purple','red'],
+            ['white','yellow','blue','white','red','purple','white'],
+            ['red','yellow','purple','blue','yellow','purple','blue']
+        ]
+    };
+
+    // ============ СОСТОЯНИЕ ============
+    let state = {
+        board: Array(TOTAL_CELLS).fill(null),
+        selectedSoldierTypes: ['scout'],
+        mode: 'combos',
+        flowerCounts: { white: 0, blue: 0, purple: 0, yellow: 0, red: 0 },
+        usedCombinations: [],
+        combinationPlacements: {},
+        activeBonuses: []
+    };
+
+    // ============ УТИЛИТЫ ============
+    function arraysEqual(a, b) { if (a.length !== b.length) return false; for (let i=0;i<a.length;i++) if (a[i]!==b[i]) return false; return true; }
+    function getPowerByLength(len) { return len === 3 ? 2000 : len === 4 ? 5000 : 1000; }
+    function fmt(n) { return n >= 1000000 ? (n/1000000).toFixed(1)+'M' : n >= 1000 ? (n/1000).toFixed(1)+'K' : String(n); }
+
+    // SVG-цветок
+    function flowerSvg(color, letter) {
+        const fill = colorMap[color] || '#888';
+        const stroke = color === 'white' ? '#999' : '#000';
+        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
+            <circle cx="50" cy="50" r="20" fill="rgba(0,0,0,0.25)"/>
+            <text x="50" y="58" text-anchor="middle" font-size="24" font-weight="bold" fill="${color==='white'?'#333':'#fff'}">${letter}</text>
+        </svg>`;
+    }
+
+    // ============ ОТРИСОВКА ПОЛЯ ============
+    function renderBoard() {
+        const grid = document.getElementById('fbGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        for (let i = 0; i < TOTAL_CELLS; i++) {
+            const color = state.board[i];
+            const cell = document.createElement('div');
+            cell.className = 'fb-cell' + (color ? ' fb-active' : '');
+            if (color) {
+                const info = flowerColors.find(c => c.id === color);
+                cell.innerHTML = flowerSvg(color, info ? info.letter : '?');
+            } else {
+                cell.innerHTML = '<span style="color:var(--muted);font-size:12px;">+</span>';
+            }
+            cell.addEventListener('click', () => {
+                if (state.board[i]) state.board[i] = null;
+                else state.board[i] = state.selectedColor || 'white';
+                recalc();
+            });
+            grid.appendChild(cell);
+        }
+    }
+
+    // ============ БОНУСЫ ============
+    function findCombinationsOnBoard() {
+        const found = [];
+        const lengths = [...new Set(combinations.map(c => c.colors.length))].sort((a,b)=>b-a);
+        for (let row = 0; row < ROWS; row++) {
+            for (let startCol = 0; startCol < COLS; startCol++) {
+                for (const len of lengths) {
+                    if (startCol + len > COLS) continue;
+                    const pattern = [], colors = [];
+                    for (let i=0;i<len;i++) { const idx = row*COLS + startCol + i; pattern.push(idx); colors.push(state.board[idx]); }
+                    if (colors.every(c => c !== null)) {
+                        const combo = combinations.find(c => c.type === 'horizontal' && c.colors.length === len && arraysEqual(c.colors, colors));
+                        if (combo) found.push({ combo, pattern, colors });
+                    }
+                }
+            }
+        }
+        for (let col = 0; col < COLS; col++) {
+            for (let startRow = 0; startRow < ROWS; startRow++) {
+                for (const len of lengths) {
+                    if (startRow + len > ROWS) continue;
+                    const pattern = [], colors = [];
+                    for (let i=0;i<len;i++) { const idx = (startRow + i)*COLS + col; pattern.push(idx); colors.push(state.board[idx]); }
+                    if (colors.every(c => c !== null)) {
+                        const combo = combinations.find(c => c.type === 'vertical' && c.colors.length === len && arraysEqual(c.colors, colors));
+                        if (combo) found.push({ combo, pattern, colors });
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    function recalc() {
+        const all = findCombinationsOnBoard();
+        const byId = new Map();
+        for (const p of all) if (!byId.has(p.combo.id)) byId.set(p.combo.id, p);
+        state.combinationPlacements = {};
+        state.usedCombinations = [];
+        state.activeBonuses = [];
+        const covered = new Set();
+        for (const p of byId.values()) {
+            state.combinationPlacements[p.combo.id] = p;
+            state.usedCombinations.push(p.combo.id);
+            const key = p.combo.unit + '|' + p.combo.bonusType;
+            if (!covered.has(key)) {
+                covered.add(key);
+                state.activeBonuses.push({ unit: p.combo.unit, type: p.combo.bonusType, value: p.combo.rarity === 'rare' ? 20 : (p.combo.unit === 'army' ? 5 : 10) });
+            }
+        }
+        updateUI();
+    }
+
+    function updateUI() {
+        const placed = state.board.filter(c => c).length;
+        const countEl = document.getElementById('fbFlowerCountDisplay');
+        if (countEl) countEl.textContent = placed + '/35';
+        const combosEl = document.getElementById('fbCombinationsCount');
+        if (combosEl) combosEl.textContent = state.usedCombinations.length;
+        let totalPower = 0;
+        for (const id of state.usedCombinations) {
+            const combo = combinations.find(c => c.id === id);
+            if (combo) totalPower += combo.power || getPowerByLength(combo.colors.length);
+        }
+        const powerEl = document.getElementById('fbTotalPowerValue');
+        if (powerEl) powerEl.textContent = '+' + fmt(totalPower);
+        renderCombosList();
+    }
+
+    function renderCombosList() {
+        const list = document.getElementById('fbCombinationsListContainer');
+        if (!list) return;
+        if (state.usedCombinations.length === 0) {
+            list.innerHTML = `<div class="fb-empty"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg><h5>Комбинации не найдены</h5><p>Разместите цветки на доске или нажмите «Найти»</p></div>`;
+            return;
+        }
+        list.innerHTML = '';
+        for (const id of state.usedCombinations) {
+            const combo = combinations.find(c => c.id === id);
+            if (!combo) continue;
+            const div = document.createElement('div');
+            div.className = 'fb-combo-item';
+            div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--panel-3,#24221a);border:1px solid var(--line,#2c2818);';
+            div.innerHTML = `<div><div style="font-weight:700;font-size:13px;color:var(--ink,#ece5d3)">${combo.name}</div><div style="font-size:12px;color:var(--ink-2,#a39c86)">${combo.description}</div></div><span class="tool-badge tool-badge-ready">+${combo.power||2000}</span>`;
+            list.appendChild(div);
+        }
+    }
+
+    // ============ РАСЧЁТ ЦВЕТОВ ============
+    function renderColorControls() {
+        const wrap = document.getElementById('fbFlowerColorDistribution');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        flowerColors.forEach(c => {
+            const row = document.createElement('div');
+            row.className = 'fb-color-row';
+            row.innerHTML = `
+                <div style="width:24px;height:24px;">${flowerSvg(c.id, c.letter)}</div>
+                <span class="fb-color-name">${c.name}</span>
+                <button class="fb-ctrl-btn" data-color="${c.id}" data-delta="-1">−</button>
+                <input type="number" min="0" max="35" value="${state.flowerCounts[c.id]||0}" data-color="${c.id}">
+                <button class="fb-ctrl-btn" data-color="${c.id}" data-delta="1">+</button>
+            `;
+            wrap.appendChild(row);
+        });
+        wrap.querySelectorAll('button[data-delta]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const c = btn.dataset.color, d = parseInt(btn.dataset.delta);
+                state.flowerCounts[c] = Math.max(0, (state.flowerCounts[c]||0) + d);
+                renderColorControls();
+            });
+        });
+        wrap.querySelectorAll('input[data-color]').forEach(inp => {
+            inp.addEventListener('change', () => {
+                const c = inp.dataset.color;
+                state.flowerCounts[c] = Math.max(0, parseInt(inp.value)||0);
+            });
+        });
+    }
+
+    // ============ ПОИСК (перебор) ============
+    function buildBoardFromCounts() {
+        const total = Object.values(state.flowerCounts).reduce((a,b)=>a+b,0);
+        if (total <= 0) return;
+        // Простой жадный перебор: идём по комбинациям приоритета
+        const board = Array(TOTAL_CELLS).fill(null);
+        const remaining = { ...state.flowerCounts };
+        const used = new Set();
+        const placements = [];
+        for (const combo of combinations) {
+            const len = combo.colors.length;
+            if (combo.type === 'horizontal') {
+                for (let r=0;r<ROWS;r++) for (let sc=0;sc+len<=COLS;sc++) {
+                    const pattern = []; for (let i=0;i<len;i++) pattern.push(r*COLS+sc+i);
+                    placements.push({ combo, pattern });
+                }
+            } else {
+                for (let c=0;c<COLS;c++) for (let sr=0;sr+len<=ROWS;sr++) {
+                    const pattern = []; for (let i=0;i<len;i++) pattern.push((sr+i)*COLS+c);
+                    placements.push({ combo, pattern });
+                }
+            }
+        }
+        // Сортируем по приоритету: rare > 4 цвета > 3 цвета
+        placements.sort((a,b) => {
+            const score = (p) => (p.combo.rarity === 'rare' ? 1000 : 0) + p.combo.colors.length * 100 + (state.selectedSoldierTypes.includes(p.combo.unit) ? 500 : 0);
+            return score(b) - score(a);
+        });
+        for (const p of placements) {
+            if (used.has(p.combo.id)) continue;
+            const need = {};
+            let ok = true, newCells = 0;
+            for (let i=0;i<p.pattern.length;i++) {
+                const cell = p.pattern[i], color = p.combo.colors[i];
+                if (board[cell] === null) { need[color] = (need[color]||0)+1; newCells++; }
+                else if (board[cell] !== color) { ok = false; break; }
+            }
+            if (!ok) continue;
+            for (const c in need) if ((remaining[c]||0) < need[c]) { ok = false; break; }
+            if (!ok) continue;
+            for (let i=0;i<p.pattern.length;i++) {
+                const cell = p.pattern[i];
+                if (board[cell] === null) { board[cell] = p.combo.colors[i]; remaining[p.combo.colors[i]]--; }
+            }
+            used.add(p.combo.id);
+        }
+        state.board = board;
+        recalc();
+        renderBoard();
+    }
+
+    // ============ ПРЕСЕТЫ ============
+    function loadPreset(type) {
+        const preset = presetCombinations[type] || presetCombinations.scout;
+        state.board = [];
+        for (const row of preset) for (const cell of row) state.board.push(cell);
+        recalc();
+        renderBoard();
+    }
+
+    // ============ ЭКСПОРТ / ИМПОРТ ============
+    function getExportJson() {
+        const boardStr = state.board.map(c => c ? c[0] : '.').join('');
+        return JSON.stringify({ v: "3.0", s: state.selectedSoldierTypes, b: boardStr });
+    }
+    function importFromJson(json) {
+        try {
+            const data = JSON.parse(json);
+            const colorByLetter = { 'w': 'white', 'b': 'blue', 'p': 'purple', 'y': 'yellow', 'r': 'red' };
+            const b = data.b || '';
+            if (b.length === TOTAL_CELLS) {
+                state.board = b.split('').map(ch => ch === '.' ? null : (colorByLetter[ch] || 'white'));
+                if (data.s) state.selectedSoldierTypes = data.s;
+                recalc(); renderBoard();
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    // ============ UI ============
+    function bindUI() {
+        document.querySelectorAll('.fb-soldier-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.dataset.type;
+                state.selectedSoldierTypes = [type];
+                document.querySelectorAll('.fb-soldier-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+            });
+        });
+        document.querySelectorAll('.fb-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                document.querySelectorAll('.fb-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+            });
+        });
+        const findBtn = document.getElementById('fbApplyAiBtn');
+        if (findBtn) findBtn.addEventListener('click', () => {
+            buildBoardFromCounts();
+        });
+        const presetBtn = document.getElementById('fbLoadPresetBtn');
+        if (presetBtn) presetBtn.addEventListener('click', () => {
+            loadPreset(state.selectedSoldierTypes[0] || 'scout');
+        });
+        const resetBtn = document.getElementById('fbResetBtn');
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+            state.board = Array(TOTAL_CELLS).fill(null);
+            recalc(); renderBoard();
+        });
+
+        const exportBtn = document.getElementById('fbExportBtn');
+        if (exportBtn) exportBtn.addEventListener('click', () => {
+            document.getElementById('fbExportJsonCode').textContent = getExportJson();
+            showModal('fbExportModal');
+        });
+        const copyBtn = document.getElementById('fbCopyExportBtn');
+        if (copyBtn) copyBtn.addEventListener('click', () => {
+            const txt = document.getElementById('fbExportJsonCode').textContent;
+            if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        });
+        const importBtn = document.getElementById('fbImportExecuteBtn');
+        if (importBtn) importBtn.addEventListener('click', () => {
+            const txt = document.getElementById('fbImportJsonInput').value;
+            if (importFromJson(txt)) { showNotification('Импорт выполнен'); }
+            else { showNotification('Ошибка импорта'); }
+        });
+        const allBtn = document.getElementById('fbViewAllCombinationsBtn');
+        if (allBtn) allBtn.addEventListener('click', () => {
+            renderAllCombinations();
+            showModal('fbAllCombinationsModal');
+        });
+        const instrBtn = document.getElementById('fbInstructionsBtn');
+        if (instrBtn) instrBtn.addEventListener('click', () => showModal('fbInstructionsModal'));
+        const presetModalBtn = document.getElementById('fbPresetBtn');
+        if (presetModalBtn) presetModalBtn.addEventListener('click', () => {
+            renderPresetBoards();
+            showModal('fbPresetCombinationsModal');
+        });
+        document.querySelectorAll('.load-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                loadPreset(btn.dataset.soldierType);
+                hideModal('fbPresetCombinationsModal');
+            });
+        });
+    }
+
+    function showModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (window.bootstrap && window.bootstrap.Modal) window.bootstrap.Modal.getOrCreateInstance(el).show();
+        else el.classList.add('is-open', 'is-in');
+    }
+    function hideModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (window.bootstrap && window.bootstrap.Modal) window.bootstrap.Modal.getOrCreateInstance(el).hide();
+        else el.classList.remove('is-in', 'is-open');
+    }
+    function showNotification(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        div.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--amber,#c6a259);color:#16150e;padding:10px 18px;border-radius:10px;font-weight:700;z-index:9999;';
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 2000);
+    }
+
+    function renderAllCombinations() {
+        const wrap = document.getElementById('fbAllCombinationsList');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        for (const combo of combinations) {
+            const div = document.createElement('div');
+            div.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--panel-3,#24221a);border:1px solid var(--line,#2c2818);margin-bottom:6px;';
+            const flowers = combo.colors.map(c => `<span style="display:inline-block;width:26px;height:26px;vertical-align:middle;">${flowerSvg(c, flowerColors.find(f=>f.id===c)?.letter||'')}</span>`).join('');
+            div.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;">${flowers}</div><div style="flex:1;font-size:12px;color:var(--ink-2,#a39c86)">${combo.description}</div><span class="tool-badge tool-badge-ready">+${combo.power||2000}</span>`;
+            wrap.appendChild(div);
+        }
+    }
+
+    function renderPresetBoards() {
+        const types = ['shooter','scout','fighter'];
+        for (const t of types) {
+            const el = document.getElementById('fbPresetBoard' + t.charAt(0).toUpperCase() + t.slice(1));
+            if (!el) continue;
+            el.innerHTML = '';
+            const preset = presetCombinations[t];
+            for (const row of preset) for (const color of row) {
+                const cell = document.createElement('div');
+                cell.className = 'fb-preset-cell';
+                const info = flowerColors.find(f => f.id === color);
+                cell.innerHTML = flowerSvg(color, info ? info.letter : '');
+                el.appendChild(cell);
+            }
+        }
+    }
+
+    // ============ СТАРТ ============
+    function init() {
+        state.selectedColor = 'white';
+        bindUI();
+        renderBoard();
+        renderColorControls();
+        renderPresetBoards();
+        recalc();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
