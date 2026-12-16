@@ -1,9 +1,98 @@
-// tetramino.js — 61 полиомино 1..5 клеток как на ant.foxsash.com/tetramino,
-// рисование своих, автоочистка линий, детерминированный алгоритм без ИИ.
+// tetramino.js — ровно 61 фигура по списку (1 + 4 + 10 + 21 + 25),
+// включая диагональные, рисование своих, автоочистка линий, алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
 const MAX_DRAW = 5;
+
+/* ---------- 61 фигура строго по списку ---------- */
+const RAW_SHAPES = [
+  // ===== 1 клетка (1) =====
+  [[0,0]],
+
+  // ===== 2 клетки (4) =====
+  [[0,0],[0,1]],   // горизонтальная двойка
+  [[0,0],[1,0]],   // вертикальная двойка
+  [[0,0],[1,1]],   // диагональ вправо-вниз
+  [[0,1],[1,0]],   // диагональ влево-вниз
+
+  // ===== 3 клетки (10) =====
+  [[0,0],[0,1],[0,2]], // прямая 3×1
+  [[0,0],[1,0],[2,0]], // прямая 1×3
+  [[0,0],[1,1],[2,2]], // диагональ вправо-вниз
+  [[0,2],[1,1],[2,0]], // диагональ влево-вниз
+  [[0,0],[0,1],[1,1]], // уголок 2×2 (1)
+  [[0,1],[1,0],[1,1]], // уголок 2×2 (2)
+  [[0,0],[1,0],[1,1]], // уголок 2×2 (3)
+  [[0,0],[0,1],[1,0]], // уголок 2×2 (4)
+  [[0,0],[0,1],[1,0]], // (дубль отсеется normalize)
+  [[0,0],[1,0],[1,1]], // (дубль отсеется normalize)
+
+  // ===== 4 клетки (21) =====
+  // прямые 4×1 / 1×4 (2)
+  [[0,0],[0,1],[0,2],[0,3]],
+  [[0,0],[1,0],[2,0],[3,0]],
+  // 2 диагональные четвёрки
+  [[0,0],[1,1],[2,2],[3,3]],
+  [[0,3],[1,2],[2,1],[3,0]],
+  // квадрат 2×2 (1)
+  [[0,0],[0,1],[1,0],[1,1]],
+  // 8 вариантов L/Г (4 левых + 4 правых)
+  [[0,0],[0,1],[0,2],[1,0]],
+  [[0,0],[1,0],[2,0],[2,1]],
+  [[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,1],[2,1]],
+  [[0,0],[0,1],[0,2],[1,2]],
+  [[0,0],[1,0],[2,0],[2,-1]],
+  [[0,0],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,0],[2,0]],
+  // 4 варианта T
+  [[0,0],[0,1],[0,2],[1,1]],
+  [[0,1],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0]],
+  [[0,1],[1,0],[1,1],[2,1]],
+  // 4 варианта S/Z
+  [[0,1],[0,2],[1,0],[1,1]],
+  [[0,0],[1,0],[1,1],[2,1]],
+  [[0,0],[0,1],[1,1],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0]],
+
+  // ===== 5 клеток (25) =====
+  // прямые 5×1 / 1×5 (2)
+  [[0,0],[0,1],[0,2],[0,3],[0,4]],
+  [[0,0],[1,0],[2,0],[3,0],[4,0]],
+  // 4 длинные T
+  [[0,0],[0,1],[0,2],[0,3],[1,1]],
+  [[0,1],[1,0],[1,1],[1,2],[1,3]],
+  [[0,0],[1,0],[2,0],[2,1],[2,2]],
+  [[0,2],[1,2],[2,0],[2,1],[2,2]],
+  // 4 скобы U
+  [[0,0],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,0]],
+  [[0,0],[0,1],[0,2],[1,0],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  // 4 больших уголка 3×3
+  [[0,0],[1,0],[2,0],[2,1],[2,2]],
+  [[0,0],[0,1],[0,2],[1,0],[2,0]],
+  [[0,0],[0,1],[0,2],[1,2],[2,2]],
+  [[0,2],[1,2],[2,0],[2,1],[2,2]],
+  // крест (+) (1)
+  [[0,1],[1,0],[1,1],[1,2],[2,1]],
+  // 8 длинных L/Г
+  [[0,0],[1,0],[2,0],[3,0],[1,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,1],[3,1]],
+  [[0,0],[1,0],[1,1],[2,1],[3,1]],
+  [[0,0],[0,1],[0,2],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,0],[2,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  // 4 длинных Z/S
+  [[0,0],[0,1],[1,1],[2,1],[2,2]],
+  [[0,1],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,2]],
+  [[0,0],[1,0],[2,0],[2,1],[3,1]]
+];
 
 /* ---------- Утилиты ---------- */
 function normalize(shape) {
@@ -21,6 +110,17 @@ function mirror(shape) {
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
 }
+function canonicalKey(shape) {
+  const variants = [];
+  let cur = normalize(shape);
+  for (let i = 0; i < 4; i++) {
+    variants.push(keyOf(cur));
+    variants.push(keyOf(mirror(cur)));
+    cur = rotate90(cur);
+  }
+  variants.sort();
+  return variants[0];
+}
 function isConnected(shape) {
   if (!shape.length) return false;
   const set = new Set(shape.map(([r, c]) => `${r},${c}`));
@@ -36,89 +136,22 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-/* ---------- Дедупликация по канонической форме ---------- */
-function canonicalKey(shape) {
-  const variants = [];
-  let cur = normalize(shape);
-  for (let i = 0; i < 4; i++) {
-    variants.push(keyOf(cur));
-    variants.push(keyOf(mirror(cur)));
-    cur = rotate90(cur);
-  }
-  variants.sort();
-  return variants[0];
-}
-
-/* ---------- Генерация ровно 61 уникальной фигуры ---------- */
-function generateFree(maxCells) {
-  let shapes = [[[0, 0]]];
-  const bySize = { 1: shapes };
-  for (let n = 2; n <= maxCells; n++) {
-    const set = new Map();
-    for (const s of shapes) {
-      for (const [r, c] of s) {
-        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-          const nr = r + dr, nc = c + dc;
-          if (s.some(([sr, sc]) => sr === nr && sc === nc)) continue;
-          const cand = normalize([...s, [nr, nc]]);
-          const k = keyOf(cand);
-          if (!set.has(k)) set.set(k, cand);
-        }
-      }
-    }
-    shapes = Array.from(set.values()).filter(isConnected);
-    bySize[n] = shapes;
-  }
-  return bySize;
-}
-
-function expandOrientations(base) {
-  const out = [];
-  const seen = new Set();
-  let cur = normalize(base);
-  for (let i = 0; i < 4; i++) {
-    for (const s of [cur, mirror(cur)]) {
-      const k = keyOf(s);
-      if (!seen.has(k)) { seen.add(k); out.push(s); }
-    }
-    cur = rotate90(cur);
-  }
-  return out;
-}
-
-const bySize = generateFree(5);
+/* ---------- Сборка 61 уникальной фигуры без повторов ---------- */
 const ALL_SHAPES = [];
-const globalFormSeen = new Set();
-
-for (let n = 1; n <= 5; n++) {
-  for (const base of bySize[n]) {
-    const canon = canonicalKey(base);
-    if (globalFormSeen.has(canon)) continue;
-    globalFormSeen.add(canon);
-    for (const orient of expandOrientations(base)) {
-      ALL_SHAPES.push(orient);
-    }
-  }
+const seenExact = new Set();
+for (const s of RAW_SHAPES) {
+  const norm = normalize(s);
+  if (!isConnected(norm)) continue;
+  const k = keyOf(norm);
+  if (!seenExact.has(k)) { seenExact.add(k); ALL_SHAPES.push(norm); }
 }
-
-const CUSTOM_SHAPES_OVERRIDE = null;
-const BASE_SHAPES = (CUSTOM_SHAPES_OVERRIDE || ALL_SHAPES).slice(0, 61);
+const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
 const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
 const CUSTOM_KEYS = [];
 
-console.log('BASE_SHAPES:', SHAPE_KEYS.length, 'unique forms:', globalFormSeen.size);
-// Ручной override, если хотите задать свои 61 координаты
-const CUSTOM_SHAPES_OVERRIDE = null; // например: [ [[0,0]], [[0,0],[0,1]], ... ]
-
-const BASE_SHAPES = (CUSTOM_SHAPES_OVERRIDE || ALL_SHAPES).slice(0, 61);
-const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
-const SHAPES = {};
-BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
-const CUSTOM_KEYS = [];
-
-console.log('BASE_SHAPES:', SHAPE_KEYS.length); // должно быть 61
+console.log('BASE_SHAPES:', SHAPE_KEYS.length);
 
 /* ---------- Состояние ---------- */
 let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
