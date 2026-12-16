@@ -242,16 +242,33 @@ function renderDeck() {
   for (let i = 0; i < 3; i++) {
     const tbl = $('tetrPieceOnDeck' + i);
     if (!tbl) continue;
+
+    tbl.classList.toggle('draw-active', deckMode === 'draw');
     const tds = tbl.querySelectorAll('td');
     tds.forEach(td => td.className = '');
+
     const sh = deck[i];
-    if (!sh) continue;
-    const shape = SHAPES[sh];
-    if (!shape) continue;
-    shape.forEach(([r, c]) => {
-      const idx = r * 5 + c;
-      if (tds[idx]) tds[idx].className = 'filled';
-    });
+    if (!sh || !SHAPES[sh]) continue;
+
+    if (sh.startsWith('DRAW_')) {
+      // Нарисованную фигуру показываем точно по тем клеткам, где провели пальцем/мышью
+      SHAPES[sh].forEach(([r, c]) => {
+        const idx = r * 5 + c;
+        if (tds[idx]) tds[idx].className = 'filled';
+      });
+    } else {
+      // Фигуру из списка центрируем в сетке 5x5
+      const norm = normalize(SHAPES[sh]);
+      const maxR = Math.max(...norm.map(p => p[0]));
+      const maxC = Math.max(...norm.map(p => p[1]));
+      const offsetR = Math.floor((5 - (maxR + 1)) / 2);
+      const offsetC = Math.floor((5 - (maxC + 1)) / 2);
+
+      norm.forEach(([r, c]) => {
+        const idx = (r + offsetR) * 5 + (c + offsetC);
+        if (tds[idx]) tds[idx].className = 'filled';
+      });
+    }
   }
 }
 
@@ -384,68 +401,114 @@ function togglePause() {
   }
 }
 
-/* ---------- Модалка ---------- */
+/* ---------- Режим выбора/рисования на главном экране ---------- */
+let deckMode = 'pick';
+let customDeckGrids = [
+  Array.from({ length: MAX_DRAW }, () => Array(MAX_DRAW).fill(0)),
+  Array.from({ length: MAX_DRAW }, () => Array(MAX_DRAW).fill(0)),
+  Array.from({ length: MAX_DRAW }, () => Array(MAX_DRAW).fill(0))
+];
+let isPointerDrawing = false;
+let activeDrawSlot = null;
+let drawActionValue = 1;
+
+function syncDrawnSlotToDeck(slot) {
+  const cells = [];
+  for (let r = 0; r < MAX_DRAW; r++)
+    for (let c = 0; c < MAX_DRAW; c++)
+      if (customDeckGrids[slot][r][c]) cells.push([r, c]);
+
+  if (!cells.length) {
+    deck[slot] = null;
+  } else {
+    const key = `DRAW_${slot}`;
+    SHAPES[key] = cells;
+    deck[slot] = key;
+  }
+  renderDeck();
+}
+
+function applyDrawCell(slot, r, c) {
+  const grid = customDeckGrids[slot];
+  if (drawActionValue === 1) {
+    if (grid[r][c] === 1 || grid.flat().filter(Boolean).length >= MAX_DRAW) return;
+    grid[r][c] = 1;
+  } else {
+    if (grid[r][c] === 0) return;
+    grid[r][c] = 0;
+  }
+  syncDrawnSlotToDeck(slot);
+}
+
+function clearAllDrawnSlots() {
+  for (let i = 0; i < 3; i++) {
+    customDeckGrids[i] = Array.from({ length: MAX_DRAW }, () => Array(MAX_DRAW).fill(0));
+    if (deck[i] && deck[i].startsWith('DRAW_')) deck[i] = null;
+  }
+  renderDeck();
+}
+
+function setupMainDeckControls() {
+  const deckContainer = document.querySelector('.tetr-pieces-on-deck-container');
+  if (!deckContainer || $('tetrDeckModeBar')) return;
+
+  const bar = document.createElement('div');
+  bar.id = 'tetrDeckModeBar';
+  bar.className = 'tetr-deck-mode-bar';
+
+  const btnPick = document.createElement('button');
+  btnPick.type = 'button';
+  btnPick.className = 'tool-action tool-action-ghost active';
+  btnPick.textContent = 'Выбор фигур';
+
+  const btnDraw = document.createElement('button');
+  btnDraw.type = 'button';
+  btnDraw.className = 'tool-action tool-action-ghost';
+  btnDraw.textContent = 'Рисование';
+
+  const btnClearDraw = document.createElement('button');
+  btnClearDraw.type = 'button';
+  btnClearDraw.className = 'tool-action tool-action-ghost';
+  btnClearDraw.textContent = 'Стереть';
+  btnClearDraw.style.display = 'none';
+
+  btnPick.addEventListener('click', () => {
+    deckMode = 'pick';
+    btnPick.classList.add('active');
+    btnDraw.classList.remove('active');
+    btnClearDraw.style.display = 'none';
+    renderDeck();
+  });
+
+  btnDraw.addEventListener('click', () => {
+    deckMode = 'draw';
+    btnDraw.classList.add('active');
+    btnPick.classList.remove('active');
+    btnClearDraw.style.display = '';
+    renderDeck();
+  });
+
+  btnClearDraw.addEventListener('click', clearAllDrawnSlots);
+
+  bar.append(btnPick, btnDraw, btnClearDraw);
+  deckContainer.parentNode.insertBefore(bar, deckContainer);
+}
+
+/* ---------- Модалка выбора (только 61 фигура по центру) ---------- */
 let selectedSlot = null;
 let selectedShapes = [];
-let modalMode = 'pick';
-let drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
-
-let tabsWrap = null, pickTab = null, drawTab = null, pickPane = null, drawPane = null;
-let modalStructureReady = false;
-
-function ensureModalStructure() {
-  if (modalStructureReady || !gridEl) return;
-  gridEl.innerHTML = '';
-
-  tabsWrap = document.createElement('div');
-  tabsWrap.className = 'tetr-mode-tabs';
-
-  pickTab = document.createElement('button');
-  pickTab.type = 'button';
-  pickTab.className = 'tool-action tool-action-ghost';
-  pickTab.textContent = 'Выбор фигур';
-  pickTab.addEventListener('click', () => switchModalMode('pick'));
-
-  drawTab = document.createElement('button');
-  drawTab.type = 'button';
-  drawTab.className = 'tool-action tool-action-ghost';
-  drawTab.textContent = 'Нарисовать свою';
-  drawTab.addEventListener('click', () => switchModalMode('draw'));
-
-  tabsWrap.append(pickTab, drawTab);
-  gridEl.appendChild(tabsWrap);
-
-  pickPane = document.createElement('div');
-  pickPane.id = 'tetrPickPane';
-  gridEl.appendChild(pickPane);
-
-  drawPane = document.createElement('div');
-  drawPane.id = 'tetrDrawPane';
-  drawPane.className = 'tetr-draw-wrap';
-  gridEl.appendChild(drawPane);
-
-  modalStructureReady = true;
-}
-
-function switchModalMode(mode) {
-  modalMode = mode;
-  renderPiecesModal();
-}
 
 function makeShapePreview(shape) {
   const norm = normalize(shape);
   const maxR = Math.max(...norm.map(p => p[0]));
   const maxC = Math.max(...norm.map(p => p[1]));
   const size = 5;
-  const grid = Array.from({length: size}, () => Array(size).fill(0));
+  const grid = Array.from({ length: size }, () => Array(size).fill(0));
 
-  // Вычисляем отступ, чтобы любая фигура встала ровно по центру сетки 5x5
   const offsetR = Math.floor((size - (maxR + 1)) / 2);
   const offsetC = Math.floor((size - (maxC + 1)) / 2);
 
-  norm.forEach(([r, c]) => {
-    grid[r + offsetR][c + offsetC] = 1;
-  });
+  norm.forEach(([r, c]) => { grid[r + offsetR][c + offsetC] = 1; });
 
   const tbl = document.createElement('table');
   tbl.className = 'tetr-shape-preview';
@@ -463,21 +526,20 @@ function makeShapePreview(shape) {
   return tbl;
 }
 
+function renderPiecesModal() {
+  if (!gridEl) return;
+  gridEl.innerHTML = '';
 
-function renderPickPane() {
-  if (!pickPane) return;
-  pickPane.innerHTML = '';
+  const pickPane = document.createElement('div');
+  pickPane.id = 'tetrPickPane';
   const cols = parseInt(colsSelect?.value || '6', 10);
   pickPane.style.display = 'grid';
   pickPane.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 
-  const keys = [...SHAPE_KEYS.slice(0, 61), ...CUSTOM_KEYS];
-
-  keys.forEach(key => {
+  SHAPE_KEYS.slice(0, 61).forEach(key => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-action tool-action-ghost tetr-shape-btn' + (selectedShapes.includes(key) ? ' active' : '');
-    btn.dataset.shape = key;
     btn.appendChild(makeShapePreview(SHAPES[key]));
     btn.addEventListener('click', () => {
       if (selectedShapes.includes(key)) selectedShapes = selectedShapes.filter(s => s !== key);
@@ -487,95 +549,13 @@ function renderPickPane() {
     });
     pickPane.appendChild(btn);
   });
-}
 
-function renderDrawPane() {
-  if (!drawPane) return;
-  drawPane.innerHTML = '';
-
-  const drawTable = document.createElement('table');
-  drawTable.className = 'tetr-draw-grid';
-  const tbody = document.createElement('tbody');
-  for (let r = 0; r < MAX_DRAW; r++) {
-    const tr = document.createElement('tr');
-    for (let c = 0; c < MAX_DRAW; c++) {
-      const td = document.createElement('td');
-      if (drawGrid[r][c]) td.className = 'filled';
-      td.addEventListener('click', () => {
-        if (drawGrid[r][c]) drawGrid[r][c] = 0;
-        else {
-          const count = drawGrid.flat().filter(Boolean).length;
-          if (count >= MAX_DRAW) return;
-          drawGrid[r][c] = 1;
-        }
-        renderDrawPane();
-      });
-      tr.appendChild(td);
-    }
-    tbody.appendChild(tr);
-  }
-  drawTable.appendChild(tbody);
-  drawPane.appendChild(drawTable);
-
-  const controls = document.createElement('div');
-  controls.className = 'tetr-draw-controls';
-
-  const clearBtn2 = document.createElement('button');
-  clearBtn2.type = 'button';
-  clearBtn2.className = 'tool-action tool-action-ghost';
-  clearBtn2.textContent = 'Очистить';
-  clearBtn2.addEventListener('click', () => {
-    drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
-    renderDrawPane();
-  });
-
-  const addBtn = document.createElement('button');
-  addBtn.type = 'button';
-  addBtn.className = 'tool-action tool-action-primary';
-  addBtn.textContent = 'Добавить фигуру';
-  addBtn.addEventListener('click', () => {
-    const cells = [];
-    for (let r = 0; r < MAX_DRAW; r++)
-      for (let c = 0; c < MAX_DRAW; c++) if (drawGrid[r][c]) cells.push([r, c]);
-    if (!cells.length || !isConnected8(cells)) return;
-    const norm = normalize(cells);
-    const key = 'C' + keyOf(norm);
-    SHAPES[key] = norm;
-    if (!CUSTOM_KEYS.includes(key) && !SHAPE_KEYS.includes(key)) CUSTOM_KEYS.push(key);
-    if (selectedShapes.length < 3 && !selectedShapes.includes(key)) selectedShapes.push(key);
-    drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
-    switchModalMode('pick');
-    updatePlaceBtn();
-  });
-
-  controls.append(clearBtn2, addBtn);
-  drawPane.appendChild(controls);
-}
-
-function renderPiecesModal() {
-  ensureModalStructure();
-  if (!modalStructureReady) return;
-
-  pickTab.classList.toggle('active', modalMode === 'pick');
-  drawTab.classList.toggle('active', modalMode === 'draw');
-
-  if (modalMode === 'pick') {
-    pickPane.style.display = 'grid';
-    drawPane.style.display = 'none';
-    renderPickPane();
-  } else {
-    pickPane.style.display = 'none';
-    drawPane.style.display = 'flex';
-    renderDrawPane();
-  }
+  gridEl.appendChild(pickPane);
 }
 
 function openPiecesModal(slot) {
   selectedSlot = slot;
   selectedShapes = [];
-  modalMode = 'pick';
-  drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
-  ensureModalStructure();
   renderPiecesModal();
   updatePlaceBtn();
   if (modalEl) {
@@ -593,12 +573,11 @@ function updatePlaceBtn() {
 }
 
 function confirmPieces() {
-  if (selectedSlot == null) return;
-  if (selectedShapes.length === 0) return;
+  if (selectedSlot == null || selectedShapes.length === 0) return;
   let k = 0;
   for (let i = 0; i < 3 && k < selectedShapes.length; i++) {
     const slot = (selectedSlot + i) % 3;
-    if (!deck[slot]) { deck[slot] = selectedShapes[k++]; }
+    if (!deck[slot]) deck[slot] = selectedShapes[k++];
   }
   renderDeck();
   if (modalEl) {
@@ -610,12 +589,47 @@ function confirmPieces() {
   updatePlaceBtn();
 }
 
+
 function init() {
+  setupMainDeckControls();
+
   for (let i = 0; i < 3; i++) {
     const tbl = $('tetrPieceOnDeck' + i);
     if (!tbl) continue;
-    tbl.addEventListener('click', () => openPiecesModal(i));
+
+    tbl.addEventListener('pointerdown', (e) => {
+      if (deckMode === 'pick') {
+        openPiecesModal(i);
+        return;
+      }
+      const td = e.target.closest('td');
+      if (!td) return;
+      const idx = Array.from(tbl.querySelectorAll('td')).indexOf(td);
+      if (idx < 0) return;
+
+      isPointerDrawing = true;
+      activeDrawSlot = i;
+      const r = Math.floor(idx / 5), c = idx % 5;
+      drawActionValue = customDeckGrids[i][r][c] ? 0 : 1;
+      applyDrawCell(i, r, c);
+    });
   }
+
+  document.addEventListener('pointermove', (e) => {
+    if (!isPointerDrawing || deckMode !== 'draw' || activeDrawSlot === null) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el) return;
+    const td = el.closest('td');
+    const tbl = el.closest('.tetr-piece-on-deck');
+    if (!td || !tbl || tbl.id !== 'tetrPieceOnDeck' + activeDrawSlot) return;
+
+    const idx = Array.from(tbl.querySelectorAll('td')).indexOf(td);
+    if (idx >= 0) applyDrawCell(activeDrawSlot, Math.floor(idx / 5), idx % 5);
+  });
+
+  document.addEventListener('pointerup', () => { isPointerDrawing = false; activeDrawSlot = null; });
+  document.addEventListener('pointercancel', () => { isPointerDrawing = false; activeDrawSlot = null; });
+
   if (boardEl) {
     boardEl.addEventListener('click', (e) => {
       const td = e.target.closest('td');
@@ -631,7 +645,10 @@ function init() {
   }
   if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
   if (repeatBtn) repeatBtn.addEventListener('click', undo);
-  if (clearBtn) clearBtn.addEventListener('click', newGame);
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    clearAllDrawnSlots();
+    newGame();
+  });
   if (placeBtn) placeBtn.addEventListener('click', confirmPieces);
 
   function applyZoom() {
@@ -647,7 +664,7 @@ function init() {
     speed = parseInt(speedInput.value, 10) || 3;
     speedInput.addEventListener('input', () => { speed = parseInt(speedInput.value, 10) || 3; if (speedValue) speedValue.textContent = speed; });
   }
-  if (colsSelect) colsSelect.addEventListener('change', () => { if (modalMode === 'pick') renderPiecesModal(); });
+  if (colsSelect) colsSelect.addEventListener('change', () => { renderPiecesModal(); });
 
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') { e.preventDefault(); running = false; paused = true; if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-play"></i>'; }
