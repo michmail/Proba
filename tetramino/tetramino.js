@@ -285,6 +285,7 @@ function countScore() {
   return pts;
 }
 
+
 /* ---------- Оценка выгодности позиции для AI (только строки и столбцы) ---------- */
 function heuristic() {
   let h = 0;
