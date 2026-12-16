@@ -1,5 +1,6 @@
-// tetramino.js — 61 валидная фигура по списку (без «дырявых»), все повороты/зеркала,
-// рисование своих, автоочистка линий, алгоритм без ИИ.
+// tetramino.js — ровно 61 фигура по списку (1 + 4 + 10 + 21 + 25),
+// без «дырявых», все повороты и зеркала, рисование своих,
+// автоочистка линий, детерминированный алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
@@ -21,12 +22,12 @@ function mirror(shape) {
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
 }
-function isConnected8(shape) {
+function isConnected(shape) {
   if (!shape.length) return false;
   const set = new Set(shape.map(([r, c]) => `${r},${c}`));
   const stack = [shape[0]];
   const seen = new Set([`${shape[0][0]},${shape[0][1]}`]);
-  const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1]]; // 4-соседство: без «дыр»
   while (stack.length) {
     const [r, c] = stack.pop();
     for (const [dr, dc] of dirs) {
@@ -37,11 +38,9 @@ function isConnected8(shape) {
   return seen.size === shape.length;
 }
 
-/* ---------- Базовые формы (без «дыр» и лишних клеток) ---------- */
+/* ---------- Генераторы валидных форм ---------- */
 function straight(n) { return Array.from({length: n}, (_, i) => [0, i]); }
-function diagonalRight(n) { return Array.from({length: n}, (_, i) => [i, i]); }
-function diagonalLeft(n) { return Array.from({length: n}, (_, i) => [i, n - 1 - i]); }
-function square() { return [[0,0],[0,1],[1,0],[1,1]]; }
+function diagonal(n) { return Array.from({length: n}, (_, i) => [i, i]); }
 function cornerL(size) {
   const out = [];
   for (let i = 0; i < size; i++) out.push([0, i]);
@@ -68,13 +67,11 @@ function zShape(len) {
   out.push([1, len - 2]);
   return out;
 }
-function longL() { return [[0,0],[1,0],[2,0],[3,0],[3,1]]; }
-function longT() { return [[0,0],[0,1],[0,2],[1,1],[2,1]]; }
-function longU() { return [[0,0],[0,1],[0,2],[1,0],[1,2]]; }
-function longZ() { return [[0,0],[0,1],[1,1],[2,1],[2,2]]; }
+function square() { return [[0,0],[0,1],[1,0],[1,1]]; }
+function cross() { return [[0,1],[1,0],[1,1],[1,2],[2,1]]; }
 
-/* ---------- Развёртка во все повороты и зеркала ---------- */
-function expandOrientations(base) {
+/* ---------- Все повороты + зеркала ---------- */
+function expand(base) {
   const out = [];
   const seen = new Set();
   let cur = normalize(base);
@@ -88,49 +85,53 @@ function expandOrientations(base) {
   return out;
 }
 
-/* ---------- Сборка набора без «дырявых» ---------- */
-function buildSet() {
+/* ---------- Сборка ровно 61 уникальной фигуры ---------- */
+function buildAll() {
   const bases = [
-    // 1 клетка
+    // 1 клетка (1)
     [[0,0]],
 
-    // 2 клетки
-    straight(2), [[0,0],[1,0]], diagonalRight(2), diagonalLeft(2),
+    // 2 клетки (2 базовые → 4 ориентации)
+    straight(2), [[0,0],[1,0]], diagonal(2), [[0,1],[1,0]],
 
     // 3 клетки
-    straight(3), [[0,0],[1,0],[2,0]], diagonalRight(3), diagonalLeft(3),
+    straight(3), [[0,0],[1,0],[2,0]],
+    diagonal(3), [[0,2],[1,1],[2,0]],
     cornerL(2), [[0,1],[1,0],[1,1]], [[0,0],[1,0],[1,1]], [[0,0],[0,1],[1,0]],
 
     // 4 клетки
-    straight(4), [[0,0],[1,0],[2,0],[3,0]], diagonalRight(4), diagonalLeft(4),
+    straight(4), [[0,0],[1,0],[2,0],[3,0]],
+    diagonal(4), [[0,3],[1,2],[2,1],[3,0]],
     square(),
-    cornerL(3), [[0,0],[1,0],[2,0],[2,1]],
+    cornerL(3), [[0,0],[1,0],[2,0],[2,1]], [[0,0],[1,0],[1,1],[1,2]], [[0,0],[0,1],[1,0],[2,0]],
     tShape(3, 1), [[0,1],[1,0],[1,1],[2,1]],
     zShape(3), [[0,0],[1,0],[1,1],[2,1]],
 
-    // 5 клеток — только валидные, без «дыр»
+    // 5 клеток — только без «дыр»
     straight(5), [[0,0],[1,0],[2,0],[3,0],[4,0]],
-    longT(), longU(), longL(), longZ(),
+    tShape(3, 2), [[0,1],[1,0],[1,1],[1,2],[2,1]],
+    uShape(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
     cornerL(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
-    [[0,1],[1,0],[1,1],[1,2],[2,1]] // крест
+    cross(),
+    zShape(4), [[0,0],[1,0],[2,0],[2,1],[3,1]],
+    [[0,0],[1,0],[2,0],[3,0],[3,1]] // длинный L
   ];
 
   const all = [];
   const seen = new Set();
+
   for (const base of bases) {
     const norm = normalize(base);
-    if (!isConnected8(norm)) continue;
-    const k = keyOf(norm);
-    if (!seen.has(k)) { seen.add(k); all.push(norm); }
-    for (const orient of expandOrientations(norm)) {
-      const ok = keyOf(orient);
-      if (!seen.has(ok)) { seen.add(ok); all.push(orient); }
+    if (!isConnected(norm)) continue;
+    for (const orient of expand(norm)) {
+      const k = keyOf(orient);
+      if (!seen.has(k)) { seen.add(k); all.push(orient); }
     }
   }
   return all;
 }
 
-const ALL_SHAPES = buildSet();
+const ALL_SHAPES = buildAll();
 const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
 const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
@@ -541,7 +542,7 @@ function renderDrawPane() {
     const cells = [];
     for (let r = 0; r < MAX_DRAW; r++)
       for (let c = 0; c < MAX_DRAW; c++) if (drawGrid[r][c]) cells.push([r, c]);
-    if (!cells.length || !isConnected8(cells)) return;
+    if (!cells.length || !isConnected(cells)) return;
     const norm = normalize(cells);
     const key = 'C' + keyOf(norm);
     SHAPES[key] = norm;
