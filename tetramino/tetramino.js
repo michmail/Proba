@@ -201,15 +201,22 @@ function clearCompletedLines() {
   return lines * 9;
 }
 
+/* ---------- Рендер поля с толстыми границами 3×3 ---------- */
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
   let i = 0;
-  for (let r = 0; r < SIZE; r++)
+  for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const td = cells[i++];
-      if (td) td.className = board[r][c] ? 'filled' : '';
+      if (!td) continue;
+      const classes = [];
+      if (board[r][c]) classes.push('filled');
+      if ((c + 1) % BOX === 0 && c < SIZE - 1) classes.push('box-right');
+      if ((r + 1) % BOX === 0 && r < SIZE - 1) classes.push('box-bottom');
+      td.className = classes.join(' ');
     }
+  }
   if (scoreEl) scoreEl.textContent = score;
   if (moveEl) moveEl.textContent = `Ход: ${moves} / ${totalMoves}`;
   if (repeatBtn) repeatBtn.disabled = history.length === 0;
