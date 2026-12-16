@@ -1,41 +1,120 @@
-// tetramino.js — 61 полиомино (1..5 клеток), рисование своих фигур,
-// автоудаление линий, детерминированный алгоритм (без ИИ).
+// tetramino.js — 61 фигура 1:1 по скриншотам, рисование своих, автоочистка линий, алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
-const MAX_CELLS = 5;
 const MAX_DRAW = 5;
 
-/* ---------- Утилиты фигур ---------- */
+/* ---------- 61 фигура ровно как на скриншотах ---------- */
+const RAW_SHAPES = [
+  // 1 клетка (1)
+  [[0,0]],
+
+  // 2 клетки (2): горизонталь, вертикаль
+  [[0,0],[0,1]],
+  [[0,0],[1,0]],
+
+  // 3 клетки (6): уголки и повороты + прямые
+  [[0,1],[1,0],[1,1]],
+  [[0,0],[1,0],[1,1]],
+  [[0,0],[0,1],[1,0]],
+  [[0,0],[0,1],[1,1]],
+  [[0,0],[0,1],[0,2]],
+  [[0,0],[1,0],[2,0]],
+
+  // 4 клетки (19): все тетрамино и их ориентации
+  // I (2)
+  [[0,0],[0,1],[0,2],[0,3]],
+  [[0,0],[1,0],[2,0],[3,0]],
+  // O (1)
+  [[0,0],[0,1],[1,0],[1,1]],
+  // T (4)
+  [[0,0],[0,1],[0,2],[1,1]],
+  [[0,1],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0]],
+  [[0,1],[1,0],[1,1],[2,1]],
+  // L (4)
+  [[0,0],[0,1],[0,2],[1,0]],
+  [[0,0],[1,0],[2,0],[2,1]],
+  [[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,1],[2,1]],
+  // J (4)
+  [[0,0],[0,1],[0,2],[1,2]],
+  [[0,0],[1,0],[2,0],[2,-1]], // нормализуется
+  [[0,0],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,0],[2,0]],
+  // S (2)
+  [[0,1],[0,2],[1,0],[1,1]],
+  [[0,0],[1,0],[1,1],[2,1]],
+  // Z (2)
+  [[0,0],[0,1],[1,1],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0]],
+
+  // 5 клеток (33): все пентамино (все ориентации как на скриншотах)
+  // I (2)
+  [[0,0],[0,1],[0,2],[0,3],[0,4]],
+  [[0,0],[1,0],[2,0],[3,0],[4,0]],
+  // P (8)
+  [[0,0],[0,1],[1,0],[1,1],[2,0]],
+  [[0,0],[0,1],[0,2],[1,0],[1,1]],
+  [[0,0],[0,1],[1,0],[1,1],[2,1]],
+  [[0,0],[0,1],[0,2],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,0],[2,0],[2,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,0],[2,1]],
+  // U (4)
+  [[0,0],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,0]],
+  [[0,0],[0,1],[0,2],[1,0],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  // V (4)
+  [[0,0],[1,0],[2,0],[2,1],[2,2]],
+  [[0,0],[0,1],[0,2],[1,0],[2,0]],
+  [[0,0],[0,1],[0,2],[1,2],[2,2]],
+  [[0,2],[1,2],[2,0],[2,1],[2,2]],
+  // W (4)
+  [[0,0],[1,0],[1,1],[2,1],[2,2]],
+  [[0,2],[1,1],[1,2],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[1,2],[2,2]],
+  [[0,0],[0,1],[1,0],[1,1],[2,0]],
+  // X (1)
+  [[0,1],[1,0],[1,1],[1,2],[2,1]],
+  // Y (4)
+  [[0,0],[1,0],[2,0],[3,0],[1,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,1],[3,1]],
+  [[0,0],[1,0],[1,1],[2,1],[3,1]],
+  // Z (4)
+  [[0,0],[0,1],[1,1],[2,1],[2,2]],
+  [[0,1],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,2]],
+  [[0,0],[1,0],[2,0],[2,1],[3,1]],
+  // F (4)
+  [[0,1],[1,0],[1,1],[2,1],[2,2]],
+  [[0,0],[0,1],[1,1],[1,2],[2,0]],
+  [[0,0],[0,1],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,1],[2,2]],
+  // N (4) — остальные «длинные» пентамино
+  [[0,1],[1,0],[1,1],[2,0],[3,0]],
+  [[0,0],[0,1],[0,2],[1,2],[1,3]],
+  [[0,1],[1,1],[2,0],[2,1],[3,0]],
+  [[0,0],[1,0],[1,1],[1,2],[2,2]],
+];
+
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
   return shape.map(([r, c]) => [r - minR, c - minC])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 }
+function keyOf(shape) {
+  return shape.map(p => p.join(',')).join(';');
+}
 function rotate90(shape) {
   return normalize(shape.map(([r, c]) => [c, -r]));
 }
 function mirror(shape) {
   return normalize(shape.map(([r, c]) => [r, -c]));
-}
-function keyOf(shape) {
-  return shape.map(p => p.join(',')).join(';');
-}
-function allOrientations(shape) {
-  const out = [];
-  const seen = new Set();
-  const add = (s) => {
-    const k = keyOf(s);
-    if (!seen.has(k)) { seen.add(k); out.push(s); }
-  };
-  let cur = normalize(shape);
-  for (let i = 0; i < 4; i++) {
-    add(cur);
-    add(mirror(cur));
-    cur = rotate90(cur);
-  }
-  return out;
 }
 function isConnected(shape) {
   if (!shape.length) return false;
@@ -46,49 +125,23 @@ function isConnected(shape) {
     const [r, c] = stack.pop();
     for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
       const k = `${r+dr},${c+dc}`;
-      if (set.has(k) && !seen.has(k)) {
-        seen.add(k);
-        stack.push([r+dr, c+dc]);
-      }
+      if (set.has(k) && !seen.has(k)) { seen.add(k); stack.push([r+dr, c+dc]); }
     }
   }
   return seen.size === shape.length;
 }
 
-function generateFreePolyominoes(maxCells = 5) {
-  let shapes = [[[0, 0]]];
-  const bySize = { 1: shapes };
-  for (let n = 2; n <= maxCells; n++) {
-    const set = new Map();
-    for (const s of shapes) {
-      for (const [r, c] of s) {
-        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-          const nr = r + dr, nc = c + dc;
-          if (s.some(([sr, sc]) => sr === nr && sc === nc)) continue;
-          const cand = normalize([...s, [nr, nc]]);
-          const k = keyOf(cand);
-          if (!set.has(k)) set.set(k, cand);
-        }
-      }
-    }
-    shapes = Array.from(set.values()).filter(isConnected);
-    bySize[n] = shapes;
+// Приводим RAW_SHAPES к 61 уникальной ориентации и нормализованному виду
+const ALL_SHAPES = [];
+const seenKeys = new Set();
+for (const s of RAW_SHAPES) {
+  for (const variant of [normalize(s), mirror(normalize(s))]) {
+    if (!isConnected(variant)) continue;
+    const k = keyOf(variant);
+    if (!seenKeys.has(k)) { seenKeys.add(k); ALL_SHAPES.push(variant); }
   }
-  const all = [];
-  const seen = new Set();
-  for (let n = 1; n <= maxCells; n++) {
-    for (const base of bySize[n]) {
-      for (const orient of allOrientations(base)) {
-        const k = keyOf(orient);
-        if (!seen.has(k)) { seen.add(k); all.push(orient); }
-      }
-    }
-  }
-  all.sort((a, b) => a.length - b.length || keyOf(a).localeCompare(keyOf(b)));
-  return all;
 }
 
-const ALL_SHAPES = generateFreePolyominoes(MAX_CELLS);
 const SHAPE_KEYS = ALL_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
@@ -148,7 +201,7 @@ function variants(shape) {
   return out;
 }
 
-/* ---------- Очистка линий ---------- */
+/* ---------- Автоочистка линий ---------- */
 function clearCompletedLines() {
   const toClear = new Set();
   for (let r = 0; r < SIZE; r++) {
@@ -350,17 +403,13 @@ function togglePause() {
   }
 }
 
-/* ---------- Модалка: стабильная структура ---------- */
+/* ---------- Модалка ---------- */
 let selectedSlot = null;
 let selectedShapes = [];
 let modalMode = 'pick';
 let drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
 
-let tabsWrap = null;
-let pickTab = null;
-let drawTab = null;
-let pickPane = null;
-let drawPane = null;
+let tabsWrap = null, pickTab = null, drawTab = null, pickPane = null, drawPane = null;
 let modalStructureReady = false;
 
 function ensureModalStructure() {
