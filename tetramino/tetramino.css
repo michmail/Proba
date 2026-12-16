@@ -1,6 +1,5 @@
 /* ===== Тетрамино ===== */
 
-/* Центрирование панелей */
 .site-main .tool-toolbar {
   display: grid !important;
   grid-template-columns: 1fr auto 1fr !important;
@@ -53,7 +52,7 @@
   border-collapse: collapse;
   table-layout: fixed;
   background: var(--panel, #16150e);
-  border: 2px solid var(--line-strong, #2c2818);
+  border: 3px solid var(--line-strong, #2c2818);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -65,11 +64,24 @@
   cursor: pointer;
   transition: background .12s ease;
   padding: 0;
+  box-sizing: border-box;
 }
 .tetr-game-board td:hover { background: var(--panel-3, #24221a); }
 .tetr-game-board td.filled {
   background: var(--amber, #c6a259);
   box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25);
+}
+
+/* Толстые линии между квадратами 3×3 */
+.tetr-game-board td.box-right {
+  border-right: 3px solid var(--amber-edge, #8a6a2a) !important;
+}
+.tetr-game-board td.box-bottom {
+  border-bottom: 3px solid var(--amber-edge, #8a6a2a) !important;
+}
+.tetr-game-board td.box-right.box-bottom {
+  border-right: 3px solid var(--amber-edge, #8a6a2a) !important;
+  border-bottom: 3px solid var(--amber-edge, #8a6a2a) !important;
 }
 
 .tetr-pieces-on-deck-container {
