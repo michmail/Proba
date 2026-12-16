@@ -1,0 +1,283 @@
+/* ============================================================
+   Ant Legion Helper — script.js
+   Гарантированно показывает контент. Reveal — опционально.
+   ============================================================ */
+
+(function() {
+    'use strict';
+
+    // ---------------------------------------------------------
+    // 0. SAFETY: сразу убираем opacity: 0 у reveal-элементов
+    // ---------------------------------------------------------
+    var css = document.createElement('style');
+    css.id = 'reveal-safety';
+    css.textContent =
+        '.reveal, .reveal-stagger > * {' +
+        '   opacity: 1 !important;' +
+        '   transform: none !important;' +
+        '   transition: none !important;' +
+        '}';
+    document.head.appendChild(css);
+
+    // ---------------------------------------------------------
+    // 1. Ждём DOM
+    // ---------------------------------------------------------
+    function ready(fn) {
+        if (document.readyState !== 'loading') fn();
+        else document.addEventListener('DOMContentLoaded', fn);
+    }
+
+    ready(function() {
+        console.log('%c🐜 Ant Legion Helper', 'color:#c6a259;font-weight:700', 'initialized');
+
+        // -----------------------------------------------------
+        // 2. THEME
+        // -----------------------------------------------------
+        var themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            var themeLabel = themeToggle.querySelector('.theme-toggle-label');
+            var updateTheme = function() {
+                var isLight = document.documentElement.dataset.theme === 'light';
+                var lang = window.LANG || {};
+                themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+                if (themeLabel) {
+                    themeLabel.textContent = isLight
+                        ? (lang.theme_dark || 'Тёмная')
+                        : (lang.theme_light || 'Светлая');
+                }
+            };
+            updateTheme();
+            themeToggle.addEventListener('click', function() {
+                if (document.documentElement.dataset.theme === 'light') {
+                    delete document.documentElement.dataset.theme;
+                    try { localStorage.setItem('theme', 'dark'); } catch(e) {}
+                } else {
+                    document.documentElement.dataset.theme = 'light';
+                    try { localStorage.setItem('theme', 'light'); } catch(e) {}
+                }
+                updateTheme();
+            });
+        }
+
+        // -----------------------------------------------------
+        // 3. NAVBAR SCROLL + SCROLL PROGRESS
+        // -----------------------------------------------------
+        var navbar = document.getElementById('mainNavbar');
+        function onScroll() {
+            if (navbar) {
+                if (window.scrollY > 40) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            }
+            var progress = document.getElementById('scrollProgress');
+            if (progress) {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+            }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // -----------------------------------------------------
+        // 4. REVEAL — безопасный
+        // -----------------------------------------------------
+        setTimeout(function() {
+            var safety = document.getElementById('reveal-safety');
+            if (safety) safety.remove();
+
+            var els = document.querySelectorAll('.reveal, .reveal-stagger');
+            var vh = window.innerHeight;
+
+            els.forEach(function(el) {
+                var r = el.getBoundingClientRect();
+                if (r.top < vh - 40) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.add('reveal-pending');
+                }
+            });
+
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            entry.target.classList.remove('reveal-pending');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05, rootMargin: '60px' });
+
+                document.querySelectorAll('.reveal-pending').forEach(function(el) {
+                    io.observe(el);
+                });
+
+                setTimeout(function() {
+                    document.querySelectorAll('.reveal-pending').forEach(function(el) {
+                        el.classList.add('visible');
+                        el.classList.remove('reveal-pending');
+                    });
+                }, 2000);
+            } else {
+                document.querySelectorAll('.reveal-pending').forEach(function(el) {
+                    el.classList.add('visible');
+                    el.classList.remove('reveal-pending');
+                });
+            }
+        }, 100);
+
+        // -----------------------------------------------------
+        // 5. COUNT-UP
+        // -----------------------------------------------------
+        var counters = document.querySelectorAll('[data-count]');
+        function animateCount(el) {
+            var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+            var duration = 1600;
+            var start = performance.now();
+            function tick(now) {
+                var t = Math.min((now - start) / duration, 1);
+                var eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(target * eased).toLocaleString('ru-RU');
+                if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        if ('IntersectionObserver' in window) {
+            var countObs = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        animateCount(entry.target);
+                        countObs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            counters.forEach(function(el) { countObs.observe(el); });
+        } else {
+            counters.forEach(animateCount);
+        }
+
+        // -----------------------------------------------------
+        // 6. CURSOR GLOW (только десктоп)
+        // -----------------------------------------------------
+        var glow = document.getElementById('cursorGlow');
+        if (glow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            var mx = 0, my = 0, gx = 0, gy = 0;
+            document.addEventListener('mousemove', function(e) {
+                mx = e.clientX; my = e.clientY;
+            });
+            (function loop() {
+                gx += (mx - gx) * 0.12;
+                gy += (my - gy) * 0.12;
+                glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px) translate(-50%, -50%)';
+                requestAnimationFrame(loop);
+            })();
+        }
+
+        // -----------------------------------------------------
+        // 7. BENTO CURSOR GLOW (только десктоп)
+        // -----------------------------------------------------
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.querySelectorAll('.bento-item').forEach(function(card) {
+                card.addEventListener('mousemove', function(e) {
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            });
+        }
+
+        // -----------------------------------------------------
+        // 8. SMOOTH ANCHOR SCROLL
+        // -----------------------------------------------------
+        document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var id = this.getAttribute('href');
+                if (id.length > 1) {
+                    var target = document.querySelector(id);
+                    if (target) {
+                        e.preventDefault();
+                        var top = target.getBoundingClientRect().top + window.scrollY - 80;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // -----------------------------------------------------
+        // 9. МОБИЛЬНОЕ МЕНЮ — безопасная версия (fix iOS)
+        // -----------------------------------------------------
+        var navbarCollapse = document.getElementById('mainNavCollapse');
+        var navbarToggler = document.querySelector('.navbar-toggler');
+
+        if (navbarCollapse && navbarToggler && typeof bootstrap !== 'undefined') {
+
+            // При ОТКРЫТИИ — сохраняем позицию скролла и фиксируем body
+            navbarCollapse.addEventListener('show.bs.collapse', function() {
+                if (window.innerWidth < 992) {
+                    // Правильная блокировка скролла (работает на iOS)
+                    window.__scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+                    document.body.style.position = 'fixed';
+                    document.body.style.top = (-window.__scrollY) + 'px';
+                    document.body.style.left = '0';
+                    document.body.style.right = '0';
+                    document.body.style.width = '100%';
+                }
+            });
+
+            // При ЗАКРЫТИИ — восстанавливаем позицию
+            navbarCollapse.addEventListener('hidden.bs.collapse', function() {
+                if (window.innerWidth < 992) {
+                    document.body.style.position = '';
+                    document.body.style.top = '';
+                    document.body.style.left = '';
+                    document.body.style.right = '';
+                    document.body.style.width = '';
+                    var sy = window.__scrollY || 0;
+                    window.scrollTo(0, sy);
+                }
+            });
+
+            // Закрываем ТОЛЬКО после клика по навигационной ссылке
+            navbarCollapse.addEventListener('click', function(e) {
+                var link = e.target.closest('a');
+                if (!link) return;
+                if (link.classList.contains('dropdown-toggle')) return;
+                if (link.id === 'langToggle') return;
+
+                if (window.innerWidth < 992) {
+                    var bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bsCollapse) {
+                        setTimeout(function() {
+                            bsCollapse.hide();
+                        }, 150);
+                    }
+                }
+            });
+        }
+
+        // Escape закрывает меню
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && navbarCollapse && navbarCollapse.classList.contains('show')) {
+                if (typeof bootstrap !== 'undefined') {
+                    var bs = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bs) bs.hide();
+                }
+            }
+        });
+
+        // При ресайзе на десктоп — сбрасываем фиксацию
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                if (window.innerWidth >= 992) {
+                    document.body.style.position = '';
+                    document.body.style.top = '';
+                    document.body.style.left = '';
+                    document.body.style.right = '';
+                    document.body.style.width = '';
+                }
+            }, 150);
+        });
+    });
+})();
