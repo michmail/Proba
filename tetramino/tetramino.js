@@ -1,74 +1,11 @@
-// tetramino.js — ровно 61 фигура, рисование своих, автоочистка линий, алгоритм без ИИ.
+// tetramino.js — 61 полиомино 1..5 клеток как на ant.foxsash.com/tetramino,
+// рисование своих, автоочистка линий, детерминированный алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
 const MAX_DRAW = 5;
 
-/* ---------- 61 фигура (1 + 2 + 6 + 19 + 33) ---------- */
-const RAW_SHAPES = [
-  [[0,0]],
-  [[0,0],[0,1]],
-  [[0,0],[1,0]],
-  [[0,0],[0,1],[1,1]],
-  [[0,1],[1,0],[1,1]],
-  [[0,0],[1,0],[1,1]],
-  [[0,0],[0,1],[1,0]],
-  [[0,0],[0,1],[0,2]],
-  [[0,0],[1,0],[2,0]],
-  [[0,0],[0,1],[0,2],[0,3]],
-  [[0,0],[1,0],[2,0],[3,0]],
-  [[0,0],[0,1],[1,0],[1,1]],
-  [[0,0],[0,1],[0,2],[1,1]],
-  [[0,1],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[2,0]],
-  [[0,1],[1,0],[1,1],[2,1]],
-  [[0,0],[0,1],[0,2],[1,0]],
-  [[0,0],[1,0],[2,0],[2,1]],
-  [[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[0,1],[1,1],[2,1]],
-  [[0,0],[0,1],[0,2],[1,2]],
-  [[0,0],[1,0],[2,0],[2,-1]],
-  [[0,0],[1,0],[1,1],[1,2]],
-  [[0,0],[0,1],[1,0],[2,0]],
-  [[0,1],[0,2],[1,0],[1,1]],
-  [[0,0],[1,0],[1,1],[2,1]],
-  [[0,0],[0,1],[1,1],[1,2]],
-  [[0,1],[1,0],[1,1],[2,0]],
-  [[0,0],[0,1],[0,2],[0,3],[0,4]],
-  [[0,0],[1,0],[2,0],[3,0],[4,0]],
-  [[0,0],[0,1],[1,0],[1,1],[2,0]],
-  [[0,0],[0,1],[0,2],[1,0],[1,1]],
-  [[0,0],[0,1],[1,0],[1,1],[2,1]],
-  [[0,0],[0,1],[0,2],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[0,1],[1,0],[2,0],[2,1]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[0,1],[1,1],[2,0],[2,1]],
-  [[0,0],[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[1,2],[2,0]],
-  [[0,0],[0,1],[0,2],[1,0],[1,2]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[1,0],[2,0],[2,1],[2,2]],
-  [[0,0],[0,1],[0,2],[1,0],[2,0]],
-  [[0,0],[0,1],[0,2],[1,2],[2,2]],
-  [[0,2],[1,2],[2,0],[2,1],[2,2]],
-  [[0,0],[1,0],[1,1],[2,1],[2,2]],
-  [[0,2],[1,1],[1,2],[2,0],[2,1]],
-  [[0,0],[0,1],[1,1],[1,2],[2,2]],
-  [[0,0],[0,1],[1,0],[1,1],[2,0]],
-  [[0,1],[1,0],[1,1],[1,2],[2,1]],
-  [[0,0],[1,0],[2,0],[3,0],[1,1]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[0,1],[1,1],[2,1],[3,1]],
-  [[0,0],[1,0],[1,1],[2,1],[3,1]],
-  [[0,0],[0,1],[1,1],[2,1],[2,2]],
-  [[0,1],[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[1,2],[2,2]],
-  [[0,0],[1,0],[2,0],[2,1],[3,1]],
-  [[0,1],[1,0],[1,1],[2,1],[2,2]],
-  [[0,0],[0,1],[1,1],[1,2],[2,0]]
-];
-
+/* ---------- Утилиты ---------- */
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
@@ -77,6 +14,9 @@ function normalize(shape) {
 }
 function rotate90(shape) {
   return normalize(shape.map(([r, c]) => [c, -r]));
+}
+function mirror(shape) {
+  return normalize(shape.map(([r, c]) => [r, -c]));
 }
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
@@ -96,19 +36,63 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-const ALL_SHAPES = [];
-const globalSeen = new Set();
-for (const s of RAW_SHAPES) {
-  const norm = normalize(s);
-  if (!isConnected(norm)) continue;
-  const k = keyOf(norm);
-  if (!globalSeen.has(k)) { globalSeen.add(k); ALL_SHAPES.push(norm); }
+/* ---------- Генерация ровно 61 фигуры ---------- */
+function generateFree(maxCells) {
+  let shapes = [[[0, 0]]];
+  const bySize = { 1: shapes };
+  for (let n = 2; n <= maxCells; n++) {
+    const set = new Map();
+    for (const s of shapes) {
+      for (const [r, c] of s) {
+        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (s.some(([sr, sc]) => sr === nr && sc === nc)) continue;
+          const cand = normalize([...s, [nr, nc]]);
+          const k = keyOf(cand);
+          if (!set.has(k)) set.set(k, cand);
+        }
+      }
+    }
+    shapes = Array.from(set.values()).filter(isConnected);
+    bySize[n] = shapes;
+  }
+  return bySize;
 }
-const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
+
+function expandOrientations(base) {
+  const out = [];
+  const seen = new Set();
+  let cur = normalize(base);
+  for (let i = 0; i < 4; i++) {
+    for (const s of [cur, mirror(cur)]) {
+      const k = keyOf(s);
+      if (!seen.has(k)) { seen.add(k); out.push(s); }
+    }
+    cur = rotate90(cur);
+  }
+  return out;
+}
+
+const bySize = generateFree(5);
+const ALL_SHAPES = [];
+for (let n = 1; n <= 5; n++) {
+  for (const base of bySize[n]) {
+    for (const orient of expandOrientations(base)) {
+      ALL_SHAPES.push(orient);
+    }
+  }
+}
+
+// Ручной override, если хотите задать свои 61 координаты
+const CUSTOM_SHAPES_OVERRIDE = null; // например: [ [[0,0]], [[0,0],[0,1]], ... ]
+
+const BASE_SHAPES = (CUSTOM_SHAPES_OVERRIDE || ALL_SHAPES).slice(0, 61);
 const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
 const CUSTOM_KEYS = [];
+
+console.log('BASE_SHAPES:', SHAPE_KEYS.length); // должно быть 61
 
 /* ---------- Состояние ---------- */
 let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
@@ -143,6 +127,7 @@ const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
+/* ---------- Поле ---------- */
 function canPlace(shape, r0, c0) {
   return shape.every(([r, c]) => {
     const rr = r0 + r, cc = c0 + c;
@@ -164,6 +149,7 @@ function variants(shape) {
   return out;
 }
 
+/* ---------- Автоочистка ---------- */
 function clearCompletedLines() {
   const toClear = new Set();
   for (let r = 0; r < SIZE; r++)
@@ -201,7 +187,7 @@ function clearCompletedLines() {
   return lines * 9;
 }
 
-/* ---------- Рендер поля с толстыми границами 3×3 ---------- */
+/* ---------- Рендер поля с толстыми 3×3 ---------- */
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
