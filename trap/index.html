@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Муравьи в ловушке — Ant Legion Helper</title>
+<meta name="description" content="Мини-игра «Муравьи в ловушке» из Ant Legion: поле 5×5, режимы «Избегать» и «Создать», подсказки.">
+<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="trap.css">
+<script>
+  (function () {
+    var r = document.documentElement;
+    r.classList.add('js');
+    try { var t = localStorage.getItem('alh-theme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
+  })();
+</script>
+<script src="../site-config.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-in">
+      <a class="brand" href="../" aria-label="Ant Legion Helper — на главную">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li><a class="nav-link" href="../#projects"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты</a></li>
+      </ul>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="site-main" id="project-trap">
+  <div class="tool-wrap">
+
+    <div class="tool-toolbar" role="toolbar" aria-label="Управление игрой">
+      <div class="tool-toolbar-left">
+        <button class="tool-btn" id="restartBtn" title="Новая игра (R)" type="button" aria-label="Новая игра">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-reset"/></svg>
+        </button>
+        <button class="tool-btn" id="instructionsBtn" title="Инструкция" type="button" aria-label="Инструкция">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>
+        </button>
+      </div>
+      <div class="tool-toolbar-title">
+        <span class="tool-toolbar-eyebrow">Мини-игра</span>
+        <h1 class="tool-toolbar-heading">Муравьи в ловушке</h1>
+      </div>
+      <div class="tool-toolbar-right">
+        <button class="tool-btn tool-btn-accent" id="aiHintBtn" title="Подсказка (Пробел)" type="button" aria-label="Подсказка">
+          <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-column tool-column-main">
+        <section class="tool-panel game-board-panel" aria-labelledby="boardHeading">
+          <header class="tool-panel-head">
+            <h2 class="tool-panel-title" id="boardHeading">
+              <svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg>
+              Игровое поле
+            </h2>
+            <div class="tool-panel-badges">
+              <span class="tool-badge" id="moveCounter">Ходы: 0/16</span>
+              <span class="tool-badge tool-badge-ready" id="linesCounter">Линии: 0/5</span>
+            </div>
+          </header>
+          <div class="game-board-wrap">
+            <div class="game-board" id="gameBoard" role="grid" aria-label="Игровое поле 5 на 5"></div>
+          </div>
+        </section>
+
+        <section class="tool-panel" aria-labelledby="statsHeading">
+          <h2 class="tool-panel-title" id="statsHeading">
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>
+            Статистика
+          </h2>
+          <div class="tool-stats">
+            <div class="tool-stat"><span class="tool-stat-label">Открыто</span><span class="tool-stat-value" id="openedCounter">0/25</span></div>
+            <div class="tool-stat"><span class="tool-stat-label">Линии</span><span class="tool-stat-value" id="linesCounterStat">0/5</span></div>
+            <div class="tool-stat"><span class="tool-stat-label">Готово</span><span class="tool-stat-value" id="gameStatus">Играем</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-column tool-column-side">
+        <section class="tool-panel" aria-labelledby="settingsHeading">
+          <h2 class="tool-panel-title" id="settingsHeading">
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>
+            Настройки
+          </h2>
+          <div class="tool-control">
+            <label class="tool-control-label" id="modeLabel">Режим игры</label>
+            <div class="tool-mode-switcher" role="radiogroup" aria-labelledby="modeLabel">
+              <button type="button" class="tool-mode-btn active" id="modeAvoid" data-mode="avoid" role="radio" aria-checked="true">Избегать</button>
+              <button type="button" class="tool-mode-btn" id="modeCreate" data-mode="create" role="radio" aria-checked="false">Создать</button>
+            </div>
+          </div>
+          <div class="tool-mode-desc" id="modeDescription">
+            <p><strong>Цель:</strong> Не создавать линии из 5 клеток.</p>
+          </div>
+        </section>
+
+        <section class="tool-panel" aria-labelledby="actionsHeading">
+          <h2 class="tool-panel-title" id="actionsHeading">
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>
+            Действия
+          </h2>
+          <div class="tool-actions">
+            <button class="tool-action tool-action-primary" id="restartBtn2" type="button">Новая игра</button>
+            <button class="tool-action tool-action-accent" id="aiHintBtn2" type="button">Подсказка</button>
+            <button class="tool-action tool-action-ghost" id="instructionsBtn2" type="button">Инструкция</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Модалка инструкции -->
+  <div class="modal fade" id="instructionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Инструкция — Муравьи в ловушке</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <h5>Основные правила</h5>
+          <p><strong>Поле:</strong> 5×5 клеток (25). <strong>Ходы:</strong> 16 — открываете 16 клеток.</p>
+          <h5>Режим «Избегать»</h5>
+          <p>Не собрать ни одной линии из 5 клеток. Линия — 5 подряд по горизонтали, вертикали или диагонали. Всего 12 возможных линий: 5 горизонтальных, 5 вертикальных, 2 диагонали.</p>
+          <h5>Режим «Создать»</h5>
+          <p>Собрать 5 линий из 5 клеток по одной из 8 схем. Схема выбирается случайно.</p>
+          <h5>Подсказка</h5>
+          <p>Кнопка «Подсказка» (или Пробел) подсвечивает клетку: в режиме «Избегать» — безопасную, в режиме «Создать» — приближающую к схеме.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../alh-modal.js"></script>
+<script src="../alh.js"></script>
+<script src="./trap.js"></script>
+</body>
+</html>
