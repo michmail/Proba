@@ -36,7 +36,20 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-/* ---------- Генерация ровно 61 фигуры ---------- */
+/* ---------- Дедупликация по канонической форме ---------- */
+function canonicalKey(shape) {
+  const variants = [];
+  let cur = normalize(shape);
+  for (let i = 0; i < 4; i++) {
+    variants.push(keyOf(cur));
+    variants.push(keyOf(mirror(cur)));
+    cur = rotate90(cur);
+  }
+  variants.sort();
+  return variants[0];
+}
+
+/* ---------- Генерация ровно 61 уникальной фигуры ---------- */
 function generateFree(maxCells) {
   let shapes = [[[0, 0]]];
   const bySize = { 1: shapes };
@@ -75,14 +88,27 @@ function expandOrientations(base) {
 
 const bySize = generateFree(5);
 const ALL_SHAPES = [];
+const globalFormSeen = new Set();
+
 for (let n = 1; n <= 5; n++) {
   for (const base of bySize[n]) {
+    const canon = canonicalKey(base);
+    if (globalFormSeen.has(canon)) continue;
+    globalFormSeen.add(canon);
     for (const orient of expandOrientations(base)) {
       ALL_SHAPES.push(orient);
     }
   }
 }
 
+const CUSTOM_SHAPES_OVERRIDE = null;
+const BASE_SHAPES = (CUSTOM_SHAPES_OVERRIDE || ALL_SHAPES).slice(0, 61);
+const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
+const SHAPES = {};
+BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
+const CUSTOM_KEYS = [];
+
+console.log('BASE_SHAPES:', SHAPE_KEYS.length, 'unique forms:', globalFormSeen.size);
 // Ручной override, если хотите задать свои 61 координаты
 const CUSTOM_SHAPES_OVERRIDE = null; // например: [ [[0,0]], [[0,0],[0,1]], ... ]
 
