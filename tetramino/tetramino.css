@@ -1,5 +1,6 @@
 /* ===== Тетрамино ===== */
 
+/* Центрирование панелей */
 .site-main .tool-toolbar {
   display: grid !important;
   grid-template-columns: 1fr auto 1fr !important;
