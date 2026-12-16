@@ -1,20 +1,20 @@
-// tetramino.js — ровно 61 фигура по скриншотам, рисование своих,
+// tetramino.js — ровно 61 фигура 1:1 по скриншотам, рисование своих,
 // автоочистка линий, детерминированный алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
 const MAX_DRAW = 5;
 
-/* ---------- Жёстко зашитые 61 фигура ---------- */
+/* ---------- 61 фигура (1 + 2 + 6 + 19 + 33) ---------- */
 const RAW_SHAPES = [
-  // 1 клетка
+  // 1 клетка (1)
   [[0,0]],
 
-  // 2 клетки
+  // 2 клетки (2)
   [[0,0],[0,1]],
   [[0,0],[1,0]],
 
-  // 3 клетки
+  // 3 клетки (6)
   [[0,0],[0,1],[1,1]],
   [[0,1],[1,0],[1,1]],
   [[0,0],[1,0],[1,1]],
@@ -22,7 +22,7 @@ const RAW_SHAPES = [
   [[0,0],[0,1],[0,2]],
   [[0,0],[1,0],[2,0]],
 
-  // 4 клетки (все тетрамино + повороты/зеркала)
+  // 4 клетки (19)
   [[0,0],[0,1],[0,2],[0,3]],
   [[0,0],[1,0],[2,0],[3,0]],
   [[0,0],[0,1],[1,0],[1,1]],
@@ -43,7 +43,7 @@ const RAW_SHAPES = [
   [[0,0],[0,1],[1,1],[1,2]],
   [[0,1],[1,0],[1,1],[2,0]],
 
-  // 5 клеток (33 формы)
+  // 5 клеток (33)
   [[0,0],[0,1],[0,2],[0,3],[0,4]],
   [[0,0],[1,0],[2,0],[3,0],[4,0]],
   [[0,0],[0,1],[1,0],[1,1],[2,0]],
@@ -106,7 +106,7 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-// Собираем уникальные фигуры до 61
+// Ровно 61 уникальная фигура
 const ALL_SHAPES = [];
 const globalSeen = new Set();
 for (const s of RAW_SHAPES) {
@@ -115,26 +115,11 @@ for (const s of RAW_SHAPES) {
   const k = keyOf(norm);
   if (!globalSeen.has(k)) { globalSeen.add(k); ALL_SHAPES.push(norm); }
 }
-// Если уникальных меньше 61 — добираем из поворотов/отражений
-if (ALL_SHAPES.length < 61) {
-  const extra = [];
-  for (const s of [...ALL_SHAPES]) {
-    for (let i = 0; i < 4; i++) {
-      const v = rotate90(s);
-      const k = keyOf(v);
-      if (!globalSeen.has(k)) { globalSeen.add(k); extra.push(v); }
-    }
-  }
-  ALL_SHAPES.push(...extra);
-}
 const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
 const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
 BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
-
 const CUSTOM_KEYS = [];
-
-console.log('BASE_SHAPES:', SHAPE_KEYS.length);
 
 /* ---------- Состояние ---------- */
 let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
