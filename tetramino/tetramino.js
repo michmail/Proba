@@ -629,48 +629,58 @@ function init() {
   document.addEventListener('pointerup', () => { isPointerDrawing = false; activeDrawSlot = null; });
   document.addEventListener('pointercancel', () => { isPointerDrawing = false; activeDrawSlot = null; });
 
+    let isBoardDrawing = false;
+  let boardDrawValue = 1; // 1 = закрашиваем клетки, 0 = стираем клетки
+
+  function applyBoardCell(td) {
+    if (!td || !boardEl) return;
+    const tds = Array.from(boardEl.querySelectorAll('td'));
+    const idx = tds.indexOf(td);
+    if (idx < 0) return;
+
+    const r = Math.floor(idx / SIZE);
+    const c = idx % SIZE;
+    if (board[r][c] === boardDrawValue) return;
+
+    board[r][c] = boardDrawValue;
+    renderBoard();
+  }
+
   if (boardEl) {
-    boardEl.addEventListener('click', (e) => {
+    // Начало касания / нажатия на доску 9x9
+    boardEl.addEventListener('pointerdown', (e) => {
+      if (running) return; // Не мешаем во время автоматического хода AI
       const td = e.target.closest('td');
       if (!td) return;
+
       const tds = Array.from(boardEl.querySelectorAll('td'));
       const idx = tds.indexOf(td);
       if (idx < 0) return;
-      const r = Math.floor(idx / SIZE), c = idx % SIZE;
-      board[r][c] = board[r][c] ? 0 : 1;
-      clearCompletedLines();
-      renderBoard();
+
+      const r = Math.floor(idx / SIZE);
+      const c = idx % SIZE;
+
+      isBoardDrawing = true;
+      // Если нажали на пустую клетку — будем закрашивать; если на заполненную — стирать
+      boardDrawValue = board[r][c] ? 0 : 1;
+      applyBoardCell(td);
     });
   }
-  if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
-  if (repeatBtn) repeatBtn.addEventListener('click', undo);
-  if (clearBtn) clearBtn.addEventListener('click', () => {
-    clearAllDrawnSlots();
-    newGame();
-  });
-  if (placeBtn) placeBtn.addEventListener('click', confirmPieces);
 
-  function applyZoom() {
-    if (layoutEl) layoutEl.style.transform = `scale(${zoom})`;
-    if (zoomLevel) zoomLevel.textContent = Math.round(zoom * 100) + '%';
-  }
-  if (zoomIn) zoomIn.addEventListener('click', () => { zoom = Math.min(2, zoom + 0.1); applyZoom(); });
-  if (zoomOut) zoomOut.addEventListener('click', () => { zoom = Math.max(0.5, zoom - 0.1); applyZoom(); });
-  applyZoom();
+  // Проведение пальцем или мышью по клеткам доски 9x9
+  document.addEventListener('pointermove', (e) => {
+    if (!isBoardDrawing || !boardEl) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el) return;
 
-  if (autoPauseSwitch) autoPauseSwitch.addEventListener('change', () => { autoPause = autoPauseSwitch.checked; });
-  if (speedInput) {
-    speed = parseInt(speedInput.value, 10) || 3;
-    speedInput.addEventListener('input', () => { speed = parseInt(speedInput.value, 10) || 3; if (speedValue) speedValue.textContent = speed; });
-  }
-  if (colsSelect) colsSelect.addEventListener('change', () => { renderPiecesModal(); });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') { e.preventDefault(); running = false; paused = true; if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-play"></i>'; }
+    const td = el.closest('td');
+    const tbl = el.closest('#tetrGameBoard');
+    if (td && tbl) {
+      applyBoardCell(td);
+    }
   });
 
-  renderBoard();
-  renderDeck();
-}
+  // Завершение рисования при отпускании пальца/мыши
+  document.addEventListener('pointerup', () => { isBoardDrawing = false; });
+  document.addEventListener('pointercancel', () => { isBoardDrawing = false; });
 
-document.addEventListener('DOMContentLoaded', init);
