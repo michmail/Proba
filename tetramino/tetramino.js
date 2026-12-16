@@ -183,37 +183,30 @@ function variants(shape) {
 
 function clearCompletedLines() {
   const toClear = new Set();
-  for (let r = 0; r < SIZE; r++)
-    if (board[r].every(v => v)) for (let c = 0; c < SIZE; c++) toClear.add(r * SIZE + c);
-  for (let c = 0; c < SIZE; c++) {
-    let full = true;
-    for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
-    if (full) for (let r = 0; r < SIZE; r++) toClear.add(r * SIZE + c);
-  }
-  for (let br = 0; br < SIZE; br += BOX) {
-    for (let bc = 0; bc < SIZE; bc += BOX) {
-      let full = true;
-      for (let r = 0; r < BOX && full; r++)
-        for (let c = 0; c < BOX; c++) if (!board[br + r][bc + c]) { full = false; break; }
-      if (full) for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) toClear.add((br + r) * SIZE + (bc + c));
+  let lines = 0;
+
+  // Проверяем горизонтальные строки
+  for (let r = 0; r < SIZE; r++) {
+    if (board[r].every(v => v)) {
+      lines++;
+      for (let c = 0; c < SIZE; c++) toClear.add(r * SIZE + c);
     }
   }
+
+  // Проверяем вертикальные столбцы
+  for (let c = 0; c < SIZE; c++) {
+    let full = true;
+    for (let r = 0; r < SIZE; r++) {
+      if (!board[r][c]) { full = false; break; }
+    }
+    if (full) {
+      lines++;
+      for (let r = 0; r < SIZE; r++) toClear.add(r * SIZE + c);
+    }
+  }
+
   if (!toClear.size) return 0;
 
-  let lines = 0;
-  for (let r = 0; r < SIZE; r++) if (board[r].every(v => v)) lines++;
-  for (let c = 0; c < SIZE; c++) {
-    let full = true;
-    for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
-    if (full) lines++;
-  }
-  for (let br = 0; br < SIZE; br += BOX) {
-    for (let bc = 0; bc < SIZE; bc += BOX) {
-      let full = true;
-      for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) if (!board[br + r][bc + c]) { full = false; break; }
-      if (full) lines++;
-    }
-  }
   toClear.forEach(idx => board[Math.floor(idx / SIZE)][idx % SIZE] = 0);
   return lines * 9;
 }
@@ -274,40 +267,45 @@ function renderDeck() {
 
 function countScore() {
   let pts = 0;
-  for (let r = 0; r < SIZE; r++) if (board[r].every(v => v)) pts += 9;
+
+  // Строки
+  for (let r = 0; r < SIZE; r++) {
+    if (board[r].every(v => v)) pts += 9;
+  }
+
+  // Столбцы
   for (let c = 0; c < SIZE; c++) {
     let full = true;
-    for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
+    for (let r = 0; r < SIZE; r++) {
+      if (!board[r][c]) { full = false; break; }
+    }
     if (full) pts += 9;
   }
-  for (let br = 0; br < SIZE; br += BOX) {
-    for (let bc = 0; bc < SIZE; bc += BOX) {
-      let full = true;
-      for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) if (!board[br + r][bc + c]) { full = false; break; }
-      if (full) pts += 9;
-    }
-  }
+
   return pts;
 }
 
+/* ---------- Оценка выгодности позиции для AI (только строки и столбцы) ---------- */
 function heuristic() {
   let h = 0;
+
+  // Оценка заполненности строк
   for (let r = 0; r < SIZE; r++) {
     const n = board[r].filter(v => v).length;
-    if (n === SIZE) h += 100; else if (n === SIZE - 1) h += 8; else if (n === SIZE - 2) h += 2;
+    if (n === SIZE) h += 100;
+    else if (n === SIZE - 1) h += 8;
+    else if (n === SIZE - 2) h += 2;
   }
+
+  // Оценка заполненности столбцов
   for (let c = 0; c < SIZE; c++) {
     let n = 0;
     for (let r = 0; r < SIZE; r++) if (board[r][c]) n++;
-    if (n === SIZE) h += 100; else if (n === SIZE - 1) h += 8; else if (n === SIZE - 2) h += 2;
+    if (n === SIZE) h += 100;
+    else if (n === SIZE - 1) h += 8;
+    else if (n === SIZE - 2) h += 2;
   }
-  for (let br = 0; br < SIZE; br += BOX) {
-    for (let bc = 0; bc < SIZE; bc += BOX) {
-      let n = 0;
-      for (let r = 0; r < BOX; r++) for (let c = 0; c < BOX; c++) if (board[br + r][bc + c]) n++;
-      if (n === 9) h += 100; else if (n === 8) h += 8; else if (n === 7) h += 2;
-    }
-  }
+
   return h;
 }
 
