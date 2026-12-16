@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    
+<!-- ========== META-TEAGI ========== -->
+<title>Цветочная доска — оптимизатор бонусов для Ant Legion</title>
+<meta name="description" content="Оптимизатор цветочной доски для Ant Legion: расставляйте цветы для максимальной мощи войск, находите сильные комбинации бойцов, стрелков и разведчиков с помощью AI.">
+<link rel="canonical" href="https://ant.foxsash.com/flower-board/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Цветочная доска — оптимизатор бонусов Ant Legion">
+<meta property="og:description" content="Расставьте цветы для максимальной мощи войск. AI находит лучшие комбинации для бойцов, стрелков и разведчиков.">
+<meta property="og:url" content="https://ant.foxsash.com/flower-board/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ant.foxsash.com/icons/og-image-flower.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Ant Legion Helper">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Цветочная доска — оптимизатор бонусов">
+<meta name="twitter:description" content="AI находит лучшие комбинации цветов для максимальной мощи войск в Ant Legion.">
+<meta name="twitter:image" content="https://ant.foxsash.com/icons/og-image-flower.png">
+
+<!-- Базовые -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16150e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ЛЕГИОН">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Авторство -->
+<meta name="author" content="FoxSash">
+<meta name="copyright" content="FoxSash">
+
+<!-- Robots -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<link rel="manifest" href="/flower-board/manifest.json">
+
+<!-- PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Ant Legion Helper">
+
+<!-- JSON-LD: Organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Ant Legion Helper",
+  "url": "https://ant.foxsash.com/",
+  "description": "Оптимизатор цветочной доски для Ant Legion: расставляйте цветы для максимальной мощи войск, находите сильные комбинации бойцов, стрелков и разведчиков с помощью AI.",
+  "inLanguage": "ru-RU",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://ant.foxsash.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<!-- ========== /META-TEAGI ========== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles.css?v=1792997179">
+
+   	<link rel="stylesheet" href="/flower-board/flower.css?v=1790230614">
+	
+    <script>
+        window.LANG = {"theme_light":"\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u0442\u0435\u043c\u0430","theme_dark":"\u0422\u0451\u043c\u043d\u0430\u044f \u0442\u0435\u043c\u0430","theme_light_label":"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0441\u0432\u0435\u0442\u043b\u0443\u044e \u0442\u0435\u043c\u0443","theme_dark_label":"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0442\u0451\u043c\u043d\u0443\u044e \u0442\u0435\u043c\u0443"};
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.dataset.theme = 'light';
+                }
+                var lang = localStorage.getItem('lang') || 'ru';
+                document.documentElement.lang = lang;
+            } catch (error) {}
+        }());
+    </script>
+
+    <!-- Yandex.Metrika -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112173167', 'ym');
+        ym(112173167, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/112173167" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav class="navbar navbar-expand-lg main-navbar" id="mainNavbar">
+    <div class="container-fluid">
+        <a class="nav-brand" href="/">
+            <span class="nav-brand-mark">
+                <img src="/icons/main_icon.png" alt="Logo">
+            </span>
+            <span>Ant Legion Helper</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link " href="/">
+                        <i class="fas fa-home"></i> Главная                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-tools"></i> Проекты                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="projectsDropdown">
+                                                                        <li>
+                            <a class="dropdown-item " href="/buff-calculator/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Калькулятор постройки войск</span>
+                                                                <span class="nav-badge beta ms-auto">BETA</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/tetramino/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Мудрость муравьев: тетрамино</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/trap/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Муравьи в ловушке</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item active" href="/flower-board/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Цветочная Доска</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/legacy/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Наследия Ant Legion</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/adventures/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>AI-помощник Приключений</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/sortirovka/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Сортировка Колб</span>
+                                                                <span class="nav-badge dev ms-auto">DEV</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/hex/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Уничтожение блоков</span>
+                                                            </a>
+                        </li>
+                                                                        <li>
+                            <a class="dropdown-item " href="/amber-forge/">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Симулятор получения наследий</span>
+                                                                <span class="nav-badge dev ms-auto">DEV</span>
+                                                            </a>
+                        </li>
+                                                                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://pay.cloudtips.ru/p/b4b054df" target="_blank">
+                        <i class="fas fa-heart" style="color: #d97a45;"></i> Поддержать проект                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" target="_blank">
+                        <i class="fa-brands fa-vk"></i> Связь                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <form method="POST" action="" class="d-inline" id="langForm">
+                    <input type="hidden" name="lang" id="langInput" value="ru">
+                    <button type="button" class="btn lang-toggle" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>RU</span>
+                    </button>
+                </form>
+
+                <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-thumb">
+                            <i class="fa-solid fa-sun icon-sun"></i>
+                            <i class="fa-solid fa-moon icon-moon"></i>
+                        </span>
+                    </span>
+                    <span class="theme-toggle-label">Светлая тема</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Language toggle
+    var t = document.getElementById('langToggle');
+    var i = document.getElementById('langInput');
+    var f = document.getElementById('langForm');
+    if (t && i && f) {
+        t.addEventListener('click', function() {
+            i.value = i.value === 'ru' ? 'en' : 'ru';
+            f.submit();
+        });
+    }
+
+    // НЕ трогаем dropdown — Bootstrap сам справится.
+    // На мобильном просто фиксируем позиционирование через CSS,
+    // без вмешательства в JS-логику Bootstrap.
+});
+</script>	
+	
+    <main class="site-main" id="project-flower-board">
+		<div class="alh-mini-banner-wrapper">
+    <a href="https://alh-app.ru" target="_blank" rel="noopener" class="alh-mini-banner" title="Играй в мини-игры Ant Legion и зарабатывай быстрее!">        
+        <img src="/assets/alh-banner-mini.png" alt="Попробуй мини-игры Ant Legion бесплатно">
+    </a>
+</div>
+<link rel="stylesheet" href="export-modal.css?ver=3.0">
+<div class="tool-wrap">
+
+    <!-- ===== Верхний тулбар ===== -->
+   <div class="tool-toolbar">
+    <div class="tool-toolbar-left">
+        <button id="fbExportBtn" class="tool-btn" type="button" title="Экспорт / Импорт" aria-label="Экспорт / Импорт">
+            <i class="fas fa-code" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="tool-toolbar-title">
+        <div class="tool-toolbar-eyebrow">Ant Legion Helper</div>
+        <div class="tool-toolbar-heading">Цветочная доска</div>
+    </div>
+
+    <div class="tool-toolbar-right">        
+        <button id="fbPresetBtn" class="tool-btn" type="button" title="Оптимальные комбинации" aria-label="Оптимальные комбинации">
+            <i class="fas fa-star" aria-hidden="true"></i>
+        </button>
+        <button id="fbInstructionsBtn" class="tool-btn" type="button" title="Инструкция" aria-label="Инструкция">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+
+    <!-- ===== Двухколоночный макет ===== -->
+    <div class="fb-layout">
+
+        <!-- Левая колонка -->
+        <div class="fb-col-left">
+
+            <!-- Игровое поле -->
+            <div class="fb-card fb-board-card">
+                <div class="fb-card-header">
+                    <h4><i class="fas fa-th me-2" aria-hidden="true"></i>Игровое поле</h4>
+                    <div class="fb-card-header-right">
+                        <span class="tool-badge tool-badge-testing" id="fbFlowerCountDisplay">0/35</span>
+                        <div class="fb-power" id="fbPowerDisplay">
+                            <span class="fb-power-label">Мощь:</span>
+                            <span class="fb-power-value" id="fbTotalPowerValue">+0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fb-grid-wrap">
+                    <div class="fb-grid" id="fbGrid"></div>
+                </div>
+            </div>
+
+            <!-- Найденные комбинации -->
+            <div class="fb-card fb-results-card">
+                <div class="fb-card-header">
+                    <h5><i class="fas fa-list me-2" aria-hidden="true"></i>Найденные комбинации</h5>
+                    <span class="tool-badge tool-badge-ready" id="fbCombinationsCount">0</span>
+                </div>
+                <div class="fb-combos-list" id="fbCombinationsListContainer">
+                    <div class="fb-empty">
+                        <i class="fas fa-seedling" aria-hidden="true"></i>
+                        <h5>Комбинации не найдены</h5>
+                        <p>Разместите цветки на доске или используйте AI-помощника</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Правая колонка -->
+        <div class="fb-col-right">
+
+            <!-- Настройки -->
+            <div class="fb-card fb-settings-card">
+                <div class="fb-card-title">Настройки</div>
+
+                <div class="fb-control-group">
+                    <div class="fb-soldier-group">
+                        <button type="button" class="fb-soldier-btn active" data-type="scout">Разведчик</button>
+                        <button type="button" class="fb-soldier-btn" data-type="fighter">Боец</button>
+                        <button type="button" class="fb-soldier-btn" data-type="shooter">Стрелок</button>
+                    </div>
+                    <small class="fb-hint">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        Выберите один или несколько типов войск
+                    </small>
+                </div>
+
+                <div class="fb-control-group">
+                    <div class="fb-color-controls" id="fbFlowerColorDistribution"></div>
+                </div>
+
+                <div class="fb-control-group">
+                    <div class="fb-mode-group">
+                        <button type="button" class="fb-mode-btn active" data-mode="combos">Макс. бонусы</button>
+                        <button type="button" class="fb-mode-btn" data-mode="power">Макс. мощь</button>
+                    </div>
+                </div>
+
+                <div class="fb-control-group fb-search-time-group">
+                    <label class="fb-control-label" for="fbSearchTimeSlider">
+                        <i class="fas fa-clock me-1" aria-hidden="true"></i>Время поиска
+                    </label>
+                    <div class="fb-search-time-control">
+                        <input type="range" class="fb-search-time-slider" id="fbSearchTimeSlider" min="5" max="60" value="15" step="1">
+                        <div class="fb-search-time-display">
+                            <span class="fb-search-time-value" id="fbSearchTimeDisplay">15</span>
+                            <span class="fb-search-time-unit">сек</span>
+                        </div>
+                    </div>
+                    <div class="fb-search-time-hints">
+                        <small>5с — быстро</small>
+                        <small>15с — оптимально</small>
+                        <small>60с — глубокий поиск</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Действия -->
+            <div class="fb-card fb-actions-card">
+                <div class="fb-actions">
+                    <button class="fb-action primary" id="fbApplyAiBtn"><i class="fas fa-microchip" aria-hidden="true"></i> Найти</button>
+                    <button class="fb-action success" id="fbLoadPresetBtn"><i class="fas fa-star" aria-hidden="true"></i> Лучшая</button>
+                    <button class="fb-action outline" id="fbResetBtn"><i class="fas fa-rotate-left" aria-hidden="true"></i> Сбросить</button>
+                    <button class="fb-action outline" id="fbViewAllCombinationsBtn"><i class="fas fa-list" aria-hidden="true"></i> Все комб.</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Плавающая кнопка просмотра вариантов -->
+    <button class="fb-variants-btn" id="fbViewVariantsBtn" type="button">
+        <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
+        <span class="fb-variants-text">Просмотр вариантов</span>
+        <span class="tool-badge tool-badge-ready" id="fbVariantsCounter">0</span>
+    </button>
+
+</div><!-- /.tool-wrap -->
+
+<!-- ===== Модалки — снаружи .tool-wrap ===== -->
+
+<!-- Модальное окно с вариантами расстановок -->
+<div class="modal fade" id="fbPlacementVariantsModal" tabindex="-1" aria-labelledby="fbPlacementVariantsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbPlacementVariantsModalLabel">
+                    <i class="fas fa-sitemap me-2" aria-hidden="true"></i>Найденные варианты расстановок
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div id="fbPlacementVariantsList"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1" aria-hidden="true"></i> Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с предустановленными комбинациями -->
+<div class="modal fade" id="fbPresetCombinationsModal" tabindex="-1" aria-labelledby="fbPresetCombinationsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbPresetCombinationsModalLabel">
+                    <i class="fas fa-star me-2" aria-hidden="true"></i>
+                    Оптимальные комбинации для всех типов войск
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <h6 class="mb-2"><i class="fas fa-info-circle me-2" aria-hidden="true"></i>Информация о предустановленных комбинациях</h6>
+                                <p class="mb-0">Эти комбинации гарантируют максимальное количество бонусов для каждого типа войск. Нажмите «Загрузить», чтобы применить комбинацию к доске.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Комбинация для стрелка -->
+                    <div class="fb-preset-block" data-soldier-type="shooter">
+                        <div class="fb-preset-head">
+                            <h5>
+                                <i class="fas fa-bullseye me-2" aria-hidden="true"></i>
+                                Для стрелка (максимальная атака)
+                            </h5>
+                            <button type="button" class="btn btn-secondary load-preset-btn" data-soldier-type="shooter">
+                                <i class="fas fa-download me-1" aria-hidden="true"></i> Загрузить
+                            </button>
+                        </div>
+                        <div class="fb-preset-body">
+                            <div class="fb-preset-board">
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                            </div>
+                            <ul class="fb-preset-bonuses">
+                                <li>Атака стрелка +20% (4 красных в строке)</li>
+                                <li>Здоровье стрелка +10%</li>
+                                <li>Защита стрелка +10%</li>
+                                <li>Здоровье армии +20% (4 жёлтых в строке)</li>
+                                <li>Защита армии +20% (4 фиолетовых в строке)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Комбинация для разведчика -->
+                    <div class="fb-preset-block" data-soldier-type="scout">
+                        <div class="fb-preset-head">
+                            <h5>
+                                <i class="fas fa-binoculars me-2" aria-hidden="true"></i>
+                                Для разведчика (максимальная атака)
+                            </h5>
+                            <button type="button" class="btn btn-secondary load-preset-btn" data-soldier-type="scout">
+                                <i class="fas fa-download me-1" aria-hidden="true"></i> Загрузить
+                            </button>
+                        </div>
+                        <div class="fb-preset-body">
+                            <div class="fb-preset-board">
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                            </div>
+                            <ul class="fb-preset-bonuses">
+                                <li>Атака разведчика +20% (4 синих в строке)</li>
+                                <li>Здоровье разведчика +10%</li>
+                                <li>Защита разведчика +10%</li>
+                                <li>Здоровье армии +20% (4 жёлтых в строке)</li>
+                                <li>Защита армии +20% (4 фиолетовых в строке)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Комбинация для бойца -->
+                    <div class="fb-preset-block" data-soldier-type="fighter">
+                        <div class="fb-preset-head">
+                            <h5>
+                                <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>
+                                Для бойца (максимальная атака)
+                            </h5>
+                            <button type="button" class="btn btn-secondary load-preset-btn" data-soldier-type="fighter">
+                                <i class="fas fa-download me-1" aria-hidden="true"></i> Загрузить
+                            </button>
+                        </div>
+                        <div class="fb-preset-body">
+                            <div class="fb-preset-board">
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-white"><img src="images/white.png" alt="white"></div>
+
+                                <div class="fb-preset-cell fb-has-flower fb-red"><img src="images/red.png" alt="red"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-yellow"><img src="images/yellow.png" alt="yellow"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-purple"><img src="images/purple.png" alt="purple"></div>
+                                <div class="fb-preset-cell fb-has-flower fb-blue"><img src="images/blue.png" alt="blue"></div>
+                            </div>
+                            <ul class="fb-preset-bonuses">
+                                <li>Атака бойца +20% (4 белых в строке)</li>
+                                <li>Здоровье бойца +10%</li>
+                                <li>Защита бойца +10%</li>
+                                <li>Здоровье армии +20% (4 жёлтых в строке)</li>
+                                <li>Защита армии +20% (4 фиолетовых в строке)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1" aria-hidden="true"></i> Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно со всеми комбинациями -->
+<div class="modal fade" id="fbAllCombinationsModal" tabindex="-1" aria-labelledby="fbAllCombinationsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbAllCombinationsModalLabel">
+                    <i class="fas fa-book me-2" aria-hidden="true"></i>
+                    Все комбинации цветков
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="fbAllCombinationsList"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-1" aria-hidden="true"></i> Понятно
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с деталями комбинации -->
+<div class="modal fade" id="fbCombinationDetailModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbCombinationDetailTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div id="fbCombinationDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1" aria-hidden="true"></i> Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно инструкции -->
+<div class="modal fade" id="fbInstructionsModal" tabindex="-1" aria-labelledby="fbInstructionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbInstructionsModalLabel">
+                    <i class="fas fa-question-circle me-2" aria-hidden="true"></i>Инструкция и оптимальные комбинации
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div class="fb-instructions-content">
+                    <h6>Как использовать оптимизатор:</h6>
+                    <ol class="fb-instructions-list">
+                        <li>Выберите тип солдата (Разведчик / Боец / Стрелок)</li>
+                        <li>Настройте количество цветков каждого цвета</li>
+                        <li>Нажмите «Оптимальные комбинации», чтобы увидеть готовые решения</li>
+                        <li>Нажмите «Загрузить», чтобы применить комбинацию к доске</li>
+                        <li>Изучите полученные бонусы в таблице</li>
+                    </ol>
+
+                    <h6 class="mt-4">Оптимальные комбинации:</h6>
+                    <div class="row mt-3">
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="fb-instructions-cell">
+                                <div class="fb-instructions-cell-head fb-instructions-cell-head-rust">
+                                    <i class="fas fa-bullseye me-2" aria-hidden="true"></i>Для стрелка
+                                </div>
+                                <div class="fb-instructions-cell-body">
+                                    <p class="small mb-2">Максимальная атака +20%</p>
+                                    <button type="button" class="btn btn-secondary btn-sm load-preset-instruction" data-soldier-type="shooter">
+                                        Загрузить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="fb-instructions-cell">
+                                <div class="fb-instructions-cell-head fb-instructions-cell-head-info">
+                                    <i class="fas fa-binoculars me-2" aria-hidden="true"></i>Для разведчика
+                                </div>
+                                <div class="fb-instructions-cell-body">
+                                    <p class="small mb-2">Максимальная атака +20%</p>
+                                    <button type="button" class="btn btn-secondary btn-sm load-preset-instruction" data-soldier-type="scout">
+                                        Загрузить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="fb-instructions-cell">
+                                <div class="fb-instructions-cell-head fb-instructions-cell-head-brass">
+                                    <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>Для бойца
+                                </div>
+                                <div class="fb-instructions-cell-body">
+                                    <p class="small mb-2">Максимальная атака +20%</p>
+                                    <button type="button" class="btn btn-secondary btn-sm load-preset-instruction" data-soldier-type="fighter">
+                                        Загрузить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <h6 class="mb-2"><i class="fas fa-lightbulb me-2" aria-hidden="true"></i>Совет:</h6>
+                        <p class="mb-0">Каждая оптимальная комбинация использует все 35 ячеек и создаёт минимум 5 комбинаций с максимальными бонусами для выбранного типа войск.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1" aria-hidden="true"></i> Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно экспорта / импорта -->
+<div class="modal fade" id="fbExportModal" tabindex="-1" aria-labelledby="fbExportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fbExportModalLabel">
+                    <i class="fas fa-code me-2" aria-hidden="true"></i>Экспорт / Импорт данных
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs mb-3" id="fbExportImportTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="fbExportTab" data-bs-toggle="tab" data-bs-target="#fbExportPanel" type="button" role="tab">
+                            <i class="fas fa-download me-1" aria-hidden="true"></i> Экспорт
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="fbImportTab" data-bs-toggle="tab" data-bs-target="#fbImportPanel" type="button" role="tab">
+                            <i class="fas fa-upload me-1" aria-hidden="true"></i> Импорт
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="fbExportPanel" role="tabpanel">
+                        <div class="fb-export-info mb-3" id="fbExportInfo">
+                            <div class="text-center text-muted py-3">Загрузка данных...</div>
+                        </div>
+                        <div class="fb-export-board-preview mb-3" id="fbExportBoardPreview">
+                            <div class="text-center text-muted py-3">Загрузка доски...</div>
+                        </div>
+                        <div class="fb-export-json-container">
+                            <div class="fb-export-json-head">
+								<span class="tool-badge tool-badge-testing">JSON (компактный)</span>
+								<div class="fb-export-json-actions">
+									<button class="tool-action tool-action-ghost" id="fbCopyExportBtn" type="button">
+										<i class="fas fa-clipboard" aria-hidden="true"></i> Копировать
+									</button>
+									<button class="tool-action tool-action-primary" id="fbDownloadExportBtn" type="button">
+										<i class="fas fa-download" aria-hidden="true"></i> Скачать
+									</button>
+								</div>
+							</div>
+                            <pre class="fb-export-json-code" id="fbExportJsonCode">{"v":"3.0","s":["scout"],"b":"КККК...","c":[1,3,5]}</pre>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="fbImportPanel" role="tabpanel">
+                        <div class="alert alert-info mb-3">
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                            Вставьте JSON данные или загрузите файл для импорта расстановки.
+                            <br><small>Поддерживается формат v3.0 с массивом типов войск.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="fbImportJsonInput">Вставьте JSON:</label>
+                            <textarea class="form-control fb-import-textarea" id="fbImportJsonInput" rows="6" placeholder="Вставьте JSON данные для импорта..."></textarea>
+                        </div>
+                        <div class="fb-import-actions">
+							<button class="tool-action tool-action-ghost" id="fbImportFromFileBtn" type="button">
+								<i class="fas fa-folder-open" aria-hidden="true"></i> Загрузить файл
+							</button>
+							<button class="tool-action tool-action-primary" id="fbImportExecuteBtn" type="button">
+								<i class="fas fa-upload" aria-hidden="true"></i> Импортировать
+							</button>
+							<button class="tool-action tool-action-ghost" id="fbImportClearBtn" type="button">
+								<i class="fas fa-eraser" aria-hidden="true"></i> Очистить
+							</button>
+							<button class="tool-action tool-action-ghost" id="fbImportExampleBtn" type="button">
+								<i class="fas fa-file-alt" aria-hidden="true"></i> Пример
+							</button>
+						</div>
+                        <div id="fbImportResult" class="mt-3" style="display: none;"></div>
+                        <input type="file" id="fbImportFileInput" accept=".json" style="display:none;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+    <button type="button" class="tool-action tool-action-ghost" data-bs-dismiss="modal">
+        <i class="fas fa-times" aria-hidden="true"></i> Закрыть
+    </button>
+</div>
+        </div>
+    </div>
+</div>
+<!-- Модули проекта. Порядок важен. -->
+<script src="/flower-board/config.js?v=1785923459"></script>
+<script src="/flower-board/state.js?v=1790226406"></script>
+<script src="/flower-board/placement-optimizer.js?v=1790228798"></script>
+<script src="/flower-board/board.js?v=1790226537"></script>
+<script src="/flower-board/bonuses.js?v=1790226577"></script>
+<script src="/flower-board/ui-handler.js?v=1790226631"></script>
+<script src="/flower-board/ai-optimizer.js?v=1790229015"></script>
+<script src="/flower-board/export-modal.js?v=1790227583"></script>
+<script src="/flower-board/storage-manager.js?v=1790226781"></script>
+<script src="/flower-board/flower.js?v=1790226181"></script>
+
+</main>    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand-mark">
+                    <img src="/icons/main_icon.png" alt="">
+                </span>
+                <span>Ant Legion Helper</span>
+            </div>
+            <div class="footer-signature">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+                С любовью к стратегиям и муравьям            </div>
+            <div class="footer-copy">
+                ANT LEGION HELPER 2025-2026<br>
+                <a href="https://vk.me/join/yY4mZW2kKBgQZYEZpLqlwvRFhev9ZQl2eb8=" target="_blank">Сообщество ВК</a>
+                                    · <span style="color: var(--rust);">2026-12-16 14:55</span>
+                            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/script.js?v=1789475800"></script>
+
+	
+    <script src="/tip-modal.js?ver=3.1"></script>
+    <script src="/pwa-install.js?ver=1.1"></script>
+</body>
+</html>
