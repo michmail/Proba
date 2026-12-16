@@ -1,0 +1,157 @@
+/* ============================================================
+   TRAP — Муравьи в ловушке
+   Стили под переменные нового сайта (--panel, --amber и т.д.)
+   ============================================================ */
+
+.game-board-panel { padding: 1.5rem; }
+
+.game-board-wrap {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 420px;
+  width: 100%;
+  background: var(--panel, #16150e);
+  padding: 12px;
+  border-radius: var(--radius, 14px);
+  border: 1px solid var(--line, #2c2818);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.game-cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm, 10px);
+  cursor: pointer;
+  position: relative;
+  min-height: 48px;
+  perspective: 600px;
+  user-select: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.game-cell:focus-visible {
+  outline: 2px solid var(--amber, #c6a259);
+  outline-offset: 2px;
+}
+
+.game-cell-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.game-cell-front,
+.game-cell-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.game-cell-front {
+  background: var(--panel-2, #1c1a10);
+  transform: rotateY(0deg);
+  border: 2px solid var(--line, #2c2818);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-cell-back {
+  background: var(--panel-3, #24221a);
+  transform: rotateY(180deg);
+  border: 2px solid var(--amber-lo, #a8853e);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-cell.opened .game-cell-inner {
+  transform: rotateY(180deg);
+}
+
+.game-cell:not(.opened) .game-cell-front:hover {
+  border-color: var(--amber, #c6a259);
+  transform: scale(1.03);
+  box-shadow: 0 0 16px rgba(198, 162, 89, 0.2);
+}
+
+/* Подсказка */
+.game-cell.ai-hint::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--rust, #d9822b);
+  border-radius: calc(var(--radius-sm, 10px) + 4px);
+  pointer-events: none;
+  animation: gameAiRing 1.2s ease-in-out infinite;
+  z-index: 10;
+  box-shadow: 0 0 16px rgba(176, 80, 31, 0.6);
+}
+
+.mode-create .game-cell.ai-hint::after {
+  border-color: var(--amber, #c6a259);
+  box-shadow: 0 0 16px rgba(198, 162, 89, 0.6);
+}
+
+@keyframes gameAiRing {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Подсветка линий */
+.game-cell-back.line-horizontal {
+  border-color: var(--amber, #c6a259) !important;
+  box-shadow: 0 0 15px rgba(198, 162, 89, 0.5) !important;
+}
+.game-cell-back.line-vertical {
+  border-color: #7fa3b8 !important;
+  box-shadow: 0 0 15px rgba(127, 163, 184, 0.5) !important;
+}
+.game-cell-back.line-diagonal {
+  border-color: #d97a45 !important;
+  box-shadow: 0 0 15px rgba(217, 122, 69, 0.5) !important;
+}
+
+/* Светлая тема */
+:root[data-theme="light"] .game-board {
+  background: #f0f0f0;
+  border-color: #d0d0d0;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="light"] .game-cell-front { background: #ffffff; border-color: #d0d0d0; }
+:root[data-theme="light"] .game-cell-back { background: #f3eedf; border-color: #d5cab3; }
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .game-cell { min-height: 40px; }
+  .game-board { gap: 4px; padding: 8px; }
+  .game-board-panel { padding: 1.25rem; }
+}
+@media (max-width: 576px) {
+  .game-cell { min-height: 32px; }
+  .game-board { gap: 3px; padding: 6px; }
+}
+@media (max-width: 400px) {
+  .game-cell { min-height: 28px; }
+  .game-board { gap: 2px; padding: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-cell-inner, .game-cell-front, .game-cell-back { transition: none !important; }
+  .game-cell.ai-hint::after { animation: none !important; opacity: 1; }
+  .game-cell:not(.opened) .game-cell-front:hover { transform: none !important; }
+}
