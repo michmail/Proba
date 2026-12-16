@@ -683,4 +683,36 @@ function init() {
   // Завершение рисования при отпускании пальца/мыши
   document.addEventListener('pointerup', () => { isBoardDrawing = false; });
   document.addEventListener('pointercancel', () => { isBoardDrawing = false; });
+  if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
+  if (repeatBtn) repeatBtn.addEventListener('click', undo);
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    clearAllDrawnSlots();
+    newGame();
+  });
+  if (placeBtn) placeBtn.addEventListener('click', confirmPieces);
 
+  function applyZoom() {
+    if (layoutEl) layoutEl.style.transform = `scale(${zoom})`;
+    if (zoomLevel) zoomLevel.textContent = Math.round(zoom * 100) + '%';
+  }
+  if (zoomIn) zoomIn.addEventListener('click', () => { zoom = Math.min(2, zoom + 0.1); applyZoom(); });
+  if (zoomOut) zoomOut.addEventListener('click', () => { zoom = Math.max(0.5, zoom - 0.1); applyZoom(); });
+  applyZoom();
+
+  if (autoPauseSwitch) autoPauseSwitch.addEventListener('change', () => { autoPause = autoPauseSwitch.checked; });
+  if (speedInput) {
+    speed = parseInt(speedInput.value, 10) || 3;
+    speedInput.addEventListener('input', () => { speed = parseInt(speedInput.value, 10) || 3; if (speedValue) speedValue.textContent = speed; });
+  }
+  if (colsSelect) colsSelect.addEventListener('change', () => { renderPiecesModal(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); running = false; paused = true; if (pauseBtn) pauseBtn.innerHTML = '<i class="fas fa-play"></i>'; }
+  });
+
+  renderBoard();
+  renderDeck();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
