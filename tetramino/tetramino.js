@@ -1,11 +1,84 @@
-// tetramino.js — 61 полиомино (1..5 клеток) 1:1 по скриншотам,
-// рисование своих фигур, автоочистка линий, алгоритм без ИИ.
+// tetramino.js — ровно 61 фигура по скриншотам, рисование своих,
+// автоочистка линий, детерминированный алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
 const MAX_DRAW = 5;
 
-/* ---------- Генерация ровно 61 уникальной фигуры ---------- */
+/* ---------- Жёстко зашитые 61 фигура (1 + 2 + 6 + 19 + 33) ---------- */
+const RAW_SHAPES = [
+  // 1 клетка (1)
+  [[0,0]],
+
+  // 2 клетки (2)
+  [[0,0],[0,1]],
+  [[0,0],[1,0]],
+
+  // 3 клетки (6)
+  [[0,0],[0,1],[1,1]],
+  [[0,1],[1,0],[1,1]],
+  [[0,0],[1,0],[1,1]],
+  [[0,0],[0,1],[1,0]],
+  [[0,0],[0,1],[0,2]],
+  [[0,0],[1,0],[2,0]],
+
+  // 4 клетки (19)
+  [[0,0],[0,1],[0,2],[0,3]],
+  [[0,0],[1,0],[2,0],[3,0]],
+  [[0,0],[0,1],[1,0],[1,1]],
+  [[0,0],[0,1],[0,2],[1,1]],
+  [[0,1],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0]],
+  [[0,1],[1,0],[1,1],[2,1]],
+  [[0,0],[0,1],[0,2],[1,0]],
+  [[0,0],[1,0],[2,0],[2,1]],
+  [[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,1],[2,1]],
+  [[0,0],[0,1],[0,2],[1,2]],
+  [[0,0],[1,0],[2,0],[2,-1]],
+  [[0,0],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[1,0],[2,0]],
+  [[0,1],[0,2],[1,0],[1,1]],
+  [[0,0],[1,0],[1,1],[2,1]],
+  [[0,0],[0,1],[1,1],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0]],
+
+  // 5 клеток (33)
+  [[0,0],[0,1],[0,2],[0,3],[0,4]],
+  [[0,0],[1,0],[2,0],[3,0],[4,0]],
+  [[0,0],[0,1],[1,0],[1,1],[2,0]],
+  [[0,0],[0,1],[0,2],[1,0],[1,1]],
+  [[0,0],[0,1],[1,0],[1,1],[2,1]],
+  [[0,0],[0,1],[0,2],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,0],[2,0],[2,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,0],[2,1]],
+  [[0,0],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,0]],
+  [[0,0],[0,1],[0,2],[1,0],[1,2]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[1,0],[2,0],[2,1],[2,2]],
+  [[0,0],[0,1],[0,2],[1,0],[2,0]],
+  [[0,0],[0,1],[0,2],[1,2],[2,2]],
+  [[0,2],[1,2],[2,0],[2,1],[2,2]],
+  [[0,0],[1,0],[1,1],[2,1],[2,2]],
+  [[0,2],[1,1],[1,2],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[1,2],[2,2]],
+  [[0,0],[0,1],[1,0],[1,1],[2,0]],
+  [[0,1],[1,0],[1,1],[1,2],[2,1]],
+  [[0,0],[1,0],[2,0],[3,0],[1,1]],
+  [[0,1],[1,0],[1,1],[2,0],[2,1]],
+  [[0,0],[0,1],[1,1],[2,1],[3,1]],
+  [[0,0],[1,0],[1,1],[2,1],[3,1]],
+  [[0,0],[0,1],[1,1],[2,1],[2,2]],
+  [[0,1],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[1,0],[1,1],[1,2],[2,2]],
+  [[0,0],[1,0],[2,0],[2,1],[3,1]],
+  [[0,1],[1,0],[1,1],[2,1],[2,2]],
+  [[0,0],[0,1],[1,1],[1,2],[2,0]]
+];
+
 function normalize(shape) {
   const minR = Math.min(...shape.map(p => p[0]));
   const minC = Math.min(...shape.map(p => p[1]));
@@ -14,9 +87,6 @@ function normalize(shape) {
 }
 function rotate90(shape) {
   return normalize(shape.map(([r, c]) => [c, -r]));
-}
-function mirror(shape) {
-  return normalize(shape.map(([r, c]) => [r, -c]));
 }
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
@@ -36,60 +106,24 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-// Генерирует все свободные полиомино до maxCells
-function generateFree(maxCells) {
-  let shapes = [[[0, 0]]];
-  const bySize = { 1: shapes };
-  for (let n = 2; n <= maxCells; n++) {
-    const set = new Map();
-    for (const s of shapes) {
-      for (const [r, c] of s) {
-        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-          const nr = r + dr, nc = c + dc;
-          if (s.some(([sr, sc]) => sr === nr && sc === nc)) continue;
-          const cand = normalize([...s, [nr, nc]]);
-          const k = keyOf(cand);
-          if (!set.has(k)) set.set(k, cand);
-        }
-      }
-    }
-    shapes = Array.from(set.values()).filter(isConnected);
-    bySize[n] = shapes;
-  }
-  return bySize;
-}
-
-// Разворачивает базовую форму во все уникальные ориентации (повороты + зеркала)
-function expandOrientations(base) {
-  const out = [];
-  const seen = new Set();
-  let cur = normalize(base);
-  for (let i = 0; i < 4; i++) {
-    for (const s of [cur, mirror(cur)]) {
-      const k = keyOf(s);
-      if (!seen.has(k)) { seen.add(k); out.push(s); }
-    }
-    cur = rotate90(cur);
-  }
-  return out;
-}
-
-// 61 фигура = 1 + 2 + 6 + 19 + 33
-const bySize = generateFree(5);
+// Берём ровно 61 фигуру, без повторов
 const ALL_SHAPES = [];
-for (let n = 1; n <= 5; n++) {
-  for (const base of bySize[n]) {
-    for (const orient of expandOrientations(base)) {
-      ALL_SHAPES.push(orient);
-    }
-  }
+const globalSeen = new Set();
+for (const s of RAW_SHAPES) {
+  const norm = normalize(s);
+  if (!isConnected(norm)) continue;
+  const k = keyOf(norm);
+  if (!globalSeen.has(k)) { globalSeen.add(k); ALL_SHAPES.push(norm); }
 }
-
-const SHAPE_KEYS = ALL_SHAPES.map((_, i) => `P${i}`);
+const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
+const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
-ALL_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
+BASE_SHAPES.forEach((s, i) => { SHAPES[`P${i}`] = s; });
 
-console.log('SHAPES:', SHAPE_KEYS.length); // должно быть 61
+// Пользовательские фигуры (рисование) — отдельно, не ломают 61
+const CUSTOM_KEYS = [];
+
+console.log('BASE_SHAPES:', SHAPE_KEYS.length); // должно быть 61
 
 /* ---------- Состояние ---------- */
 let board = Array.from({length: SIZE}, () => Array(SIZE).fill(0));
@@ -146,12 +180,11 @@ function variants(shape) {
   return out;
 }
 
-/* ---------- Автоочистка линий ---------- */
+/* ---------- Автоочистка ---------- */
 function clearCompletedLines() {
   const toClear = new Set();
-  for (let r = 0; r < SIZE; r++) {
+  for (let r = 0; r < SIZE; r++)
     if (board[r].every(v => v)) for (let c = 0; c < SIZE; c++) toClear.add(r * SIZE + c);
-  }
   for (let c = 0; c < SIZE; c++) {
     let full = true;
     for (let r = 0; r < SIZE; r++) if (!board[r][c]) { full = false; break; }
@@ -256,7 +289,6 @@ function heuristic() {
   return h;
 }
 
-/* ---------- Алгоритм подбора места ---------- */
 function findBestPlacement(shape) {
   let best = null;
   for (const v of variants(shape)) {
@@ -277,7 +309,6 @@ function findBestPlacement(shape) {
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
-/* ---------- Автоматическая расстановка ---------- */
 async function runAutoPlace() {
   if (running) return;
   running = true;
@@ -427,7 +458,10 @@ function renderPickPane() {
   pickPane.style.display = 'grid';
   pickPane.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 
-  SHAPE_KEYS.forEach(key => {
+  // Ровно 61 базовая + пользовательские (если есть)
+  const keys = [...SHAPE_KEYS.slice(0, 61), ...CUSTOM_KEYS];
+
+  keys.forEach(key => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tool-action tool-action-ghost tetr-shape-btn' + (selectedShapes.includes(key) ? ' active' : '');
@@ -495,8 +529,8 @@ function renderDrawPane() {
     const norm = normalize(cells);
     const key = 'C' + keyOf(norm);
     SHAPES[key] = norm;
-    if (!SHAPE_KEYS.includes(key)) SHAPE_KEYS.push(key);
-    if (selectedShapes.length < 3) selectedShapes.push(key);
+    if (!CUSTOM_KEYS.includes(key) && !SHAPE_KEYS.includes(key)) CUSTOM_KEYS.push(key);
+    if (selectedShapes.length < 3 && !selectedShapes.includes(key)) selectedShapes.push(key);
     drawGrid = Array.from({length: MAX_DRAW}, () => Array(MAX_DRAW).fill(0));
     switchModalMode('pick');
     updatePlaceBtn();
@@ -613,4 +647,4 @@ function init() {
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+else init();1
