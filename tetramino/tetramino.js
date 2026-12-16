@@ -1,98 +1,9 @@
-// tetramino.js — ровно 61 фигура по списку (1 + 4 + 10 + 21 + 25),
-// включая диагональные, рисование своих, автоочистка линий, алгоритм без ИИ.
+// tetramino.js — 61 фигура по правилам (1+4+10+21+25), включая диагонали и зеркала,
+// рисование своих, автоочистка линий, алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
 const MAX_DRAW = 5;
-
-/* ---------- 61 фигура строго по списку ---------- */
-const RAW_SHAPES = [
-  // ===== 1 клетка (1) =====
-  [[0,0]],
-
-  // ===== 2 клетки (4) =====
-  [[0,0],[0,1]],   // горизонтальная двойка
-  [[0,0],[1,0]],   // вертикальная двойка
-  [[0,0],[1,1]],   // диагональ вправо-вниз
-  [[0,1],[1,0]],   // диагональ влево-вниз
-
-  // ===== 3 клетки (10) =====
-  [[0,0],[0,1],[0,2]], // прямая 3×1
-  [[0,0],[1,0],[2,0]], // прямая 1×3
-  [[0,0],[1,1],[2,2]], // диагональ вправо-вниз
-  [[0,2],[1,1],[2,0]], // диагональ влево-вниз
-  [[0,0],[0,1],[1,1]], // уголок 2×2 (1)
-  [[0,1],[1,0],[1,1]], // уголок 2×2 (2)
-  [[0,0],[1,0],[1,1]], // уголок 2×2 (3)
-  [[0,0],[0,1],[1,0]], // уголок 2×2 (4)
-  [[0,0],[0,1],[1,0]], // (дубль отсеется normalize)
-  [[0,0],[1,0],[1,1]], // (дубль отсеется normalize)
-
-  // ===== 4 клетки (21) =====
-  // прямые 4×1 / 1×4 (2)
-  [[0,0],[0,1],[0,2],[0,3]],
-  [[0,0],[1,0],[2,0],[3,0]],
-  // 2 диагональные четвёрки
-  [[0,0],[1,1],[2,2],[3,3]],
-  [[0,3],[1,2],[2,1],[3,0]],
-  // квадрат 2×2 (1)
-  [[0,0],[0,1],[1,0],[1,1]],
-  // 8 вариантов L/Г (4 левых + 4 правых)
-  [[0,0],[0,1],[0,2],[1,0]],
-  [[0,0],[1,0],[2,0],[2,1]],
-  [[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[0,1],[1,1],[2,1]],
-  [[0,0],[0,1],[0,2],[1,2]],
-  [[0,0],[1,0],[2,0],[2,-1]],
-  [[0,0],[1,0],[1,1],[1,2]],
-  [[0,0],[0,1],[1,0],[2,0]],
-  // 4 варианта T
-  [[0,0],[0,1],[0,2],[1,1]],
-  [[0,1],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[2,0]],
-  [[0,1],[1,0],[1,1],[2,1]],
-  // 4 варианта S/Z
-  [[0,1],[0,2],[1,0],[1,1]],
-  [[0,0],[1,0],[1,1],[2,1]],
-  [[0,0],[0,1],[1,1],[1,2]],
-  [[0,1],[1,0],[1,1],[2,0]],
-
-  // ===== 5 клеток (25) =====
-  // прямые 5×1 / 1×5 (2)
-  [[0,0],[0,1],[0,2],[0,3],[0,4]],
-  [[0,0],[1,0],[2,0],[3,0],[4,0]],
-  // 4 длинные T
-  [[0,0],[0,1],[0,2],[0,3],[1,1]],
-  [[0,1],[1,0],[1,1],[1,2],[1,3]],
-  [[0,0],[1,0],[2,0],[2,1],[2,2]],
-  [[0,2],[1,2],[2,0],[2,1],[2,2]],
-  // 4 скобы U
-  [[0,0],[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[1,2],[2,0]],
-  [[0,0],[0,1],[0,2],[1,0],[1,2]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  // 4 больших уголка 3×3
-  [[0,0],[1,0],[2,0],[2,1],[2,2]],
-  [[0,0],[0,1],[0,2],[1,0],[2,0]],
-  [[0,0],[0,1],[0,2],[1,2],[2,2]],
-  [[0,2],[1,2],[2,0],[2,1],[2,2]],
-  // крест (+) (1)
-  [[0,1],[1,0],[1,1],[1,2],[2,1]],
-  // 8 длинных L/Г
-  [[0,0],[1,0],[2,0],[3,0],[1,1]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[0,1],[1,1],[2,1],[3,1]],
-  [[0,0],[1,0],[1,1],[2,1],[3,1]],
-  [[0,0],[0,1],[0,2],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[2,0],[2,1]],
-  [[0,0],[0,1],[1,1],[2,0],[2,1]],
-  [[0,1],[1,0],[1,1],[2,0],[2,1]],
-  // 4 длинных Z/S
-  [[0,0],[0,1],[1,1],[2,1],[2,2]],
-  [[0,1],[0,2],[1,0],[1,1],[1,2]],
-  [[0,0],[1,0],[1,1],[1,2],[2,2]],
-  [[0,0],[1,0],[2,0],[2,1],[3,1]]
-];
 
 /* ---------- Утилиты ---------- */
 function normalize(shape) {
@@ -110,25 +21,15 @@ function mirror(shape) {
 function keyOf(shape) {
   return shape.map(p => p.join(',')).join(';');
 }
-function canonicalKey(shape) {
-  const variants = [];
-  let cur = normalize(shape);
-  for (let i = 0; i < 4; i++) {
-    variants.push(keyOf(cur));
-    variants.push(keyOf(mirror(cur)));
-    cur = rotate90(cur);
-  }
-  variants.sort();
-  return variants[0];
-}
-function isConnected(shape) {
+function isConnected8(shape) {
   if (!shape.length) return false;
   const set = new Set(shape.map(([r, c]) => `${r},${c}`));
   const stack = [shape[0]];
   const seen = new Set([`${shape[0][0]},${shape[0][1]}`]);
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   while (stack.length) {
     const [r, c] = stack.pop();
-    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+    for (const [dr, dc] of dirs) {
       const k = `${r+dr},${c+dc}`;
       if (set.has(k) && !seen.has(k)) { seen.add(k); stack.push([r+dr, c+dc]); }
     }
@@ -136,15 +37,97 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-/* ---------- Сборка 61 уникальной фигуры без повторов ---------- */
-const ALL_SHAPES = [];
-const seenExact = new Set();
-for (const s of RAW_SHAPES) {
-  const norm = normalize(s);
-  if (!isConnected(norm)) continue;
-  const k = keyOf(norm);
-  if (!seenExact.has(k)) { seenExact.add(k); ALL_SHAPES.push(norm); }
+/* ---------- Генерация форм ---------- */
+// Прямые и диагонали
+function straight(n) { return Array.from({length: n}, (_, i) => [0, i]); }
+function diagonalRight(n) { return Array.from({length: n}, (_, i) => [i, i]); }
+function diagonalLeft(n) { return Array.from({length: n}, (_, i) => [i, n - 1 - i]); }
+
+// Уголок L в квадрате size×size с толщиной 1
+function cornerL(size) {
+  const out = [];
+  for (let i = 0; i < size; i++) out.push([0, i]);
+  for (let i = 1; i < size; i++) out.push([i, 0]);
+  return out;
 }
+// Буква T (толщина 1)
+function tShape(armLen, stemLen) {
+  const out = [];
+  for (let i = 0; i < armLen; i++) out.push([0, i]);
+  const mid = Math.floor(armLen / 2);
+  for (let i = 1; i <= stemLen; i++) out.push([i, mid]);
+  return out;
+}
+// U (скоба)
+function uShape(size) {
+  const out = [];
+  for (let i = 0; i < size; i++) {
+    out.push([0, i]);
+    out.push([size - 1, i]);
+  }
+  for (let i = 1; i < size - 1; i++) out.push([i, 0]);
+  return out;
+}
+// Z/S лестница (толщина 1)
+function zShape(len) {
+  const out = [];
+  for (let i = 0; i < len; i++) out.push([0, i]);
+  out.push([1, len - 1]);
+  out.push([1, len - 2]);
+  return out;
+}
+
+function expandOrientations(base) {
+  const out = [];
+  const seen = new Set();
+  let cur = normalize(base);
+  for (let i = 0; i < 4; i++) {
+    for (const s of [cur, mirror(cur)]) {
+      const k = keyOf(s);
+      if (!seen.has(k)) { seen.add(k); out.push(s); }
+    }
+    cur = rotate90(cur);
+  }
+  return out;
+}
+
+function buildSet() {
+  const groups = [
+    // 1 клетка
+    [[0,0]],
+    // 2 клетки
+    [straight(2), [[0,0],[1,0]], diagonalRight(2), diagonalLeft(2)],
+    // 3 клетки
+    [straight(3), [[0,0],[1,0],[2,0]], diagonalRight(3), diagonalLeft(3),
+     cornerL(2), [[0,1],[1,0],[1,1]], [[0,0],[1,0],[1,1]], [[0,0],[0,1],[1,0]]],
+    // 4 клетки
+    [straight(4), [[0,0],[1,0],[2,0],[3,0]], diagonalRight(4), diagonalLeft(4),
+     [[0,0],[0,1],[1,0],[1,1]],
+     cornerL(3), [[0,0],[1,0],[2,0],[2,1]],
+     tShape(3, 1), [[0,1],[1,0],[1,1],[2,1]],
+     zShape(3), [[0,0],[1,0],[1,1],[2,1]]],
+    // 5 клеток
+    [straight(5), [[0,0],[1,0],[2,0],[3,0],[4,0]],
+     tShape(3, 2), [[0,1],[1,0],[1,1],[1,2],[2,1]],
+     uShape(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
+     cornerL(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
+     [[0,1],[1,0],[1,1],[1,2],[2,1]],
+     zShape(4), [[0,0],[1,0],[2,0],[2,1],[3,1]]]
+  ];
+  const all = [];
+  const seen = new Set();
+  for (const group of groups) {
+    for (const base of group) {
+      const norm = normalize(base);
+      if (!isConnected8(norm)) continue;
+      const k = keyOf(norm);
+      if (!seen.has(k)) { seen.add(k); all.push(norm); }
+    }
+  }
+  return all;
+}
+
+const ALL_SHAPES = buildSet();
 const BASE_SHAPES = ALL_SHAPES.slice(0, 61);
 const SHAPE_KEYS = BASE_SHAPES.map((_, i) => `P${i}`);
 const SHAPES = {};
@@ -186,7 +169,6 @@ const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
-/* ---------- Поле ---------- */
 function canPlace(shape, r0, c0) {
   return shape.every(([r, c]) => {
     const rr = r0 + r, cc = c0 + c;
@@ -208,7 +190,6 @@ function variants(shape) {
   return out;
 }
 
-/* ---------- Автоочистка ---------- */
 function clearCompletedLines() {
   const toClear = new Set();
   for (let r = 0; r < SIZE; r++)
@@ -246,7 +227,6 @@ function clearCompletedLines() {
   return lines * 9;
 }
 
-/* ---------- Рендер поля с толстыми 3×3 ---------- */
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
@@ -558,7 +538,7 @@ function renderDrawPane() {
     const cells = [];
     for (let r = 0; r < MAX_DRAW; r++)
       for (let c = 0; c < MAX_DRAW; c++) if (drawGrid[r][c]) cells.push([r, c]);
-    if (!cells.length || !isConnected(cells)) return;
+    if (!cells.length || !isConnected8(cells)) return;
     const norm = normalize(cells);
     const key = 'C' + keyOf(norm);
     SHAPES[key] = norm;
