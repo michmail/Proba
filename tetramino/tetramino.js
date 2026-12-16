@@ -1,4 +1,5 @@
-// tetramino.js — 61 фигура по правилам (1+4+10+21+25), включая диагонали и зеркала,
+// tetramino.js — 61 фигура по правилам (1 + 4 + 10 + 21 + 25),
+// включая диагонали и зеркала, без «дырявых» фигур.
 // рисование своих, автоочистка линий, алгоритм без ИИ.
 
 const SIZE = 9;
@@ -37,20 +38,16 @@ function isConnected8(shape) {
   return seen.size === shape.length;
 }
 
-/* ---------- Генерация форм ---------- */
-// Прямые и диагонали
+/* ---------- Генераторы форм ---------- */
 function straight(n) { return Array.from({length: n}, (_, i) => [0, i]); }
 function diagonalRight(n) { return Array.from({length: n}, (_, i) => [i, i]); }
 function diagonalLeft(n) { return Array.from({length: n}, (_, i) => [i, n - 1 - i]); }
-
-// Уголок L в квадрате size×size с толщиной 1
 function cornerL(size) {
   const out = [];
   for (let i = 0; i < size; i++) out.push([0, i]);
   for (let i = 1; i < size; i++) out.push([i, 0]);
   return out;
 }
-// Буква T (толщина 1)
 function tShape(armLen, stemLen) {
   const out = [];
   for (let i = 0; i < armLen; i++) out.push([0, i]);
@@ -58,7 +55,6 @@ function tShape(armLen, stemLen) {
   for (let i = 1; i <= stemLen; i++) out.push([i, mid]);
   return out;
 }
-// U (скоба)
 function uShape(size) {
   const out = [];
   for (let i = 0; i < size; i++) {
@@ -68,7 +64,6 @@ function uShape(size) {
   for (let i = 1; i < size - 1; i++) out.push([i, 0]);
   return out;
 }
-// Z/S лестница (толщина 1)
 function zShape(len) {
   const out = [];
   for (let i = 0; i < len; i++) out.push([0, i]);
@@ -91,37 +86,45 @@ function expandOrientations(base) {
   return out;
 }
 
+/* ---------- Сборка 61 уникальной фигуры ---------- */
 function buildSet() {
-  const groups = [
-    // 1 клетка
+  const bases = [
+    // 1 клетка (1)
     [[0,0]],
-    // 2 клетки
-    [straight(2), [[0,0],[1,0]], diagonalRight(2), diagonalLeft(2)],
-    // 3 клетки
-    [straight(3), [[0,0],[1,0],[2,0]], diagonalRight(3), diagonalLeft(3),
-     cornerL(2), [[0,1],[1,0],[1,1]], [[0,0],[1,0],[1,1]], [[0,0],[0,1],[1,0]]],
+
+    // 2 клетки (2 базовые формы → 4 ориентации)
+    straight(2), [[0,0],[1,0]], diagonalRight(2), diagonalLeft(2),
+
+    // 3 клетки (прямые, диагонали, уголки)
+    straight(3), [[0,0],[1,0],[2,0]], diagonalRight(3), diagonalLeft(3),
+    cornerL(2), [[0,1],[1,0],[1,1]], [[0,0],[1,0],[1,1]], [[0,0],[0,1],[1,0]],
+
     // 4 клетки
-    [straight(4), [[0,0],[1,0],[2,0],[3,0]], diagonalRight(4), diagonalLeft(4),
-     [[0,0],[0,1],[1,0],[1,1]],
-     cornerL(3), [[0,0],[1,0],[2,0],[2,1]],
-     tShape(3, 1), [[0,1],[1,0],[1,1],[2,1]],
-     zShape(3), [[0,0],[1,0],[1,1],[2,1]]],
+    straight(4), [[0,0],[1,0],[2,0],[3,0]], diagonalRight(4), diagonalLeft(4),
+    [[0,0],[0,1],[1,0],[1,1]],                 // квадрат
+    cornerL(3), [[0,0],[1,0],[2,0],[2,1]],     // L/Г
+    tShape(3, 1), [[0,1],[1,0],[1,1],[2,1]],   // T
+    zShape(3), [[0,0],[1,0],[1,1],[2,1]],      // Z/S
+
     // 5 клеток
-    [straight(5), [[0,0],[1,0],[2,0],[3,0],[4,0]],
-     tShape(3, 2), [[0,1],[1,0],[1,1],[1,2],[2,1]],
-     uShape(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
-     cornerL(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
-     [[0,1],[1,0],[1,1],[1,2],[2,1]],
-     zShape(4), [[0,0],[1,0],[2,0],[2,1],[3,1]]]
+    straight(5), [[0,0],[1,0],[2,0],[3,0],[4,0]],
+    tShape(3, 2), [[0,1],[1,0],[1,1],[1,2],[2,1]],
+    uShape(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
+    cornerL(3), [[0,0],[1,0],[2,0],[2,1],[2,2]],
+    [[0,1],[1,0],[1,1],[1,2],[2,1]],            // крест
+    zShape(4), [[0,0],[1,0],[2,0],[2,1],[3,1]]
   ];
+
   const all = [];
   const seen = new Set();
-  for (const group of groups) {
-    for (const base of group) {
-      const norm = normalize(base);
-      if (!isConnected8(norm)) continue;
-      const k = keyOf(norm);
-      if (!seen.has(k)) { seen.add(k); all.push(norm); }
+  for (const base of bases) {
+    const norm = normalize(base);
+    if (!isConnected8(norm)) continue;
+    const k = keyOf(norm);
+    if (!seen.has(k)) { seen.add(k); all.push(norm); }
+    for (const orient of expandOrientations(norm)) {
+      const ok = keyOf(orient);
+      if (!seen.has(ok)) { seen.add(ok); all.push(orient); }
     }
   }
   return all;
