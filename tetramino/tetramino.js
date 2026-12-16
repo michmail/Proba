@@ -1,5 +1,4 @@
-// tetramino.js — ровно 61 фигура 1:1 по скриншотам, рисование своих,
-// автоочистка линий, детерминированный алгоритм без ИИ.
+// tetramino.js — ровно 61 фигура, рисование своих, автоочистка линий, алгоритм без ИИ.
 
 const SIZE = 9;
 const BOX = 3;
@@ -7,22 +6,15 @@ const MAX_DRAW = 5;
 
 /* ---------- 61 фигура (1 + 2 + 6 + 19 + 33) ---------- */
 const RAW_SHAPES = [
-  // 1 клетка (1)
   [[0,0]],
-
-  // 2 клетки (2)
   [[0,0],[0,1]],
   [[0,0],[1,0]],
-
-  // 3 клетки (6)
   [[0,0],[0,1],[1,1]],
   [[0,1],[1,0],[1,1]],
   [[0,0],[1,0],[1,1]],
   [[0,0],[0,1],[1,0]],
   [[0,0],[0,1],[0,2]],
   [[0,0],[1,0],[2,0]],
-
-  // 4 клетки (19)
   [[0,0],[0,1],[0,2],[0,3]],
   [[0,0],[1,0],[2,0],[3,0]],
   [[0,0],[0,1],[1,0],[1,1]],
@@ -42,8 +34,6 @@ const RAW_SHAPES = [
   [[0,0],[1,0],[1,1],[2,1]],
   [[0,0],[0,1],[1,1],[1,2]],
   [[0,1],[1,0],[1,1],[2,0]],
-
-  // 5 клеток (33)
   [[0,0],[0,1],[0,2],[0,3],[0,4]],
   [[0,0],[1,0],[2,0],[3,0],[4,0]],
   [[0,0],[0,1],[1,0],[1,1],[2,0]],
@@ -106,7 +96,6 @@ function isConnected(shape) {
   return seen.size === shape.length;
 }
 
-// Ровно 61 уникальная фигура
 const ALL_SHAPES = [];
 const globalSeen = new Set();
 for (const s of RAW_SHAPES) {
@@ -154,7 +143,6 @@ const speedValue = $('tetrModalSpeedValue');
 const colsSelect = $('tetrGridColumnsSelect');
 const layoutEl = document.querySelector('.tetr-layout');
 
-/* ---------- Поле ---------- */
 function canPlace(shape, r0, c0) {
   return shape.every(([r, c]) => {
     const rr = r0 + r, cc = c0 + c;
@@ -176,7 +164,6 @@ function variants(shape) {
   return out;
 }
 
-/* ---------- Автоочистка ---------- */
 function clearCompletedLines() {
   const toClear = new Set();
   for (let r = 0; r < SIZE; r++)
@@ -214,7 +201,6 @@ function clearCompletedLines() {
   return lines * 9;
 }
 
-/* ---------- Рендер ---------- */
 function renderBoard() {
   if (!boardEl) return;
   const cells = boardEl.querySelectorAll('td');
@@ -593,7 +579,6 @@ function confirmPieces() {
   updatePlaceBtn();
 }
 
-/* ---------- Инициализация ---------- */
 function init() {
   for (let i = 0; i < 3; i++) {
     const tbl = $('tetrPieceOnDeck' + i);
@@ -641,5 +626,4 @@ function init() {
   renderDeck();
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+document.addEventListener('DOMContentLoaded', init);
