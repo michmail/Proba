@@ -1,0 +1,22 @@
+/* Наследия — стили (поверх theme.css и tool-page.css) */
+.tool-page > .card.panel { margin-bottom: 22px; }
+.lg-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.lg-card {
+  display: grid; gap: 8px; align-content: start; padding: 14px 16px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line); border-bottom-width: 4px;
+  border-left: 6px solid var(--rc, var(--line-strong)); position: relative;
+}
+.lg-card.own { background: var(--st-ready-bg); border-color: var(--st-ready-bd); border-left-color: var(--rc, var(--leaf)); }
+.lg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.lg-name { font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.lg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.lg-eff { font-size: .9rem; color: var(--ink-2); line-height: 1.4; }
+.lg-own { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; background: var(--panel-2); border: 2px solid var(--line-strong); box-shadow: 0 3px 0 var(--line-strong); color: transparent; font-weight: 900; font-size: 1.2rem; transition: transform .1s; }
+.lg-own:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-strong); }
+.lg-card.own .lg-own { background: linear-gradient(180deg, #62b333, #2b6a12); border-color: #1b4708; color: #fff; box-shadow: 0 3px 0 #1b4708; }
+.lg-r0 { --rc: var(--q0); } .lg-r1 { --rc: var(--q1); } .lg-r2 { --rc: var(--q2); } .lg-r3 { --rc: var(--q3); } .lg-r4 { --rc: var(--q4); }
+code { padding: .05em .35em; border-radius: 6px; background: rgba(120, 80, 20, .12); font-size: .92em; }
+details.faq-item { margin-top: 4px; }
+.faq-body .ctl { margin-top: 12px; }
+.faq-body .check { margin-top: 4px; }
+.mine-row { cursor: pointer; }
+.mine-row input { width: 22px; height: 22px; accent-color: var(--leaf); flex: none; }

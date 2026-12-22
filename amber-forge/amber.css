@@ -1,0 +1,7 @@
+/* Симулятор наследий — стили (поверх theme.css и tool-page.css) */
+.table-wrap { overflow-x: auto; }
+#ratesTable th, #ratesTable td { white-space: nowrap; padding: 8px 6px; text-align: center; }
+#ratesTable th:first-child, #ratesTable td:first-child { text-align: left; }
+#typeSeg .seg-btn { font-size: .88rem; padding: .45em .4em; }
+#goalChips .chip { flex: 1 1 calc(50% - 8px); }
+@media (min-width: 480px) { #goalChips .chip { flex: 0 1 auto; } }

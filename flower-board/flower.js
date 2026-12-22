@@ -430,6 +430,39 @@
         }
     }
 
+    // ============ ЗАГОТОВКА ИИ (вызывается из ../ai-helper.js) ============
+    window.ALH_AI_APPLY = function (r) {
+        const L = { 'б': 'white', w: 'white', white: 'white', 'с': 'blue', b: 'blue', blue: 'blue', 'ф': 'purple', p: 'purple', purple: 'purple',
+            'ж': 'yellow', y: 'yellow', yellow: 'yellow', 'к': 'red', r: 'red', red: 'red' };
+        const done = [];
+        let countsSet = false;
+        if (r && r.counts && typeof r.counts === 'object') {
+            for (const c of flowerColors) {
+                const v = parseInt(r.counts[c.id], 10);
+                if (!isNaN(v) && v >= 0) { state.flowerCounts[c.id] = Math.min(35, v); countsSet = true; }
+            }
+            if (countsSet) { renderColorControls(); done.push('количество цветов'); }
+        }
+        if (r && ['scout', 'fighter', 'shooter'].includes(r.unit)) {
+            state.selectedSoldierTypes = [r.unit];
+            document.querySelectorAll('.fb-soldier-btn').forEach(b => b.classList.toggle('active', b.dataset.type === r.unit));
+            done.push('тип войск');
+        }
+        let tokens = r && r.board;
+        if (typeof tokens === 'string') tokens = tokens.replace(/[\s|,;]/g, '').split('');
+        if (Array.isArray(tokens) && tokens.length && Array.isArray(tokens[0])) tokens = [].concat(...tokens);
+        if (Array.isArray(tokens) && tokens.length === TOTAL_CELLS) {
+            state.board = tokens.map(t => L[String(t).toLowerCase()] || null);
+            recalc(); renderBoard();
+            done.push('доска (' + state.board.filter(Boolean).length + ' из ' + TOTAL_CELLS + ' клеток)');
+        } else if (countsSet) {
+            buildBoardFromCounts();
+            done.push('доска подобрана по количеству цветов');
+        }
+        return done.length ? { ok: true, text: 'Заполнено: ' + done.join(', ') + '.' }
+                           : { ok: false, text: 'ИИ не нашёл на скриншоте доску или цветы. Откройте экран с цветочной доской и повторите.' };
+    };
+
     // ============ СТАРТ ============
     function init() {
         state.selectedColor = 'white';

@@ -1,0 +1,34 @@
+/* Помощник Приключений — стили (поверх theme.css и tool-page.css) */
+code { padding: .05em .35em; border-radius: 6px; background: rgba(120, 80, 20, .12); font-size: .92em; }
+.ad-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 360px; margin: 0 auto; padding: 14px; border-radius: 20px; background: var(--panel-2); border: 2px solid var(--line); }
+.ad-cell {
+  position: relative; display: grid; place-items: center; align-content: center; gap: 2px; aspect-ratio: 1; min-height: 70px; border-radius: 16px; cursor: pointer; padding: 0;
+  background: var(--panel); border: 2px dashed var(--line-strong); color: var(--muted); font-family: var(--font-head); font-weight: 800; font-size: 1.5rem;
+  transition: transform .1s, box-shadow .15s; -webkit-tap-highlight-color: transparent;
+}
+.ad-cell:active { transform: translateY(2px); }
+.ad-cell small { font-size: .68rem; font-weight: 700; opacity: .9; }
+.ad-cell.t-b, .ad-cell.t-s, .ad-cell.t-r { border-style: solid; color: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .25), inset 0 2px 0 rgba(255, 255, 255, .3); text-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.ad-cell.t-b { background: linear-gradient(160deg, #ee7a45, #c4501f); border-color: #7e2c0c; }
+.ad-cell.t-s { background: linear-gradient(160deg, #66bff0, #2f86c4); border-color: #17507d; }
+.ad-cell.t-r { background: linear-gradient(160deg, #7ccb43, #3f8a1c); border-color: #275d0c; }
+.ad-cell.boss { outline: 3px solid var(--amber-lo); outline-offset: 2px; }
+.ad-cell.boss::after { content: "БОСС"; position: absolute; top: -9px; padding: 0 7px; border-radius: 999px; background: var(--amber); color: var(--on-amber); font-size: .62rem; letter-spacing: .06em; }
+.ad-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.ad-t { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+.ad-t.t-b { background: #c4501f; } .ad-t.t-s { background: #2f86c4; } .ad-t.t-r { background: #3f8a1c; }
+
+.ad-squad { display: grid; gap: 10px; }
+.ad-slot { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px; border-radius: 16px; background: var(--panel-2); border: 2px solid var(--line); border-left: 6px solid var(--tc, var(--line-strong)); min-width: 0; }
+.ad-slot.empty-slot { border-style: dashed; border-left-style: dashed; color: var(--muted); justify-content: center; background: transparent; }
+.ad-slot .n { display: grid; place-items: center; flex: none; width: 30px; height: 34px; font-family: var(--font-head); font-weight: 900; color: #fff; background: linear-gradient(160deg, #62b333, #2b6a12); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.ad-slot .grow { flex: 1; min-width: 0; }
+.ad-tb { --tc: #c4501f; } .ad-ts { --tc: #2f86c4; } .ad-tr { --tc: #3f8a1c; } .ad-tm { --tc: var(--line-strong); }
+.ad-why { display: grid; gap: 10px; padding-top: 4px; }
+.ad-why > div { padding: 10px 12px; border-radius: 14px; background: var(--panel-2); border: 2px solid var(--line); }
+.ad-why b { font-family: var(--font-head); }
+.ad-why ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 2px; color: var(--ink-2); font-size: .92rem; }
+.ad-stars { display: inline-flex; align-items: center; gap: 6px; }
+.ad-stars b { min-width: 2.4ch; text-align: center; font-family: var(--font-head); color: var(--q4); }
+.ad-stars .step-btn { width: 34px; height: 36px; font-size: 1.1rem; }
+@media (max-width: 479px) { .ad-cell { min-height: 58px; font-size: 1.25rem; } .ad-form { gap: 8px; padding: 10px; } }

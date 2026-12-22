@@ -1,0 +1,86 @@
+/* =====================================================================
+   Ant Legion Helper — общие элементы старых страниц инструментов (ловушка, тетрамино, цветы):
+   панель управления, кнопки, панели, статистика. Подключается после theme.css, до страничного css.
+   Цвета и формы те же, что у калькулятора.
+   ===================================================================== */
+.site-main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 48px; }
+.tool-wrap { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.tool-wrap > * { min-width: 0; }
+
+/* верхняя панель */
+.tool-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 22px;
+  background: var(--panel); border: 2px solid var(--line); border-bottom-width: 4px; box-shadow: var(--shadow-sm);
+}
+.tool-toolbar-left, .tool-toolbar-right, .tool-toolbar-center { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.tool-toolbar-left { justify-content: flex-start; } .tool-toolbar-right { justify-content: flex-end; }
+.tool-toolbar-title { text-align: center; min-width: 0; }
+.tool-toolbar-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--st-test-tx); font-family: var(--font-head); }
+.tool-toolbar-heading { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.15rem, 4.4vw, 1.6rem); line-height: 1.2; margin: 0; color: var(--ink); }
+
+/* кнопки-значки */
+.tool-btn {
+  display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 14px; cursor: pointer; text-decoration: none;
+  background: var(--panel-2); color: var(--ink); border: 2px solid var(--line-strong); box-shadow: 0 3px 0 var(--line-strong);
+  transition: transform .1s, box-shadow .1s, background .15s; -webkit-tap-highlight-color: transparent; font-size: 1rem;
+}
+.tool-btn:hover { background: var(--panel-3); }
+.tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-strong); }
+.tool-btn:disabled { opacity: .5; cursor: not-allowed; }
+.tool-btn .i { width: 20px; height: 20px; }
+.tool-btn-accent { background: linear-gradient(180deg, var(--amber-hi), var(--amber-lo)); color: var(--on-amber); border-color: var(--amber-edge); box-shadow: 0 3px 0 var(--amber-edge), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.tool-btn-accent:hover { background: linear-gradient(180deg, var(--amber-hi), var(--amber-lo)); filter: brightness(1.05); }
+
+.tool-badge { display: inline-flex; align-items: center; gap: 6px; padding: .2em .75em; border-radius: 999px; font-family: var(--font-head); font-weight: 800; font-size: .82rem; white-space: nowrap; background: var(--panel-3); color: var(--ink-2); border: 1.5px solid var(--line-strong); }
+.tool-badge-ready { background: var(--st-ready-bg); color: var(--st-ready-tx); border-color: var(--st-ready-bd); }
+.tool-badge-testing { background: var(--st-test-bg); color: var(--st-test-tx); border-color: var(--st-test-bd); }
+
+/* раскладка и панели */
+.tool-layout { display: grid; gap: 18px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.tool-column { display: grid; gap: 18px; min-width: 0; align-content: start; }
+@media (min-width: 960px) { .tool-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.tool-panel { padding: clamp(16px, 3.2vw, 24px); border-radius: var(--radius, 22px); background: var(--panel); border: 2px solid var(--line); border-bottom-width: 4px; box-shadow: var(--shadow-sm); min-width: 0; }
+.tool-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.tool-panel-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.1rem, 3.4vw, 1.3rem); }
+.tool-panel-head .tool-panel-title { margin: 0; }
+.tool-panel-title .i { width: 22px; height: 22px; color: var(--amber-lo); flex: none; }
+.tool-panel-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* статистика */
+.tool-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tool-stat { display: grid; gap: 2px; min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--panel-2); border: 2px solid var(--line); border-bottom-width: 4px; }
+.tool-stat-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tool-stat-value { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.05rem, 4vw, 1.4rem); color: var(--ink); overflow-wrap: anywhere; }
+
+/* настройки */
+.tool-control { display: grid; gap: 8px; margin-bottom: 14px; }
+.tool-control-label { font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--ink-2); }
+.tool-mode-switcher { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 5px; border-radius: 18px; background: var(--panel-3); border: 2px solid var(--line); }
+.tool-mode-btn { min-height: 44px; padding: .45em .7em; border: 0; border-radius: 13px; background: transparent; color: var(--ink-2); cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: .95rem; transition: background .15s, color .15s; }
+.tool-mode-btn:hover { background: var(--panel-2); color: var(--ink); }
+.tool-mode-btn.active { background: linear-gradient(180deg, var(--amber-hi), var(--amber-lo)); color: var(--on-amber); box-shadow: 0 3px 0 var(--amber-edge), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.tool-mode-desc { padding: 12px 14px; border-radius: 14px; background: var(--panel-2); border: 2px solid var(--line); color: var(--ink-2); line-height: 1.5; }
+.tool-mode-desc p { margin: 0; }
+
+/* кнопки действий (как .btn) */
+.tool-actions { display: grid; gap: 10px; }
+.tool-action {
+  --b1: var(--amber-hi); --b2: var(--amber-lo); --edge: var(--amber-edge); --on: var(--on-amber);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 46px; padding: .55em 1.1em; border-radius: 14px; cursor: pointer;
+  font-family: var(--font-head); font-weight: 700; font-size: .98rem; color: var(--on); border: 2px solid var(--edge);
+  background: linear-gradient(180deg, var(--b1), var(--b2)); box-shadow: 0 4px 0 var(--edge), inset 0 2px 0 rgba(255, 255, 255, .45);
+  transition: transform .1s, box-shadow .1s, filter .15s; -webkit-tap-highlight-color: transparent;
+}
+.tool-action:hover { filter: brightness(1.05); }
+.tool-action:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge), inset 0 2px 0 rgba(255, 255, 255, .3); }
+.tool-action:disabled { opacity: .5; cursor: not-allowed; }
+.tool-action-accent { --b1: #62b333; --b2: #2b6a12; --edge: #1b4708; --on: #fff; }
+.tool-action-ghost { background: var(--panel); color: var(--ink); border-color: var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
+.tool-action-ghost:hover { background: var(--panel-2); }
+.tool-action-ghost:active { box-shadow: 0 1px 0 var(--line-strong); }
+
+@media (max-width: 479px) {
+  .tool-toolbar { padding: 10px 12px; border-radius: 18px; }
+  .tool-btn { width: 40px; height: 40px; }
+  .tool-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}

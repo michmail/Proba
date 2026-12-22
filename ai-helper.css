@@ -1,0 +1,23 @@
+/* ИИ-помощник сайта: кнопка и окно. Цвета берутся из темы сайта. */
+.alh-ai-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:0;cursor:pointer;font:700 .92rem/1 var(--font-head,inherit);color:#2a1a05;background:var(--amber,#ffb21f);box-shadow:0 5px 0 var(--line-strong,#c28a14),0 10px 24px rgba(0,0,0,.25)}
+.alh-ai-fab:active{transform:translateY(2px);box-shadow:0 3px 0 var(--line-strong,#c28a14)}
+.alh-ai-fab[data-off="1"]{background:var(--panel-2,#33241a);color:var(--ink,#f8ecd2);box-shadow:inset 0 0 0 2px var(--line,#4d3823)}
+.alh-ai-fab svg{width:18px;height:18px}
+.alh-ai-back{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-end;justify-content:center;background:rgba(10,6,2,.6);padding:0}
+.alh-ai-back.on{display:flex}
+.alh-ai-box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--panel,#2a1d12);color:var(--ink,#f8ecd2);border:2px solid var(--line,#4d3823);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){.alh-ai-back{align-items:center;padding:16px}.alh-ai-box{border-radius:22px}}
+.alh-ai-box h3{margin:0 0 4px;font-size:1.15rem}
+.alh-ai-box p{margin:6px 0;font-size:.92rem;color:var(--ink-2,#c9b48a)}
+.alh-ai-x{float:right;border:0;background:transparent;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.alh-ai-drop{display:block;margin:10px 0;padding:16px;border:2px dashed var(--line-strong,#6b4a25);border-radius:16px;text-align:center;cursor:pointer;background:var(--panel-2,#33241a)}
+.alh-ai-drop.drag{border-color:var(--amber,#ffb21f)}
+.alh-ai-drop input{display:none}
+.alh-ai-prev{display:none;max-width:100%;max-height:220px;margin:8px auto;border-radius:12px;border:2px solid var(--line,#4d3823)}
+.alh-ai-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.alh-ai-row .btn{flex:1 1 140px}
+.alh-ai-st{min-height:1.3em;margin-top:8px;font-size:.92rem}
+.alh-ai-st.err{color:#e0624a}.alh-ai-st.ok{color:var(--leaf,#6fbf3a)}
+.alh-ai-det{margin-top:8px;font-size:.8rem;color:var(--ink-2,#c9b48a)}
+.alh-ai-det pre{white-space:pre-wrap;word-break:break-word;background:var(--panel-2,#33241a);padding:8px;border-radius:10px;max-height:160px;overflow:auto}
+.alh-ai-note{font-size:.78rem;opacity:.8}

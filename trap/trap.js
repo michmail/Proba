@@ -641,5 +641,41 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 
+    /* Заготовка ИИ: отметить открытые клетки и режим по скриншоту (вызывается из ../ai-helper.js) */
+    window.ALH_AI_APPLY = function (r) {
+        var src = r && r.opened;
+        if (Array.isArray(src)) src = src.map(function (x) { return Array.isArray(x) ? x.join('') : String(x); }).join('');
+        src = String(src || '').replace(/[\s|,;]/g, '');
+        if (src.length !== BOARD_SIZE * BOARD_SIZE) return { ok: false, text: 'ИИ не смог прочитать поле 5×5. Снимите экран целиком и повторите.' };
+        var mode = String(r.mode || '').toLowerCase() === 'create' ? GAME_MODES.CREATE : GAME_MODES.AVOID;
+        gameState.gameMode = mode;
+        try { localStorage.setItem(STORAGE_KEYS.GAME_MODE, mode); } catch (e) {}
+        var scheme = null;
+        if (mode === GAME_MODES.CREATE) {
+            var sid = parseInt(r.scheme, 10);
+            scheme = Object.values(WINNING_SCHEMES).find(function (s) { return s.id === sid; }) || getRandomWinningScheme();
+            try { localStorage.setItem(STORAGE_KEYS.WINNING_SCHEME, scheme.id); } catch (e) {}
+        }
+        var board = createNewBoard(), opened = 0;
+        for (var i = 0; i < src.length; i++) {
+            if ('1#Xx'.indexOf(src.charAt(i)) >= 0) { board[Math.floor(i / BOARD_SIZE)][i % BOARD_SIZE].opened = true; opened++; }
+        }
+        gameState = {
+            board: board, openedCells: opened, moves: opened, gameOver: false, gameWon: false, aiHintCell: null,
+            gameMode: mode, completedLines: [], completedLinesCount: 0, currentWinningScheme: scheme, schemeProgress: 0
+        };
+        checkLinesForCurrentMode();
+        if (mode === GAME_MODES.CREATE && scheme) evaluateSchemeProgress(scheme);
+        if (opened >= MAX_MOVES) {
+            gameState.gameOver = true;
+            if (mode === GAME_MODES.CREATE && gameState.completedLinesCount >= TARGET_LINES_FOR_CREATE_MODE) gameState.gameWon = true;
+        }
+        document.body.classList.remove('mode-avoid', 'mode-create');
+        document.body.classList.add('mode-' + mode);
+        updateActiveMode(); updateModeDescription(); renderBoard(); updateUI(); saveGameState();
+        if (!gameState.gameOver) provideAIHint();
+        return { ok: true, text: 'Режим: ' + (mode === GAME_MODES.CREATE ? 'создать линии' : 'избегать линий') + ', открыто клеток: ' + opened + '. Подсказка обновлена.' };
+    };
+
     window.trapGame = { reset: resetGame, hint: provideAIHint, getState: function () { return gameState; } };
 })();

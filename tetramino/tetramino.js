@@ -716,3 +716,32 @@ function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+/* ---------- Заготовка ИИ: заполнение поля и фигур по скриншоту (вызывается из ../ai-helper.js) ---------- */
+window.ALH_AI_APPLY = function (r) {
+  if (running) return { ok: false, text: 'Сначала остановите автоход, потом повторите.' };
+  let src = r && r.board;
+  if (Array.isArray(src)) src = src.map(x => Array.isArray(x) ? x.join('') : String(x)).join('');
+  src = String(src || '').replace(/[\s|,;]/g, '');
+  if (src.length !== SIZE * SIZE) return { ok: false, text: 'ИИ не смог прочитать поле 9×9. Снимите экран целиком и повторите.' };
+  history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
+  board = Array.from({ length: SIZE }, (_, i) => Array.from({ length: SIZE }, (_, j) => '1#Xx'.includes(src[i * SIZE + j]) ? 1 : 0));
+  const filled = board.reduce((a, row) => a + row.reduce((b, v) => b + (v ? 1 : 0), 0), 0);
+  const pieces = Array.isArray(r.pieces) ? r.pieces.slice(0, 3) : [];
+  let got = 0;
+  for (let i = 0; i < 3; i++) {
+    const p = pieces[i], cells = [];
+    if (Array.isArray(p)) p.forEach((row, rr) => String(row).split('').forEach((ch, cc) => { if ('#1Xx'.includes(ch)) cells.push([rr, cc]); }));
+    customDeckGrids[i] = Array.from({ length: MAX_DRAW }, () => Array(MAX_DRAW).fill(0));
+    if (!cells.length) { deck[i] = null; continue; }
+    const n = normalize(cells), pk = keyOf(n);
+    const idx = BASE_SHAPES.findIndex(sh => variants(sh).some(v => keyOf(v) === pk));
+    if (idx >= 0) { deck[i] = SHAPE_KEYS[idx]; got++; }
+    else if (Math.max(...n.map(q => q[0])) < MAX_DRAW && Math.max(...n.map(q => q[1])) < MAX_DRAW) {
+      n.forEach(([a, b]) => { customDeckGrids[i][a][b] = 1; });
+      syncDrawnSlotToDeck(i); got++;
+    } else deck[i] = null;
+  }
+  renderBoard(); renderDeck();
+  return { ok: true, text: 'Поле: занято ' + filled + ' из 81. Фигур распознано: ' + got + ' из 3. Проверьте и нажмите ▶. Отменить — кнопкой «Отмена хода».' };
+};

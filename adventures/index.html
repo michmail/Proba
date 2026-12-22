@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-помощник Приключений — Ant Legion Helper</title>
+<meta name="description" content="Подбор отряда для Приключений: построение врагов, рекомендованный состав из пяти муравьёв, объяснение выбора и справочник синергий.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="AI-помощник Приключений — Ant Legion Helper">
+<meta property="og:description" content="Подбор отряда для Приключений: построение врагов, рекомендованный состав из пяти муравьёв, объяснение выбора и справочник синергий.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Ant Legion Helper">
+<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ant Helper">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<script>
+  (function () {
+    var r = document.documentElement; r.classList.add('js');
+    try { var t = localStorage.getItem('alh-theme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../tool-page.css">
+<link rel="stylesheet" href="../ai-helper.css">
+<link rel="stylesheet" href="adventures.css">
+<script src="../site-config.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">К содержимому</a>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-in">
+      <a class="brand" href="../" aria-label="Ant Legion Helper — на главную">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li class="has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="toolsMenu" data-menu>
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты
+            <svg class="i chev" aria-hidden="true"><use href="../icons.svg#i-chevron"/></svg>
+          </button>
+          <ul class="menu" id="toolsMenu">
+            <li><a href="../buff-calculator/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Калькулятор постройки войск</span><span class="badge badge-test">BETA</span></a></li>
+            <li><a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a></li>
+            <li><a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a></li>
+            <li><a href="../flower-board/"><span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flower"/></svg></span><span>Цветочная Доска</span></a></li>
+            <li><a href="../legacy/"><span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg></span><span>Наследия Ant Legion</span></a></li>
+            <li><a href="../adventures/" aria-current="page"><span class="hex hex--violet"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span><span>AI-помощник Приключений</span><span class="badge badge-test">BETA</span></a></li>
+            <li><a href="../sortirovka/"><span class="hex hex--sky"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg></span><span>Сортировка Колб</span><span class="badge badge-dev">DEV</span></a></li>
+            <li><a href="../hex/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg></span><span>Уничтожение блоков</span><span class="badge badge-dev">DEV</span></a></li>
+            <li><a href="../amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="../#support"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>Поддержать</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+      </button>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="i i-open" aria-hidden="true"><use href="../icons.svg#i-menu"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Главное меню">
+      <ul>
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mobileSub" data-sub style="width:100%">
+            <svg class="i" aria-hidden="true"><use href="../icons.svg#i-tools"/></svg>Инструменты
+            <svg class="i chev" aria-hidden="true" style="margin-left:auto"><use href="../icons.svg#i-chevron"/></svg>
+          </button>
+          <div class="sub" id="mobileSub">
+            <a href="../buff-calculator/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Калькулятор постройки войск</span><span class="badge badge-test">BETA</span></a>
+            <a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a>
+            <a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a>
+            <a href="../flower-board/"><span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flower"/></svg></span><span>Цветочная Доска</span></a>
+            <a href="../legacy/"><span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg></span><span>Наследия Ant Legion</span></a>
+            <a href="../adventures/" aria-current="page"><span class="hex hex--violet"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span><span>AI-помощник Приключений</span><span class="badge badge-test">BETA</span></a>
+            <a href="../sortirovka/"><span class="hex hex--sky"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg></span><span>Сортировка Колб</span><span class="badge badge-dev">DEV</span></a>
+            <a href="../hex/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg></span><span>Уничтожение блоков</span><span class="badge badge-dev">DEV</span></a>
+            <a href="../amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="../#support"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>Поддержать</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container tool-page">
+
+  <nav class="crumbs" aria-label="Вы здесь">
+    <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Помощник Приключений</span>
+  </nav>
+
+  <header class="tool-head">
+    <span class="hex hex--violet"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span>
+    <div>
+      <h1>AI-помощник Приключений <span class="badge badge-test">Тестирование</span></h1>
+      <p>Отметьте своих муравьёв и врагов — помощник соберёт отряд из пяти и объяснит, почему выбран каждый.</p>
+    </div>
+  </header>
+
+<div class="banner" id="demoBanner" hidden><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg><div><b>Демонстрационные данные.</b> Подбор работает, но список муравьёв, синергии и таблица преимуществ пока примерные. Настоящие данные вписываются в файл <code>adventures/adventures-data.js</code> — формат описан в его начале.</div></div>
+
+  <div class="tp-toolbar" role="toolbar" aria-label="Действия">
+    <button class="btn btn-sm btn-ghost" type="button" id="btnHelp"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>Инструкция</button>
+    <button class="btn btn-sm btn-leaf" type="button" id="btnAnts"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Мои муравьи <span class="pill" id="antCnt">0</span></button>
+    <button class="btn btn-sm btn-leaf" type="button" id="btnSyn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg>Справочник синергий</button>
+    <button class="btn btn-sm btn-ghost" type="button" id="btnLogic"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>Логика ИИ</button>
+  </div>
+
+  <div class="tp-layout tp-even">
+    <div class="tp-col">
+      <section class="card panel" aria-labelledby="formTitle">
+        <h2 class="panel-title" id="formTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span class="grow">Строй врагов</span><span class="pill warn">все враги 7★</span></h2>
+        <p class="panel-lede">Нажимайте на клетки, чтобы указать тип врага: пусто → Боец → Стрелок → Разведчик. В центре стоит босс.</p>
+        <div class="ad-form" id="form" role="group" aria-label="Строй врагов"></div>
+        <div class="ad-legend"><span><i class="ad-t t-b"></i>Боец</span><span><i class="ad-t t-s"></i>Стрелок</span><span><i class="ad-t t-r"></i>Разведчик</span></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="bossChk"> Режим Босса (враг в центре весит втрое)</label>
+        <div class="row" style="margin-top:12px"><button class="btn btn-sm btn-ghost" type="button" id="fRand"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-reset"/></svg>Случайный строй</button><button class="btn btn-sm btn-ghost" type="button" id="fClear"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-trash"/></svg>Очистить</button></div>
+      </section>
+    </div>
+
+    <div class="tp-col">
+      <section class="card panel" aria-labelledby="sqTitle">
+        <h2 class="panel-title" id="sqTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span><span class="grow">Рекомендованный отряд</span><span class="pill" id="sqCnt">0/5</span></h2>
+        <div class="row" style="margin-bottom:14px"><button class="btn" type="button" id="btnPlan"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg>AI подбор</button><span class="pill">по правилам</span></div>
+        <div class="ad-squad" id="squad"></div>
+        <div id="sqInfo"></div>
+        <details class="faq-item" id="whyBox" hidden style="margin-top:14px"><summary>Почему выбран каждый муравей</summary><div class="faq-body" id="whyList"></div></details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="walkers" aria-hidden="true">
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="../icons.svg#ant-side"/></svg></span>
+  </div>
+  <div class="container">
+    <div class="footer-grid">
+      <a class="brand" href="../">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg>
+        <span>Ant Legion Helper</span>
+      </a>
+      <div class="footer-love"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>С любовью к стратегиям и муравьям</div>
+      <div class="footer-copy">
+        ANT LEGION HELPER 2025–2026
+        <span data-link-wrap="vk" hidden> · <a href="../#community" data-link="vk">Сообщество ВК</a></span>
+      </div>
+    </div>
+    <p class="footer-note">Неофициальный сайт для игроков. Не связан с разработчиками игры Ant Legion.</p>
+  </div>
+</footer>
+
+<div class="modal" id="antsModal" tabindex="-1" aria-hidden="true" aria-labelledby="antsTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="antsTitle">Мои муравьи</h2><button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <label class="check"><input type="checkbox" id="bossChk2"> Режим Босса</label>
+      <div class="ctl" style="margin-top:12px"><span class="ctl-label">Тип войск</span><div class="chips" id="mfTroop"></div></div>
+      <div class="ctl"><span class="ctl-label">Ранг</span><div class="chips" id="mfRank"></div></div>
+      <div class="row sp" style="margin-bottom:12px"><span class="pill" id="antSel">Выбрано: 0</span><span class="hint">★ — звёзды муравья (1–5). «Не использовать» исключает его из подбора.</span></div>
+      <div class="list" id="antList"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm btn-ghost" type="button" id="antsClear">Очистить все</button><button class="btn btn-sm btn-ghost" type="button" data-bs-dismiss="modal">Отмена</button><button class="btn btn-sm" type="button" id="antsApply">Применить</button></div>
+  </div></div>
+</div>
+
+<div class="modal" id="synModal" tabindex="-1" aria-hidden="true" aria-labelledby="synTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="synTitle">Справочник синергий</h2><button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body"><div class="list" id="synList"></div></div>
+    <div class="modal-footer"><button class="btn btn-sm" type="button" data-bs-dismiss="modal">Закрыть</button></div>
+  </div></div>
+</div>
+
+<div class="modal" id="logicModal" tabindex="-1" aria-hidden="true" aria-labelledby="logicTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="logicTitle">Логика ИИ</h2><button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body doc" id="logicBody"></div>
+    <div class="modal-footer"><button class="btn btn-sm" type="button" data-bs-dismiss="modal">Понятно</button></div>
+  </div></div>
+</div>
+
+<div class="modal" id="helpModal" tabindex="-1" aria-hidden="true" aria-labelledby="helpTitle">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="helpTitle">Инструкция</h2><button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button></div>
+    <div class="modal-body doc">
+      <ol class="steps">
+        <li><span>Откройте «Мои муравьи»: отметьте тех, кто у вас есть, и выставьте звёзды. Лишних можно исключить кнопкой «Не использовать».</span></li>
+        <li><span>В «Строе врагов» нажимайте на клетки и укажите тип врага в каждой. Если сражаетесь с боссом, включите «Режим Босса».</span></li>
+        <li><span>Нажмите «AI подбор» — помощник соберёт отряд из пяти муравьёв с учётом преимуществ по типам войск, рангов, звёзд и синергий.</span></li>
+        <li><span>«Почему выбран каждый муравей» объясняет выбор, а «Справочник синергий» показывает, какие связки готовы, а каким нужна прокачка.</span></li>
+        <li><span>«Логика ИИ» описывает все правила подсчёта — их можно проверить вручную.</span></li>
+      </ol>
+      <h3>Скриншот</h3>
+      <p>Распознавание строя врагов по скриншоту подготовлено: когда на сайте подключат ИИ, клетки будут заполняться по картинке из игры.</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-sm" type="button" data-bs-dismiss="modal">Понятно</button></div>
+  </div></div>
+</div>
+
+<div class="pwa-bar" id="pwaBar" role="dialog" aria-label="Установка приложения" hidden></div>
+
+<script src="../alh.js"></script>
+<script src="../alh-modal.js"></script>
+<script src="adventures-data.js"></script>
+<script src="adventures-core.js"></script>
+<script src="adventures.js"></script>
+<script src="../pwa-install.js"></script>
+<script src="../ai-helper.js" data-tool="adventures"></script>
+</body>
+</html>

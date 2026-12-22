@@ -1,0 +1,45 @@
+/* Уничтожение блоков — стили (поверх theme.css и tool-page.css) */
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer; padding: 0; background: var(--c); color: #fff;
+  border: 3px solid var(--panel); box-shadow: 0 0 0 2px var(--line-strong), 0 3px 0 var(--line-strong); transition: transform .1s, box-shadow .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sw:hover { transform: translateY(-2px); }
+.sw.active { box-shadow: 0 0 0 3px var(--amber-lo), 0 0 0 7px var(--glow); transform: translateY(-2px); }
+
+.goalbar { margin-bottom: 14px; }
+.goalbar b { font-family: var(--font-head); font-size: 1.15rem; }
+.bar > i { transition: width .3s; }
+#scoreBar { background: linear-gradient(90deg, var(--amber-hi), var(--amber-lo)); }
+
+.hx-board { padding: 8px; border-radius: 18px; background: var(--panel-2); border: 2px solid var(--line); }
+.hx-board svg { display: block; width: 100%; height: auto; max-height: 620px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.hc { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hc-base { stroke-width: 2; transition: stroke .15s, fill .15s; }
+.hc-base.st-open { fill: var(--panel); stroke: var(--line-strong); }
+.hc-base.st-hidden { fill: var(--panel-3); stroke: var(--line-strong); stroke-dasharray: 4 3; }
+.hc-base.st-locked { fill: var(--line); stroke: var(--line-strong); }
+.hc:hover .hc-base.st-open { stroke: var(--amber-lo); fill: var(--panel-2); }
+.hc-q { fill: var(--muted); font-family: var(--font-head); }
+.hc-lock { fill: var(--muted); }
+.hc-lock-s { stroke: var(--muted); }
+.hc.hint .hc-base { stroke: var(--amber-lo); stroke-width: 4; stroke-dasharray: none; animation: hxPulse 1s ease-in-out infinite; }
+@keyframes hxPulse { 50% { stroke-opacity: .35; } }
+
+.hx-tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hx-g {
+  display: grid; gap: 4px; justify-items: center; padding: 8px 6px 10px; border-radius: 16px; cursor: pointer;
+  background: var(--panel); border: 2px solid var(--line-strong); box-shadow: 0 3px 0 var(--line-strong); color: var(--ink);
+  transition: transform .1s, box-shadow .15s, border-color .15s; -webkit-tap-highlight-color: transparent;
+}
+.hx-g svg { width: 100%; height: 96px; }
+.hx-gl { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.hx-g.sel { border-color: var(--amber-lo); box-shadow: 0 0 0 3px var(--glow), 0 3px 0 var(--amber-edge); transform: translateY(-2px); }
+.hx-g.hint { border-color: var(--leaf-hi); }
+.hx-g.used { opacity: .45; cursor: default; }
+
+@media (max-width: 479px) {
+  .hx-g svg { height: 78px; }
+  .sw { width: 36px; height: 36px; }
+}
