@@ -433,3 +433,13 @@ html.modal-open { overflow: hidden; }
   .modal-footer .btn { flex: 1 1 auto; }
 }
 .hidden { display: none !important; }
+
+
+/* Универсальный тактильный отклик интерактивных элементов */
+button,[role="button"],.icon-btn,.nav-link,.menu a,.mobile-menu a,input[type="button"],input[type="submit"],input[type="reset"]{ -webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.75,.25,1),box-shadow .16s ease,filter .16s ease,background-color .16s ease,border-color .16s ease; }
+button:not(:disabled):hover,[role="button"]:not([aria-disabled="true"]):hover,.menu a:hover,.mobile-menu a:hover{filter:brightness(1.045)}
+button:not(:disabled):active,[role="button"]:not([aria-disabled="true"]):active,.icon-btn:active{transform:translateY(2px) scale(.985)}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 5px var(--glow)}
+:where(input,select,textarea){transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+:where(input,select,textarea):focus{box-shadow:0 0 0 4px var(--glow)}
+@media(prefers-reduced-motion:reduce){button,[role="button"],.icon-btn,.nav-link,.menu a,.mobile-menu a{transition:none}}
