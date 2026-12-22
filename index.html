@@ -130,7 +130,17 @@
 
       <div class="hero-art reveal" style="--d:100ms">
         <span class="orbit"></span>
-        <svg class="mascot" viewBox="0 0 420 452" role="img" aria-label="Интерактивный 3D-муравей Ant Legion Helper. Перетаскивайте вверх и вниз, чтобы вращать по оси X" tabindex="0"><use href="icons.svg#mascot"/></svg>
+        <div class="ant3d" role="img" aria-label="Объёмный трёхмерный муравей. Перетаскивайте вверх или вниз для вращения вокруг оси X" tabindex="0">
+          <div class="ant3d__shadow"></div><div class="ant3d__model">
+            <span class="ant3d__leg leg-1"></span><span class="ant3d__leg leg-2"></span><span class="ant3d__leg leg-3"></span>
+            <span class="ant3d__leg leg-4"></span><span class="ant3d__leg leg-5"></span><span class="ant3d__leg leg-6"></span>
+            <span class="ant3d__abdomen"></span><span class="ant3d__thorax"></span><span class="ant3d__neck"></span>
+            <span class="ant3d__head"><i class="ant3d__eye eye-left"></i><i class="ant3d__eye eye-right"></i><i class="ant3d__smile"></i></span>
+            <span class="ant3d__antenna antenna-left"></span><span class="ant3d__antenna antenna-right"></span>
+            <span class="ant3d__arm arm-left"></span><span class="ant3d__arm arm-right"></span>
+            <span class="ant3d__tool">✦</span><span class="ant3d__badge">AL</span>
+          </div>
+        </div>
 
         <a class="hex float-hex fh1" href="buff-calculator/" title="Калькулятор войск" aria-label="Калькулятор войск">
           <svg class="i" aria-hidden="true"><use href="icons.svg#i-calc"/></svg>
@@ -340,17 +350,6 @@
 <script src="alh.js"></script>
 <script src="pwa-install.js"></script>
 
-<script>
-(function () {
- const ant=document.querySelector('.hero-art .mascot'); if(!ant)return;
- let startY=0,startTilt=0,dragging=false,tilt=0;
- const setTilt=v=>{tilt=Math.max(-28,Math.min(28,v));ant.style.setProperty('--ant-tilt',tilt+'deg');};
- ant.addEventListener('pointerdown',e=>{dragging=true;startY=e.clientY;startTilt=tilt;ant.setPointerCapture(e.pointerId);ant.classList.add('is-dragging');});
- ant.addEventListener('pointermove',e=>{if(dragging)setTilt(startTilt+(startY-e.clientY)*.55);});
- const stop=()=>{dragging=false;ant.classList.remove('is-dragging');};
- ant.addEventListener('pointerup',stop);ant.addEventListener('pointercancel',stop);
- ant.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setTilt(tilt+(e.key==='ArrowUp'?5:-5));}if(e.key==='Home')setTilt(0);});
-})();
-</script>
+
 </body>
 </html>
