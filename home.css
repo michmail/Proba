@@ -164,3 +164,35 @@
 .tool:hover::after { opacity:1;transform:translateX(60%); }
 .cell-test { box-shadow:inset 0 2px 4px rgba(255,255,255,.4),0 4px 10px rgba(180,120,20,.16); }
 @media(prefers-reduced-motion:reduce){.hero-art .mascot{transition:none}}
+
+
+/* ── Настоящий объёмный CSS 3D-муравей ── */
+.hero-art { perspective: 1100px; perspective-origin: 50% 42%; }
+.ant3d { position:relative; z-index:2; width:min(390px,88%); height:390px; display:grid; place-items:center; cursor:grab; touch-action:pan-y; outline:none; transform-style:preserve-3d; }
+.ant3d__model { position:relative; width:290px; height:320px; transform-style:preserve-3d; transform:rotateX(var(--ant-rotate-x,0deg)) rotateY(-12deg); transition:transform .18s ease-out; filter:drop-shadow(0 26px 18px rgba(49,25,5,.25)); }
+.ant3d.is-dragging { cursor:grabbing; }
+.ant3d.is-dragging .ant3d__model { transition:none; }
+.ant3d__shadow { position:absolute; width:230px; height:42px; bottom:35px; left:50%; transform:translateX(-50%) rotateX(72deg); border-radius:50%; background:radial-gradient(ellipse,rgba(49,25,5,.34),transparent 70%); filter:blur(8px); }
+.ant3d__abdomen,.ant3d__thorax,.ant3d__head,.ant3d__neck { position:absolute; display:block; border:2px solid #7d2c10; background:radial-gradient(ellipse at 30% 22%,#ffb078 0%,#ed6a2d 28%,#bd4218 68%,#70220d 100%); box-shadow:inset -13px -15px 20px rgba(65,15,0,.42),inset 7px 8px 12px rgba(255,220,174,.42),0 8px 12px rgba(57,20,3,.28); }
+.ant3d__abdomen { width:112px;height:135px;left:90px;top:164px;border-radius:48% 48% 44% 44%;transform:translateZ(15px) rotateX(-8deg); }
+.ant3d__abdomen:before,.ant3d__abdomen:after { content:"";position:absolute;left:10%;right:10%;height:4px;border-radius:50%;background:rgba(105,32,8,.55);box-shadow:0 2px 3px rgba(255,190,130,.2); }
+.ant3d__abdomen:before{top:43%}.ant3d__abdomen:after{top:62%}
+.ant3d__thorax { width:83px;height:82px;left:105px;top:113px;border-radius:48%;transform:translateZ(22px); }
+.ant3d__neck { width:30px;height:32px;left:132px;top:102px;border-radius:50%;transform:translateZ(20px); }
+.ant3d__head { width:112px;height:100px;left:91px;top:27px;border-radius:48% 48% 44% 44%;transform:translateZ(34px) rotateX(-8deg); }
+.ant3d__head:before { content:"";position:absolute;left:15%;top:12%;width:42%;height:24%;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-25deg); }
+.ant3d__eye { position:absolute;top:48px;width:15px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#20150f 24% 68%,#050403 72%);box-shadow:0 2px 3px rgba(0,0,0,.5); }
+.ant3d__eye.eye-left{left:24px}.ant3d__eye.eye-right{right:24px}
+.ant3d__smile { position:absolute;left:42px;top:72px;width:29px;height:12px;border-bottom:3px solid #70230e;border-radius:50%; }
+.ant3d__antenna { position:absolute;top:9px;width:45px;height:45px;border:7px solid #7b2b10;border-bottom:0;border-right:0;border-radius:90% 0 0 0;transform:rotate(22deg) translateZ(30px); }
+.antenna-left{left:93px}.antenna-right{left:158px;transform:scaleX(-1) rotate(22deg) translateZ(30px)}
+.ant3d__leg,.ant3d__arm { position:absolute;display:block;width:94px;height:13px;border-radius:99px;background:linear-gradient(180deg,#ff9a59 0%,#d34d20 45%,#70230e 100%);border:2px solid #78280d;box-shadow:inset 0 2px 3px rgba(255,210,165,.45),0 5px 7px rgba(50,15,0,.25);transform-origin:top center; }
+.ant3d__leg:after,.ant3d__arm:after{content:"";position:absolute;right:-25px;top:-2px;width:42px;height:12px;border-radius:99px;background:linear-gradient(#f58a4c,#8b2d10);border:2px solid #78280d;transform:rotate(42deg);transform-origin:left center}
+.leg-1{left:39px;top:189px;transform:rotate(145deg) translateZ(3px)}.leg-2{left:156px;top:189px;transform:rotate(35deg) scaleX(-1) translateZ(3px)}
+.leg-3{left:32px;top:218px;transform:rotate(165deg) translateZ(18px)}.leg-4{left:164px;top:218px;transform:rotate(15deg) scaleX(-1) translateZ(18px)}
+.leg-5{left:50px;top:244px;transform:rotate(145deg) translateZ(5px)}.leg-6{left:146px;top:244px;transform:rotate(35deg) scaleX(-1) translateZ(5px)}
+.ant3d__arm{width:85px;top:132px}.arm-left{left:45px;transform:rotate(205deg) translateZ(28px)}.arm-right{left:165px;transform:rotate(-25deg) scaleX(-1) translateZ(28px)}
+.ant3d__tool{position:absolute;left:4px;top:51px;width:43px;height:43px;display:grid;place-items:center;border:5px solid #8a8e93;border-radius:12px;background:linear-gradient(145deg,#fff,#747c83);color:#e0a12a;font-size:26px;box-shadow:inset -5px -5px 8px #51565c,0 6px 10px rgba(0,0,0,.25);transform:translateZ(45px) rotate(-18deg)}
+.ant3d__badge{position:absolute;left:124px;top:185px;width:44px;height:44px;display:grid;place-items:center;border:3px solid #8d4a08;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0a5,#f4a91c 60%,#9c4b05);color:#5c2900;font:900 14px var(--font-head);box-shadow:inset -4px -4px 7px rgba(112,48,0,.3),0 5px 8px rgba(0,0,0,.25);transform:translateZ(38px)}
+.ant3d:focus-visible{outline:3px solid var(--amber);outline-offset:8px;border-radius:30px}
+@media(max-width:640px){.ant3d{height:320px;transform:scale(.88)}}
