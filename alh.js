@@ -168,4 +168,52 @@
     });
     $$('[data-link-wrap="vk"]').forEach(function (w) { w.hidden = false; });
   }
+
+
+  /* Муравьи разбегаются от точки нажатия — только декоративный отклик. */
+  d.addEventListener('click', function (event) {
+    var target = event.target.closest('button, .btn, .icon-btn, [role="button"], input[type="button"], input[type="submit"]');
+    if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true' || reduce) return;
+    var rect = target.getBoundingClientRect();
+    var x = event.clientX || (rect.left + rect.width / 2);
+    var y = event.clientY || (rect.top + rect.height / 2);
+    for (var i = 0; i < 7; i++) {
+      var ant = d.createElement('span');
+      ant.className = 'ant-particle';
+      ant.style.left = x + 'px'; ant.style.top = y + 'px';
+      var angle = (Math.PI * 2 * i / 7) + Math.random() * .35;
+      var distance = 24 + Math.random() * 32;
+      ant.style.setProperty('--dx', (Math.cos(angle) * distance) + 'px');
+      ant.style.setProperty('--dy', (Math.sin(angle) * distance) + 'px');
+      ant.style.animationDelay = (Math.random() * 90) + 'ms';
+      d.body.appendChild(ant);
+      window.setTimeout(function (node) { if (node.parentNode) node.parentNode.removeChild(node); }, 1000, ant);
+    }
+  });
+
+  /* Перетаскивание 3D-модели управляет именно вращением вокруг X. */
+  var antModel = $('.ant3d');
+  if (antModel) {
+    var y0 = 0, angle0 = 0, angle = 0, dragging = false;
+    function setAntAngle(value) {
+      angle = Math.max(-65, Math.min(65, value));
+      antModel.style.setProperty('--ant-rotate-x', angle + 'deg');
+    }
+    antModel.addEventListener('pointerdown', function (event) {
+      dragging = true; y0 = event.clientY; angle0 = angle;
+      antModel.setPointerCapture(event.pointerId); antModel.classList.add('is-dragging');
+    });
+    antModel.addEventListener('pointermove', function (event) {
+      if (dragging) setAntAngle(angle0 + (y0 - event.clientY) * .8);
+    });
+    function stopAntDrag() { dragging = false; antModel.classList.remove('is-dragging'); }
+    antModel.addEventListener('pointerup', stopAntDrag);
+    antModel.addEventListener('pointercancel', stopAntDrag);
+    antModel.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault(); setAntAngle(angle + (event.key === 'ArrowUp' ? 5 : -5));
+      } else if (event.key === 'Home') setAntAngle(0);
+    });
+  }
+
 })();
