@@ -20,7 +20,7 @@
     var t = curTheme();
     $$('meta[name="theme-color"]').forEach(function (m) {
       m.removeAttribute('media');
-      m.setAttribute('content', t === 'dark' ? '#1a120b' : '#fbf3df');
+      m.setAttribute('content', t === 'dark' ? '#14231b' : '#f3f0e2');
     });
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
@@ -169,27 +169,6 @@
     $$('[data-link-wrap="vk"]').forEach(function (w) { w.hidden = false; });
   }
 
-
-  /* Муравьи разбегаются от точки нажатия — только декоративный отклик. */
-  d.addEventListener('click', function (event) {
-    var target = event.target.closest('button, .btn, .icon-btn, [role="button"], input[type="button"], input[type="submit"]');
-    if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true' || reduce) return;
-    var rect = target.getBoundingClientRect();
-    var x = event.clientX || (rect.left + rect.width / 2);
-    var y = event.clientY || (rect.top + rect.height / 2);
-    for (var i = 0; i < 7; i++) {
-      var ant = d.createElement('span');
-      ant.className = 'ant-particle';
-      ant.style.left = x + 'px'; ant.style.top = y + 'px';
-      var angle = (Math.PI * 2 * i / 7) + Math.random() * .35;
-      var distance = 24 + Math.random() * 32;
-      ant.style.setProperty('--dx', (Math.cos(angle) * distance) + 'px');
-      ant.style.setProperty('--dy', (Math.sin(angle) * distance) + 'px');
-      ant.style.animationDelay = (Math.random() * 90) + 'ms';
-      d.body.appendChild(ant);
-      window.setTimeout(function (node) { if (node.parentNode) node.parentNode.removeChild(node); }, 1000, ant);
-    }
-  });
 
   /* Перетаскивание 3D-модели управляет именно вращением вокруг X. */
   var antModel = $('.ant3d');
