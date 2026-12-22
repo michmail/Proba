@@ -130,7 +130,7 @@
 
       <div class="hero-art reveal" style="--d:100ms" aria-hidden="true">
         <span class="orbit"></span>
-        <svg class="mascot" viewBox="0 0 420 452" role="img" aria-label="Муравей-техник Ant Legion Helper в защитных очках с гаечным ключом и янтарным шестигранником"><use href="icons.svg#mascot"/></svg>
+        <svg class="mascot" viewBox="0 0 420 452" role="img" aria-label="Интерактивный 3D-муравей Ant Legion Helper. Перетаскивайте вверх и вниз, чтобы вращать по оси X" tabindex="0"><use href="icons.svg#mascot"/></svg>
 
         <a class="hex float-hex fh1" href="buff-calculator/" title="Калькулятор войск" aria-label="Калькулятор войск">
           <svg class="i" aria-hidden="true"><use href="icons.svg#i-calc"/></svg>
@@ -158,14 +158,14 @@
     <div class="card colony reveal">
       <div class="colony-head">
         <h2 id="colonyTitle">Муравейник растёт</h2>
-        <p>4 из 9 инструментов готовы</p>
+        <p>9 из 9 инструментов проходят тестирование</p>
       </div>
-      <div class="cells" role="img" aria-label="Готово: 4, на тестировании: 2, в разработке: 3">
+      <div class="cells" role="img" aria-label="Все 9 инструментов проходят тестирование">
         <span class="cell cell-test" title="Калькулятор постройки войск — Тестирование"></span>
-        <span class="cell cell-ready" title="Мудрость муравьев: тетрамино — Готово"></span>
-        <span class="cell cell-ready" title="Муравьи в ловушке — Готово"></span>
-        <span class="cell cell-ready" title="Цветочная Доска — Готово"></span>
-        <span class="cell cell-ready" title="Наследия Ant Legion — Готово"></span>
+        <span class="cell cell-test" title="Мудрость муравьев: тетрамино — Готово"></span>
+        <span class="cell cell-test" title="Муравьи в ловушке — Готово"></span>
+        <span class="cell cell-test" title="Цветочная Доска — Готово"></span>
+        <span class="cell cell-test" title="Наследия Ant Legion — Готово"></span>
         <span class="cell cell-test" title="AI-помощник Приключений — Тестирование"></span>
         <span class="cell cell-dev" title="Сортировка Колб — В разработке"></span>
         <span class="cell cell-dev" title="Уничтожение блоков — В разработке"></span>
@@ -173,9 +173,9 @@
       </div>
       <ul class="stats">
         <li class="stat"><b data-count="9">9</b><span>всего<br>инструментов</span></li>
-        <li class="stat stat-ready"><b data-count="4">4</b><span>готовы<br>к работе</span></li>
-        <li class="stat stat-test"><b data-count="2">2</b><span>проходят<br>тестирование</span></li>
-        <li class="stat stat-dev"><b data-count="3">3</b><span>в разработке</span></li>
+        <li class="stat stat-ready"><b data-count="0">0</b><span>готовы<br>к работе</span></li>
+        <li class="stat stat-test"><b data-count="9">9</b><span>проходят<br>тестирование</span></li>
+        <li class="stat stat-dev"><b data-count="0">0</b><span>в разработке</span></li>
       </ul>
     </div>
   </section>
@@ -198,7 +198,7 @@
         <a class="tool reveal" href="tetramino/">
           <div class="tool-top">
             <span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="icons.svg#i-tetris"/></svg></span>
-            <span class="badge badge-ready">Готово</span>
+            <span class="badge badge-test">Тестирование</span>
           </div>
           <h3 class="tool-title">Мудрость муравьев: тетрамино</h3>
           <p class="tool-desc">Собирайте тетрамино, просчитывайте ходы и тренируйте тактическое мышление в коротких увлекательных партиях.</p>
@@ -207,7 +207,7 @@
         <a class="tool reveal" href="trap/">
           <div class="tool-top">
             <span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="icons.svg#i-target"/></svg></span>
-            <span class="badge badge-ready">Готово</span>
+            <span class="badge badge-test">Тестирование</span>
           </div>
           <h3 class="tool-title">Муравьи в ловушке</h3>
           <p class="tool-desc">Соберите линии из пяти клеток, избегайте ловушек и проверьте, насколько далеко заведёт вас стратегия.</p>
@@ -216,7 +216,7 @@
         <a class="tool reveal" href="flower-board/">
           <div class="tool-top">
             <span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="icons.svg#i-flower"/></svg></span>
-            <span class="badge badge-ready">Готово</span>
+            <span class="badge badge-test">Тестирование</span>
           </div>
           <h3 class="tool-title">Цветочная Доска</h3>
           <p class="tool-desc">Находите сильные комбинации и расставляйте цветы на доске так, чтобы каждый ход работал на результат.</p>
@@ -225,7 +225,7 @@
         <a class="tool reveal" href="legacy/">
           <div class="tool-top">
             <span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span>
-            <span class="badge badge-ready">Готово</span>
+            <span class="badge badge-test">Тестирование</span>
           </div>
           <h3 class="tool-title">Наследия Ant Legion</h3>
           <p class="tool-desc">Подберите наследия под свою армию: быстрый поиск, фильтры и готовые ориентиры для стратегии.</p>
@@ -339,5 +339,18 @@
 
 <script src="alh.js"></script>
 <script src="pwa-install.js"></script>
+
+<script>
+(function () {
+ const ant=document.querySelector('.hero-art .mascot'); if(!ant)return;
+ let startY=0,startTilt=0,dragging=false,tilt=0;
+ const setTilt=v=>{tilt=Math.max(-28,Math.min(28,v));ant.style.setProperty('--ant-tilt',tilt+'deg');};
+ ant.addEventListener('pointerdown',e=>{dragging=true;startY=e.clientY;startTilt=tilt;ant.setPointerCapture(e.pointerId);ant.classList.add('is-dragging');});
+ ant.addEventListener('pointermove',e=>{if(dragging)setTilt(startTilt+(startY-e.clientY)*.55);});
+ const stop=()=>{dragging=false;ant.classList.remove('is-dragging');};
+ ant.addEventListener('pointerup',stop);ant.addEventListener('pointercancel',stop);
+ ant.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setTilt(tilt+(e.key==='ArrowUp'?5:-5));}if(e.key==='Home')setTilt(0);});
+})();
+</script>
 </body>
 </html>
