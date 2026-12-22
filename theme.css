@@ -443,3 +443,19 @@ button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px s
 :where(input,select,textarea){transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
 :where(input,select,textarea):focus{box-shadow:0 0 0 4px var(--glow)}
 @media(prefers-reduced-motion:reduce){button,[role="button"],.icon-btn,.nav-link,.menu a,.mobile-menu a{transition:none}}
+
+
+/* ── Игровые кнопки: глубокая тень и «муравьиный» след при нажатии ── */
+:root { --tap-edge:#874807; --tap-glow:rgba(255,174,42,.35); }
+.btn,.icon-btn,button,.nav-link,[role="button"],input[type="button"],input[type="submit"] { position:relative;isolation:isolate;overflow:visible; }
+.btn { box-shadow:0 6px 0 var(--edge,var(--amber-edge)),0 12px 22px -8px rgba(42,22,4,.38),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .13s cubic-bezier(.2,.8,.2,1),box-shadow .13s ease,filter .18s ease; }
+.btn:hover { transform:translateY(-3px);box-shadow:0 9px 0 var(--edge,var(--amber-edge)),0 18px 26px -8px rgba(42,22,4,.42),0 0 22px var(--tap-glow),inset 0 2px 0 rgba(255,255,255,.55);filter:brightness(1.07) saturate(1.08); }
+.btn:active,.btn.is-ant-pressed { transform:translateY(5px) scale(.975);box-shadow:0 1px 0 var(--edge,var(--amber-edge)),0 3px 7px rgba(0,0,0,.25),inset 0 3px 7px rgba(0,0,0,.16);filter:brightness(.97); }
+.icon-btn,button:not(.btn) { transition:transform .14s ease,box-shadow .14s ease,filter .14s ease; }
+.icon-btn:hover,button:not(.btn):hover { box-shadow:0 7px 16px rgba(55,30,4,.2);filter:brightness(1.06); }
+.icon-btn:active,button:not(.btn):active { transform:translateY(3px) scale(.96);box-shadow:inset 0 3px 7px rgba(0,0,0,.18); }
+.ant-particle { position:fixed;z-index:9999;left:0;top:0;width:7px;height:7px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 25%,#ffe8a0,#e98b16 65%,#8d4808);box-shadow:0 1px 3px rgba(0,0,0,.35);animation:ant-scurry .78s cubic-bezier(.2,.7,.25,1) forwards; }
+.ant-particle:before,.ant-particle:after { content:"";position:absolute;top:2px;width:5px;height:2px;border-radius:4px;background:#69340d; }
+.ant-particle:before{left:-3px;transform:rotate(-35deg)}.ant-particle:after{right:-3px;transform:rotate(35deg)}
+@keyframes ant-scurry { 0%{opacity:0;transform:translate(0,0) scale(.3)} 12%{opacity:1} 55%{opacity:1;transform:translate(var(--dx),calc(var(--dy) - 12px)) scale(1)} 100%{opacity:0;transform:translate(calc(var(--dx)*1.3),var(--dy)) scale(.55)} }
+@media(prefers-reduced-motion:reduce){.ant-particle{display:none}.btn,.icon-btn,button:not(.btn){transition:none}}
