@@ -170,28 +170,33 @@
   }
 
 
-  /* Перетаскивание 3D-модели управляет именно вращением вокруг X. */
+  /* Горизонтальное вращение исходного маскота вокруг оси Y. */
   var antModel = $('.ant3d');
   if (antModel) {
-    var y0 = 0, angle0 = 0, angle = 0, dragging = false;
+    var x0 = 0, angle0 = -9, angle = -9, dragging = false;
     function setAntAngle(value) {
-      angle = Math.max(-65, Math.min(65, value));
-      antModel.style.setProperty('--ant-rotate-x', angle + 'deg');
+      angle = Math.max(-48, Math.min(48, value));
+      antModel.style.setProperty('--ant-rotate-y', angle + 'deg');
     }
     antModel.addEventListener('pointerdown', function (event) {
-      dragging = true; y0 = event.clientY; angle0 = angle;
-      antModel.setPointerCapture(event.pointerId); antModel.classList.add('is-dragging');
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true; x0 = event.clientX; angle0 = angle;
+      if (antModel.setPointerCapture) antModel.setPointerCapture(event.pointerId);
+      antModel.classList.add('is-dragging');
     });
     antModel.addEventListener('pointermove', function (event) {
-      if (dragging) setAntAngle(angle0 + (y0 - event.clientY) * .8);
+      if (dragging) setAntAngle(angle0 + (event.clientX - x0) * .55);
     });
     function stopAntDrag() { dragging = false; antModel.classList.remove('is-dragging'); }
     antModel.addEventListener('pointerup', stopAntDrag);
     antModel.addEventListener('pointercancel', stopAntDrag);
+    antModel.addEventListener('lostpointercapture', stopAntDrag);
     antModel.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        event.preventDefault(); setAntAngle(angle + (event.key === 'ArrowUp' ? 5 : -5));
-      } else if (event.key === 'Home') setAntAngle(0);
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault(); setAntAngle(angle + (event.key === 'ArrowRight' ? 6 : -6));
+      } else if (event.key === 'Home') {
+        event.preventDefault(); setAntAngle(-9);
+      }
     });
   }
 
