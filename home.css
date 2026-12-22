@@ -157,7 +157,7 @@
 /* Исходный маскот Ant Legion Helper: объёмная подача и горизонтальное вращение */
 .hero-art { position:relative; isolation:isolate; perspective:1250px; perspective-origin:50% 46%; }
 .hero-art .ant3d {
-  position:relative; z-index:2; display:grid; place-items:center;
+  position:relative; z-index:2; display:grid; place-items:center; pointer-events:auto;
   width:min(100%,440px); aspect-ratio:420 / 452; margin-inline:auto;
   cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
   outline:none; overflow:visible; transform-style:preserve-3d;
