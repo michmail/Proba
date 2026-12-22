@@ -196,3 +196,75 @@
 .ant3d__badge{position:absolute;left:124px;top:185px;width:44px;height:44px;display:grid;place-items:center;border:3px solid #8d4a08;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0a5,#f4a91c 60%,#9c4b05);color:#5c2900;font:900 14px var(--font-head);box-shadow:inset -4px -4px 7px rgba(112,48,0,.3),0 5px 8px rgba(0,0,0,.25);transform:translateZ(38px)}
 .ant3d:focus-visible{outline:3px solid var(--amber);outline-offset:8px;border-radius:30px}
 @media(max-width:640px){.ant3d{height:320px;transform:scale(.88)}}
+
+
+/* ============================================================
+   Главная — новый визуальный слой и гарантированная видимость муравья
+   ============================================================ */
+.hero { padding-top:clamp(34px,5vw,68px); }
+.hero::before {
+  content:""; position:absolute; width:min(760px,85vw); height:520px; right:-14%; top:-150px;
+  pointer-events:none; border-radius:50%;
+  background:radial-gradient(ellipse,rgba(242,173,50,.16),rgba(112,153,75,.09) 42%,transparent 72%);
+}
+.hero-grid { position:relative; }
+.hero-copy { position:relative; z-index:2; }
+.hero-title { max-width:13ch; letter-spacing:-.045em; font-size:clamp(2.15rem,5.4vw,4.1rem); }
+.hero-title .accent { color:var(--amber-lo); text-shadow:0 2px 0 rgba(255,255,255,.18); }
+.hero-sub { max-width:48ch; font-size:clamp(1.02rem,2vw,1.2rem); }
+.hero-art {
+  min-height:clamp(330px,38vw,460px); border-radius:42% 58% 48% 52%;
+  background:radial-gradient(ellipse at 50% 54%,rgba(242,173,50,.18),rgba(118,169,77,.10) 42%,transparent 72%);
+  perspective:1200px; pointer-events:none; overflow:visible;
+}
+.hero-art .orbit { inset:8% 7%; border-color:var(--line-strong); opacity:.5; }
+.ant3d {
+  display:grid!important; position:relative; z-index:4; flex:none;
+  width:min(430px,100%); height:420px; min-height:300px; margin:auto;
+  visibility:visible!important; opacity:1!important; pointer-events:auto!important;
+  cursor:grab; overflow:visible; transform:none!important;
+  filter:drop-shadow(0 24px 24px rgba(27,39,23,.18));
+}
+.ant3d__model {
+  display:block!important; position:relative; z-index:2; flex:none;
+  width:290px; height:320px; margin-top:-18px;
+  visibility:visible!important; opacity:1!important;
+  transform:translateY(-8px) rotateX(var(--ant-rotate-x,0deg)) rotateY(-12deg)!important;
+  transform-style:preserve-3d; transition:transform .2s ease-out;
+  filter:drop-shadow(0 24px 20px rgba(26,35,20,.32));
+}
+.ant3d__abdomen,.ant3d__thorax,.ant3d__head,.ant3d__neck,
+.ant3d__leg,.ant3d__arm,.ant3d__antenna,.ant3d__tool,.ant3d__badge {
+  visibility:visible!important; opacity:1!important;
+}
+.ant3d__abdomen,.ant3d__thorax,.ant3d__head,.ant3d__neck {
+  border-color:#742b12;
+  background:radial-gradient(ellipse at 28% 18%,#ffd0a0 0%,#f47b3c 25%,#c84b1e 62%,#70210d 100%);
+}
+.ant3d__head { box-shadow:inset -12px -12px 18px rgba(65,15,0,.34),inset 8px 8px 14px rgba(255,238,206,.5),0 12px 20px rgba(37,18,4,.28); }
+.ant3d__abdomen { box-shadow:inset -16px -16px 22px rgba(65,15,0,.44),inset 9px 9px 14px rgba(255,224,190,.48),0 12px 20px rgba(37,18,4,.28); }
+.ant3d__shadow { z-index:0; bottom:34px; width:245px; height:48px; }
+.ant3d.is-dragging .ant3d__model { transition:none; }
+.ant3d:focus-visible { outline:3px solid var(--amber); outline-offset:2px; border-radius:30px; }
+.float-hex { box-shadow:0 9px 18px -8px rgba(25,34,19,.4),inset 0 2px 0 rgba(255,255,255,.32); }
+.colony,.tool { backdrop-filter:blur(8px); }
+.colony { border:1px solid var(--line); }
+.tool { padding:22px; min-height:250px; }
+.tool-title { font-size:1.13rem; letter-spacing:-.02em; }
+.tool-desc { line-height:1.58; }
+.section { padding-block:clamp(46px,6vw,76px); }
+.section-title { letter-spacing:-.035em; }
+.cta { border:1px solid var(--line-strong); border-radius:26px; background:linear-gradient(145deg,var(--panel),var(--panel-2)); box-shadow:var(--shadow-sm); }
+@media(max-width:959px) {
+  .hero-grid { gap:8px; }
+  .hero-art { min-height:340px; }
+  .ant3d { height:360px; transform:scale(.92)!important; transform-origin:center; }
+}
+@media(max-width:640px) {
+  .hero { padding-bottom:32px; }
+  .hero-title { max-width:15ch; font-size:clamp(2rem,9vw,2.8rem); }
+  .hero-art { min-height:300px; margin-top:-4px; }
+  .ant3d { height:310px; transform:scale(.82)!important; }
+  .tool { min-height:0; padding:18px; }
+}
+@media(prefers-reduced-motion:reduce) { .ant3d__model { transition:none!important; } }
