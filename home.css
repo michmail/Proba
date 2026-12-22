@@ -150,3 +150,17 @@
 .hero-art .float-hex { cursor: pointer; pointer-events: auto; transition: transform .2s ease, filter .2s ease; text-decoration: none; }
 .hero-art .float-hex:hover { transform: scale(1.12) rotate(-4deg); filter: brightness(1.15); z-index: 5; }
 .hero-art .float-hex:focus-visible { outline: 2px solid var(--amber, #c6a259); outline-offset: 3px; }
+
+
+/* Ant Legion — интерактивная 3D-подача маскота */
+.hero-art { perspective: 1000px; isolation: isolate; }
+.hero-art .mascot { transform: perspective(900px) rotateX(var(--ant-tilt,0deg)) rotateY(-7deg); transform-style: preserve-3d; transform-origin: 50% 55%; pointer-events: auto; cursor: grab; touch-action: pan-y; transition: transform .22s cubic-bezier(.2,.75,.25,1),filter .25s ease; filter: drop-shadow(0 26px 26px rgba(49,27,5,.28)) drop-shadow(0 8px 4px rgba(0,0,0,.18)); will-change: transform; }
+.hero-art .mascot:hover { filter: drop-shadow(0 30px 32px rgba(49,27,5,.34)) drop-shadow(0 8px 5px rgba(0,0,0,.2)); }
+.hero-art .mascot.is-dragging { cursor: grabbing; transition: none; }
+.hero-art .mascot:focus-visible { outline: 3px solid var(--amber); outline-offset: 8px; border-radius: 22px; }
+.hero-art .orbit { opacity: .75; filter: drop-shadow(0 0 8px var(--glow)); }
+.tool { box-shadow: 0 5px 0 var(--line),0 12px 24px -18px rgba(48,28,5,.45); }
+.tool::after { content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(125deg,transparent 25%,rgba(255,255,255,.18) 48%,transparent 68%);transform:translateX(-60%);transition:opacity .25s,transform .55s ease; }
+.tool:hover::after { opacity:1;transform:translateX(60%); }
+.cell-test { box-shadow:inset 0 2px 4px rgba(255,255,255,.4),0 4px 10px rgba(180,120,20,.16); }
+@media(prefers-reduced-motion:reduce){.hero-art .mascot{transition:none}}
