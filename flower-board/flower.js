@@ -80,14 +80,35 @@
     function getPowerByLength(len) { return len === 3 ? 2000 : len === 4 ? 5000 : 1000; }
     function fmt(n) { return n >= 1000000 ? (n/1000000).toFixed(1)+'M' : n >= 1000 ? (n/1000).toFixed(1)+'K' : String(n); }
 
-    // SVG-цветок
-    function flowerSvg(color, letter) {
+    // Цветок с лепестками: цвет изображения всегда соответствует выбранному цвету.
+    function flowerSvg(color) {
         const fill = colorMap[color] || '#888';
-        const stroke = color === 'white' ? '#999' : '#000';
-        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
-            <circle cx="50" cy="50" r="20" fill="rgba(0,0,0,0.25)"/>
-            <text x="50" y="58" text-anchor="middle" font-size="24" font-weight="bold" fill="${color==='white'?'#333':'#fff'}">${letter}</text>
+        const outline = color === 'white' ? '#c8c0ad' : 'rgba(45,28,12,.32)';
+        const center = color === 'white' ? '#e7a93e' : (color === 'yellow' ? '#9a5b16' : '#f6c65b');
+        const petalLight = color === 'white' ? '#ffffff' : fill;
+        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${flowerColors.find(f => f.id === color)?.name || 'Цветок'} цветок">
+            <defs>
+                <linearGradient id="petal-${color}" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="${petalLight}" stop-opacity="1"/>
+                    <stop offset="1" stop-color="${fill}" stop-opacity=".82"/>
+                </linearGradient>
+            </defs>
+            <path d="M50 62 C48 72 51 82 48 94" fill="none" stroke="#43834b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M49 81 C35 69 26 77 34 85 C40 89 46 86 49 81Z" fill="#68a85d" stroke="#397843" stroke-width="1.5"/>
+            <path d="M49 88 C62 75 73 81 65 89 C59 93 53 92 49 88Z" fill="#75b96a" stroke="#397843" stroke-width="1.5"/>
+            <g fill="url(#petal-${color})" stroke="${outline}" stroke-width="2">
+                <ellipse cx="50" cy="25" rx="12.5" ry="22"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(45 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(90 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(135 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(180 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(225 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(270 50 48)"/>
+                <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(315 50 48)"/>
+            </g>
+            <circle cx="50" cy="48" r="11" fill="${center}" stroke="#9b6828" stroke-width="2"/>
+            <circle cx="46" cy="44" r="2" fill="#fff" opacity=".75"/>
+            <circle cx="55" cy="51" r="1.8" fill="#fff" opacity=".65"/>
         </svg>`;
     }
 
