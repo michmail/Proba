@@ -1,0 +1,43 @@
+/* Ссылки на документы в подвале + оформление страниц тарифа/оферты/политики/контактов */
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-size: .92rem; }
+.footer-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.footer-note.footer-req { margin-top: 10px; padding-top: 0; border-top: 0; line-height: 1.55; }
+
+.legal-meta { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+.doc h2 { font-family: var(--font-head); font-size: clamp(1.05rem, 3.2vw, 1.25rem); font-weight: 800; margin: 24px 0 8px; color: var(--ink); }
+.doc h2:first-child { margin-top: 0; }
+.doc p { margin-bottom: 8px; overflow-wrap: anywhere; }
+.doc ol, .doc ul { margin: 0 0 10px; }
+.doc a { color: var(--st-test-tx); font-weight: 700; }
+.doc .num { font-weight: 800; color: var(--accent-text); margin-right: .35em; }
+
+.req { display: grid; gap: 0; margin: 0; }
+.req > div { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr); gap: 4px 16px; padding: 11px 0; border-bottom: 1.5px dashed var(--line); }
+.req > div:last-child { border-bottom: 0; }
+.req dt { color: var(--muted); font-weight: 700; font-size: .92rem; }
+.req dd { margin: 0; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.req dd a { color: var(--st-test-tx); }
+@media (max-width: 560px) { .req > div { grid-template-columns: minmax(0, 1fr); } }
+
+.plan { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 28px; } }
+.plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.plan-sum { font-family: var(--font-head); font-weight: 900; font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1; color: var(--ink); }
+.plan-per { color: var(--ink-2); font-weight: 700; }
+.plan-list { display: grid; gap: 9px; padding: 0; list-style: none; }
+.plan-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; color: var(--ink-2); }
+.plan-list .i { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--leaf-ink); }
+
+.pay-form { padding: 16px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line); border-bottom-width: 4px; display: grid; gap: 12px; }
+.pay-form .btn { width: 100%; justify-content: center; }
+.pay-note { margin: 0; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--st-test-bd); background: var(--st-test-bg); color: var(--st-test-tx); font-size: .92rem; line-height: 1.45; }
+.pay-note.bad { border-color: var(--st-dev-bd); background: var(--st-dev-bg); color: var(--st-dev-tx); }
+.pay-note[hidden] { display: none; }
+.pay-form .check { align-items: flex-start; font-weight: 600; font-size: .92rem; line-height: 1.45; }
+.pay-form .check input { margin-top: 1px; }
+.pay-form .check a { color: var(--st-test-tx); font-weight: 700; }
+.pay-small { color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.doc-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* Пункт «Приложение» в верхнем меню главной: на средних экранах скрыт, чтобы не сжимать логотип */
+@media (min-width: 900px) and (max-width: 1139px) { .nav-links > .nav-app { display: none; } }

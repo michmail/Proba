@@ -41,6 +41,7 @@
 </script>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="legal.css">
 <script src="site-config.js"></script>
 </head>
 <body>
@@ -74,6 +75,7 @@
             <li><a href="amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a></li>
           </ul>
         </li>
+        <li class="nav-app"><a class="nav-link" href="tarif/"><svg class="i" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg>Приложение</a></li>
         <li><a class="nav-link" href="#support"><svg class="i" aria-hidden="true"><use href="icons.svg#i-heart"/></svg>Поддержать</a></li>
         <li><a class="nav-link" href="#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="icons.svg#i-chat"/></svg>Сообщество</a></li>
       </ul>
@@ -107,6 +109,7 @@
             <a href="amber-forge/"><span class="hex "><svg class="i" aria-hidden="true"><use href="icons.svg#i-gem"/></svg></span><span>Симулятор получения наследий</span><span class="badge badge-dev">DEV</span></a>
           </div>
         </li>
+        <li><a class="nav-link" href="tarif/"><svg class="i" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg>Приложение</a></li>
         <li><a class="nav-link" href="#support"><svg class="i" aria-hidden="true"><use href="icons.svg#i-heart"/></svg>Поддержать</a></li>
         <li><a class="nav-link" href="#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="icons.svg#i-chat"/></svg>Сообщество</a></li>
       </ul>
@@ -128,16 +131,9 @@
         </div>
       </div>
 
-      <div class="hero-art" aria-label="Муравей — символ Ant Legion Helper">
+      <div class="hero-art reveal" style="--d:100ms" aria-hidden="true">
         <span class="orbit"></span>
-        <div class="ant3d" role="img" aria-label="Муравей-техник Ant Legion Helper. Перетаскивайте мышью или пальцем влево и вправо, чтобы повернуть его." tabindex="0">
-          <div class="ant3d__model" aria-hidden="true">
-            <svg class="mascot mascot-depth mascot-depth-back" viewBox="0 0 420 452" focusable="false"><use href="icons.svg#mascot"/></svg>
-            <svg class="mascot mascot-depth mascot-depth-mid" viewBox="0 0 420 452" focusable="false"><use href="icons.svg#mascot"/></svg>
-            <svg class="mascot mascot-face" viewBox="0 0 420 452" focusable="false"><use href="icons.svg#mascot"/></svg>
-          </div>
-          <span class="ant3d__ground" aria-hidden="true"></span>
-        </div>
+        <svg class="mascot" viewBox="0 0 420 452" role="img" aria-label="Муравей-техник Ant Legion Helper в защитных очках с гаечным ключом и янтарным шестигранником"><use href="icons.svg#mascot"/></svg>
 
         <a class="hex float-hex fh1" href="buff-calculator/" title="Калькулятор войск" aria-label="Калькулятор войск">
           <svg class="i" aria-hidden="true"><use href="icons.svg#i-calc"/></svg>
@@ -165,14 +161,14 @@
     <div class="card colony reveal">
       <div class="colony-head">
         <h2 id="colonyTitle">Муравейник растёт</h2>
-        <p>9 из 9 инструментов проходят тестирование</p>
+        <p>4 из 9 инструментов готовы</p>
       </div>
-      <div class="cells" role="img" aria-label="Все 9 инструментов проходят тестирование">
+      <div class="cells" role="img" aria-label="Готово: 4, на тестировании: 2, в разработке: 3">
         <span class="cell cell-test" title="Калькулятор постройки войск — Тестирование"></span>
-        <span class="cell cell-test" title="Мудрость муравьев: тетрамино — Тестирование"></span>
-        <span class="cell cell-test" title="Муравьи в ловушке — Тестирование"></span>
-        <span class="cell cell-test" title="Цветочная Доска — Тестирование"></span>
-        <span class="cell cell-test" title="Наследия Ant Legion — Тестирование"></span>
+        <span class="cell cell-ready" title="Мудрость муравьев: тетрамино — Готово"></span>
+        <span class="cell cell-ready" title="Муравьи в ловушке — Готово"></span>
+        <span class="cell cell-ready" title="Цветочная Доска — Готово"></span>
+        <span class="cell cell-ready" title="Наследия Ant Legion — Готово"></span>
         <span class="cell cell-test" title="AI-помощник Приключений — Тестирование"></span>
         <span class="cell cell-dev" title="Сортировка Колб — В разработке"></span>
         <span class="cell cell-dev" title="Уничтожение блоков — В разработке"></span>
@@ -180,9 +176,9 @@
       </div>
       <ul class="stats">
         <li class="stat"><b data-count="9">9</b><span>всего<br>инструментов</span></li>
-        <li class="stat stat-ready"><b data-count="0">0</b><span>готовы<br>к работе</span></li>
-        <li class="stat stat-test"><b data-count="9">9</b><span>проходят<br>тестирование</span></li>
-        <li class="stat stat-dev"><b data-count="0">0</b><span>в разработке</span></li>
+        <li class="stat stat-ready"><b data-count="4">4</b><span>готовы<br>к работе</span></li>
+        <li class="stat stat-test"><b data-count="2">2</b><span>проходят<br>тестирование</span></li>
+        <li class="stat stat-dev"><b data-count="3">3</b><span>в разработке</span></li>
       </ul>
     </div>
   </section>
@@ -205,7 +201,7 @@
         <a class="tool reveal" href="tetramino/">
           <div class="tool-top">
             <span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="icons.svg#i-tetris"/></svg></span>
-            <span class="badge badge-test">Тестирование</span>
+            <span class="badge badge-ready">Готово</span>
           </div>
           <h3 class="tool-title">Мудрость муравьев: тетрамино</h3>
           <p class="tool-desc">Собирайте тетрамино, просчитывайте ходы и тренируйте тактическое мышление в коротких увлекательных партиях.</p>
@@ -214,7 +210,7 @@
         <a class="tool reveal" href="trap/">
           <div class="tool-top">
             <span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="icons.svg#i-target"/></svg></span>
-            <span class="badge badge-test">Тестирование</span>
+            <span class="badge badge-ready">Готово</span>
           </div>
           <h3 class="tool-title">Муравьи в ловушке</h3>
           <p class="tool-desc">Соберите линии из пяти клеток, избегайте ловушек и проверьте, насколько далеко заведёт вас стратегия.</p>
@@ -223,7 +219,7 @@
         <a class="tool reveal" href="flower-board/">
           <div class="tool-top">
             <span class="hex hex--pink"><svg class="i" aria-hidden="true"><use href="icons.svg#i-flower"/></svg></span>
-            <span class="badge badge-test">Тестирование</span>
+            <span class="badge badge-ready">Готово</span>
           </div>
           <h3 class="tool-title">Цветочная Доска</h3>
           <p class="tool-desc">Находите сильные комбинации и расставляйте цветы на доске так, чтобы каждый ход работал на результат.</p>
@@ -232,7 +228,7 @@
         <a class="tool reveal" href="legacy/">
           <div class="tool-top">
             <span class="hex hex--wood"><svg class="i" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span>
-            <span class="badge badge-test">Тестирование</span>
+            <span class="badge badge-ready">Готово</span>
           </div>
           <h3 class="tool-title">Наследия Ant Legion</h3>
           <p class="tool-desc">Подберите наследия под свою армию: быстрый поиск, фильтры и готовые ориентиры для стратегии.</p>
@@ -274,6 +270,34 @@
           <p class="tool-desc">Узнайте, какие наследия можно получить в Пещере развития, и испытайте удачу в симуляторе.</p>
           <div class="tool-meta"><span>Симулятор</span><span class="go" aria-hidden="true"><svg class="i"><use href="icons.svg#i-arrow"/></svg></span></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="app">
+    <div class="container">
+      <div class="card support reveal">
+        <div class="support-main">
+          <div class="support-head">
+            <span class="hex hex--leaf"><svg class="i"><use href="icons.svg#i-bolt"/></svg></span>
+            <div>
+              <span class="eyebrow">Приложение для Android</span>
+              <h2>Ant Legion Helper с ИИ-подсказками</h2>
+            </div>
+          </div>
+          <p style="margin-top:18px">Приложение рисует поверх экрана игры пронумерованные метки — куда нажать. Нажимаете вы сами. Доступ на 3 дня стоит 300 ₽: ссылка на файл и токен выдаются сразу после оплаты. Онлайн-инструменты на сайте остаются бесплатными.</p>
+        </div>
+        <div class="support-side">
+          <ul class="support-list">
+            <li><svg class="i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Метки-подсказки по снимку экрана</li>
+            <li><svg class="i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Калькуляторы и помощники в приложении</li>
+            <li><svg class="i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Возврат, если не заработало по нашей вине</li>
+          </ul>
+          <div class="support-actions">
+            <a class="btn btn-sm" href="tarif/"><svg class="i" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg>Тариф и оплата</a>
+            <a class="btn btn-sm btn-ghost" href="contacts/">Контакты</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -321,6 +345,11 @@
 </main>
 
 <footer class="footer">
+  <div class="walkers" aria-hidden="true">
+    <span class="walker"><svg class="i"><use href="icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="icons.svg#ant-side"/></svg></span>
+    <span class="walker"><svg class="i"><use href="icons.svg#ant-side"/></svg></span>
+  </div>
   <div class="container">
     <div class="footer-grid">
       <a class="brand" href="./">
@@ -333,7 +362,14 @@
         <span data-link-wrap="vk" hidden> · <a href="#community" data-link="vk">Сообщество ВК</a></span>
       </div>
     </div>
+    <nav class="footer-copy footer-links" aria-label="Документы">
+      <a href="tarif/">Тариф и оплата</a>
+      <a href="oferta/">Публичная оферта</a>
+      <a href="privacy/">Политика конфиденциальности</a>
+      <a href="contacts/">Контакты и реквизиты</a>
+    </nav>
     <p class="footer-note">Неофициальный сайт для игроков. Не связан с разработчиками игры Ant Legion.</p>
+    <p class="footer-note footer-req">Самозанятый (плательщик НПД) Поляков Михаил Сергеевич · ИНН 390706748731 · <a href="mailto:michmail1976@gmail.com">michmail1976@gmail.com</a></p>
   </div>
 </footer>
 
@@ -341,7 +377,5 @@
 
 <script src="alh.js"></script>
 <script src="pwa-install.js"></script>
-
-
 </body>
 </html>
