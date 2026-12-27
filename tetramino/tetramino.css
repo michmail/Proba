@@ -263,3 +263,51 @@
 .tetr-piece-on-deck.draw-active td {
   border: 1px solid rgba(198, 162, 89, 0.22); /* Показываем сетку 5x5, чтобы было удобно рисовать */
 }
+
+/* Исправление видимости игрового поля и фигур на мобильных устройствах */
+#tetrGameTableContainer {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0;
+}
+#tetrGameBoard.tetr-game-board {
+  display: table !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--line-strong, #795044) !important;
+  background: var(--panel, #171518) !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+}
+#tetrGameBoard.tetr-game-board td {
+  width: 11.111% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border: 1px solid var(--line-strong, #795044) !important;
+  background: var(--panel-2, #21191a) !important;
+}
+#tetrGameBoard.tetr-game-board td.box-right {
+  border-right: 3px solid var(--amber-edge, #71121e) !important;
+}
+#tetrGameBoard.tetr-game-board td.box-bottom {
+  border-bottom: 3px solid var(--amber-edge, #71121e) !important;
+}
+#tetrGameBoard.tetr-game-board td.filled {
+  background: var(--amber, #c52b36) !important;
+}
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck {
+  display: table !important;
+  background: var(--panel, #171518) !important;
+  border: 2px solid var(--line-strong, #795044) !important;
+}
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck td {
+  width: 20% !important;
+  height: 20% !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, #795044) 45%, transparent) !important;
+  background: var(--panel-2, #21191a) !important;
+}
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck td.filled {
+  background: var(--amber, #c52b36) !important;
+}
