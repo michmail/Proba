@@ -86,6 +86,7 @@
         const outline = color === 'white' ? '#c8c0ad' : 'rgba(45,28,12,.32)';
         const center = color === 'white' ? '#e7a93e' : (color === 'yellow' ? '#9a5b16' : '#f6c65b');
         const petalLight = color === 'white' ? '#ffffff' : fill;
+        const gradientId = 'fb-petal-' + (++flowerSvgSequence);
         return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${flowerColors.find(f => f.id === color)?.name || 'Цветок'} цветок">
             <defs>
                 <linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1">
@@ -127,10 +128,15 @@
             } else {
                 cell.innerHTML = '<span style="color:var(--muted);font-size:12px;">+</span>';
             }
-            cell.addEventListener('click', () => {
+            function toggleCell() {
                 if (state.board[i]) state.board[i] = null;
                 else state.board[i] = state.selectedColor || 'white';
                 recalc();
+                renderBoard();
+            }
+            cell.addEventListener('click', toggleCell);
+            cell.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleCell(); }
             });
             grid.appendChild(cell);
         }
@@ -222,6 +228,25 @@
             div.innerHTML = `<div><div style="font-weight:700;font-size:13px;color:var(--ink,#ece5d3)">${combo.name}</div><div style="font-size:12px;color:var(--ink-2,#a39c86)">${combo.description}</div></div><span class="tool-badge tool-badge-ready">+${combo.power||2000}</span>`;
             list.appendChild(div);
         }
+    }
+
+    function renderColorPalette() {
+        const wrap = document.getElementById('fbColorPalette');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        flowerColors.forEach(color => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'fb-palette-btn' + (state.selectedColor === color.id ? ' active' : '');
+            button.setAttribute('aria-label', 'Выбрать цвет: ' + color.name);
+            button.setAttribute('aria-pressed', state.selectedColor === color.id ? 'true' : 'false');
+            button.innerHTML = flowerSvg(color.id);
+            button.addEventListener('click', () => {
+                state.selectedColor = color.id;
+                renderColorPalette();
+            });
+            wrap.appendChild(button);
+        });
     }
 
     // ============ РАСЧЁТ ЦВЕТОВ ============
@@ -488,6 +513,7 @@
     function init() {
         state.selectedColor = 'white';
         bindUI();
+        renderColorPalette();
         renderBoard();
         renderColorControls();
         renderPresetBoards();
