@@ -79,3 +79,12 @@
   .fb-soldier-group { grid-template-columns: 1fr 1fr 1fr; }
   .fb-color-row { grid-template-columns: 24px 1fr 30px 1fr 30px; }
 }
+
+.fb-palette-label{font-size:12px;font-weight:800;color:var(--ink-2);margin:8px 0 7px}
+.fb-palette{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fb-palette-btn{width:42px;height:42px;padding:4px;border:2px solid var(--line-strong);border-radius:12px;background:var(--panel-2);cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.fb-palette-btn svg{width:100%;height:100%;display:block}
+.fb-palette-btn.active{border-color:var(--accent-text);box-shadow:0 0 0 3px var(--glow);transform:translateY(-2px)}
+.fb-palette-btn:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.fb-cell{cursor:pointer;touch-action:manipulation}
+.fb-cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:1px;z-index:2}
