@@ -1,5 +1,5 @@
 /* =====================================================================
-   Ant Legion Helper — плашка «Добавить на экран Домой».
+   MIVIX — плашка «Добавить на экран Домой».
    Показывается только на телефонах и планшетах, если сайт ещё не установлен.
    После закрытия не появляется 14 дней.
    ===================================================================== */
@@ -34,7 +34,7 @@
         '<p class="pwa-sub">Нажмите «Поделиться» <svg class="i" aria-hidden="true"><use href="' + BASE + 'icons.svg#i-share"/></svg> внизу экрана → «На экран Домой»</p></div>' + close + '</div>';
     } else {
       bar.innerHTML = '<div class="pwa-row">' + logo +
-        '<div class="pwa-text"><p class="pwa-title">Установите Ant Legion Helper</p>' +
+        '<div class="pwa-text"><p class="pwa-title">Установите MIVIX</p>' +
         '<p class="pwa-sub" id="pwaSub">Быстрый доступ с экрана телефона, без браузера</p></div>' +
         '<button class="btn btn-sm" type="button" id="pwaInstall">Установить</button>' + close + '</div>';
     }
