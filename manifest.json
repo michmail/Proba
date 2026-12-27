@@ -1,17 +1,17 @@
 {
-  "name": "Ant Legion Helper — командный центр инструментов",
-  "short_name": "Ant Helper",
+  "name": "MIVIX — командный центр инструментов",
+  "short_name": "MIVIX",
   "description": "Бесплатные калькуляторы, справочники и мини-игры для Ant Legion",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#fbf3df",
-  "theme_color": "#1a120b",
+  "background_color": "#090d1c",
+  "theme_color": "#5b45d6",
   "lang": "ru",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
