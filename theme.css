@@ -578,3 +578,30 @@ body::after{background:radial-gradient(55% 40% at 90% 0%,rgba(218,48,59,.16),tra
 .hex{--h1:#ff7660;--h2:#b51e32;--he:#71121e;--hi:#fff7e9}
 .hex--leaf{--h1:#ffd37a;--h2:#c18431;--he:#80501a;--hi:#25160b}
 .mivix-cookie-actions .mivix-cookie-accept{border-color:#8f1725;background:linear-gradient(135deg,#ef584d,#b51e32 58%,#e0a13f)}
+
+
+/* MIVIX signature icon system — black enamel, crimson edges and warm gold */
+.hex,
+.float-hex {
+  --h1:#f0c77b !important;
+  --h2:#a7192b !important;
+  --he:#4b1018 !important;
+  --hi:#ffe6ad !important;
+  background:linear-gradient(145deg,#f3cf86,#9f1928 58%,#421018) !important;
+  color:#ffe6ad !important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.42)) !important;
+}
+.hex::before {
+  background:linear-gradient(145deg,#272023 0%,#111014 52%,#321218 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(242,196,116,.42);
+}
+.hex .i,.float-hex .i {
+  color:#f4cb83 !important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) !important;
+}
+.hex:hover,.float-hex:hover {
+  filter:drop-shadow(0 8px 12px rgba(205,42,52,.35)) brightness(1.12) !important;
+}
+.tool .tool-top .hex { --size:66px; }
+.menu a .hex,.mobile-menu .sub .hex { --size:36px; }
+.tool-head .hex { --size:62px; }
