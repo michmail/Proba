@@ -263,3 +263,13 @@
 .tetr-piece-on-deck.draw-active td {
   border: 1px solid rgba(198, 162, 89, 0.22); /* Показываем сетку 5x5, чтобы было удобно рисовать */
 }
+
+/* Уведомление cookie не должно накрывать игровое поле на странице тетрамино. */
+body:has(#tetrGameBoard) .mivix-cookie {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  width: calc(100% - 24px) !important;
+  max-width: 720px !important;
+  margin: 24px auto 16px !important;
+}
