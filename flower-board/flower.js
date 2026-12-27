@@ -11,7 +11,7 @@
         { id: 'yellow', name: 'Желтый', letter: 'Ж', hex: '#f59e0b' },
         { id: 'red', name: 'Красный', letter: 'К', hex: '#ef4444' }
     ];
-    const colorMap = { white: '#f5f5f5', blue: '#3b82f6', purple: '#8b5cf6', yellow: '#f59e0b', red: '#ef4444' };
+    const colorMap = { white: '#f5f5f5', blue: '#3b82f6', purple: '#8b5cf6', yellow: '#f59e0b', red: '#ef4444' };\n    let flowerSvgSequence = 0;
 
     const combinations = [
         // Горизонтальные 3 цвета
@@ -88,7 +88,7 @@
         const petalLight = color === 'white' ? '#ffffff' : fill;
         return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${flowerColors.find(f => f.id === color)?.name || 'Цветок'} цветок">
             <defs>
-                <linearGradient id="petal-${color}" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0" stop-color="${petalLight}" stop-opacity="1"/>
                     <stop offset="1" stop-color="${fill}" stop-opacity=".82"/>
                 </linearGradient>
@@ -96,7 +96,7 @@
             <path d="M50 62 C48 72 51 82 48 94" fill="none" stroke="#43834b" stroke-width="5" stroke-linecap="round"/>
             <path d="M49 81 C35 69 26 77 34 85 C40 89 46 86 49 81Z" fill="#68a85d" stroke="#397843" stroke-width="1.5"/>
             <path d="M49 88 C62 75 73 81 65 89 C59 93 53 92 49 88Z" fill="#75b96a" stroke="#397843" stroke-width="1.5"/>
-            <g fill="url(#petal-${color})" stroke="${outline}" stroke-width="2">
+            <g fill="url(#${gradientId})" stroke="${outline}" stroke-width="2">
                 <ellipse cx="50" cy="25" rx="12.5" ry="22"/>
                 <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(45 50 48)"/>
                 <ellipse cx="50" cy="25" rx="12.5" ry="22" transform="rotate(90 50 48)"/>
@@ -120,7 +120,7 @@
         for (let i = 0; i < TOTAL_CELLS; i++) {
             const color = state.board[i];
             const cell = document.createElement('div');
-            cell.className = 'fb-cell' + (color ? ' fb-active' : '');
+            cell.className = 'fb-cell' + (color ? ' fb-active' : '');\n            cell.setAttribute('role', 'button');\n            cell.setAttribute('tabindex', '0');\n            cell.setAttribute('aria-label', color ? 'Убрать ' + (flowerColors.find(c => c.id === color)?.name || 'цветок') : 'Добавить ' + (flowerColors.find(c => c.id === (state.selectedColor || 'white'))?.name || 'цветок'));
             if (color) {
                 const info = flowerColors.find(c => c.id === color);
                 cell.innerHTML = flowerSvg(color, info ? info.letter : '?');
