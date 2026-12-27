@@ -567,3 +567,14 @@ body::before{opacity:.2}body::after{background:radial-gradient(55% 40% at 90% 0%
 .brand img.logo{width:40px;height:40px;object-fit:cover;border-radius:12px;filter:drop-shadow(0 3px 9px rgba(0,0,0,.32));animation:mivix-spin 18s linear infinite}
 .hero-art img.mascot{display:block;width:min(100%,420px);height:auto;object-fit:contain;border-radius:28px;animation:mivix-turn 12s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.32))}
 .pwa-row img.logo{width:42px;height:42px;object-fit:cover;border-radius:11px}
+
+/* MIVIX app palette: obsidian, crimson and warm gold */
+:root{--bg:#f7f2e9;--pattern:#d8c5a5;--panel:#fffdf8;--panel-2:#f8eadc;--panel-3:#f1ddc7;--line:#e4cdb5;--line-strong:#bd8c68;--ink:#211b1b;--ink-2:#58413b;--muted:#80665b;--amber:#c52b36;--amber-hi:#f05a4f;--amber-lo:#a7192b;--amber-edge:#71121e;--on-amber:#fff7e9;--accent-text:#b52230;--nav-bg:rgba(247,242,233,.92);--glow:rgba(214,49,56,.2);--shadow:0 16px 38px -20px rgba(48,18,18,.3)}
+:root[data-theme="dark"]{--bg:#0b0b0e;--pattern:#35201e;--panel:#171518;--panel-2:#21191a;--panel-3:#2d2020;--line:#49302c;--line-strong:#795044;--ink:#fff1dc;--ink-2:#e8cdb5;--muted:#b99b87;--amber:#d52f3b;--amber-hi:#ff6555;--amber-lo:#a7192b;--amber-edge:#67101d;--on-amber:#fff7e9;--accent-text:#ffc36a;--nav-bg:rgba(11,11,14,.93);--glow:rgba(219,47,59,.22)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0e;--pattern:#35201e;--panel:#171518;--panel-2:#21191a;--panel-3:#2d2020;--line:#49302c;--line-strong:#795044;--ink:#fff1dc;--ink-2:#e8cdb5;--muted:#b99b87;--amber:#d52f3b;--amber-hi:#ff6555;--amber-lo:#a7192b;--amber-edge:#67101d;--on-amber:#fff7e9;--accent-text:#ffc36a;--nav-bg:rgba(11,11,14,.93);--glow:rgba(219,47,59,.22)}}
+body::after{background:radial-gradient(55% 40% at 90% 0%,rgba(218,48,59,.16),transparent 72%),radial-gradient(50% 40% at 0% 40%,rgba(244,178,76,.12),transparent 70%)}
+.btn{--b1:#f05a4f;--b2:#a7192b;--edge:#71121e;--on:#fff8ec}
+.btn-leaf{--b1:#f3c06b;--b2:#b87b2c;--edge:#80501a;--on:#21140d}
+.hex{--h1:#ff7660;--h2:#b51e32;--he:#71121e;--hi:#fff7e9}
+.hex--leaf{--h1:#ffd37a;--h2:#c18431;--he:#80501a;--hi:#25160b}
+.mivix-cookie-actions .mivix-cookie-accept{border-color:#8f1725;background:linear-gradient(135deg,#ef584d,#b51e32 58%,#e0a13f)}
