@@ -268,3 +268,7 @@
 .tetr-piece-on-deck.draw-active td {
   border: 1px solid rgba(198, 162, 89, 0.22); /* Показываем сетку 5x5, чтобы было удобно рисовать */
 }
+
+/* чтобы палец рисовал по полю, а не прокручивал страницу */
+.tetr-game-board { touch-action: none; user-select: none; -webkit-user-select: none; }
+.tetr-piece-on-deck.draw-active { -webkit-user-select: none; }
