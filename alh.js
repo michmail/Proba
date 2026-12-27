@@ -201,7 +201,7 @@
   }
 
 
-  /* MIVIX brand and privacy preferences */
+  /* MIVIX brand and metadata */
   (function applyMivix() {
     var walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
     while ((n = walker.nextNode())) {
@@ -212,12 +212,26 @@
       node.nodeValue = node.nodeValue.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/Ant Helper/g, 'MIVIX').replace(/2025–2026/g, '2026–2027');
     });
     if (d.title) d.title = d.title.replace(/Ant Legion Helper/g, 'MIVIX');
-    $('meta[property="og:site_name"], meta[name="apple-mobile-web-app-title"]').forEach(function (m) { m.content = 'MIVIX'; });
-    $('use[href*="#logo"], use[href*="#mascot"]').forEach(function (u) {
-      var href = u.getAttribute('href') || '';
-      u.setAttribute('href', href.split('#')[0] + '#mivix-logo');
+    $$('meta').forEach(function (m) {
+      if (m.content) m.content = m.content.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/2025–2026/g, '2026–2027');
+      if (m.getAttribute('property') === 'og:site_name' || m.name === 'apple-mobile-web-app-title') m.content = 'MIVIX';
     });
-    $('.mascot').forEach(function (el) { el.setAttribute('aria-label', 'Логотип MIVIX'); });
+    $$('*').forEach(function (el) {
+      Array.prototype.slice.call(el.attributes || []).forEach(function (a) {
+        if (/Ant Legion Helper|ANT LEGION HELPER|2025–2026/.test(a.value)) {
+          el.setAttribute(a.name, a.value.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/2025–2026/g, '2026–2027'));
+        }
+      });
+    });
+    $$('svg.logo').forEach(function (svg) {
+      var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'MIVIX';
+      svg.parentNode.replaceChild(img, svg);
+    });
+    $$('.hero-art .mascot').forEach(function (svg) {
+      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'Логотип MIVIX';
+      svg.parentNode.replaceChild(img, svg);
+    });
+    $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + 'IMG_5798.jpeg'; });
   })();
 
   (function cookieConsent() {
