@@ -32,7 +32,7 @@
     if (!url) { show('Приём оплаты на сайте подключается. Пока оплатить нельзя — по вопросам напишите на email из раздела «Контакты».', false); return; }
     btn.disabled = true;
     show('Создаём платёж…', false);
-    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, plan: '30d', agree: true }) })
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, plan: cfg.subscriptionPlan || '30d', agree: true }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.url) { location.href = j.url; } else { throw new Error('no url'); } })
       .catch(function () { btn.disabled = false; show('Не удалось создать платёж. Попробуйте ещё раз или напишите нам на email.', true); });
