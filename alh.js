@@ -209,7 +209,7 @@
       if (p && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) nodes.push(n);
     }
     nodes.forEach(function (node) {
-      node.nodeValue = node.nodeValue.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/Ant Helper/g, 'MIVIX');
+      node.nodeValue = node.nodeValue.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/Ant Helper/g, 'MIVIX').replace(/2025–2026/g, '2026–2027');
     });
     if (d.title) d.title = d.title.replace(/Ant Legion Helper/g, 'MIVIX');
     $('meta[property="og:site_name"], meta[name="apple-mobile-web-app-title"]').forEach(function (m) { m.content = 'MIVIX'; });
