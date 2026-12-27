@@ -311,3 +311,112 @@
 #tetrPiecesOnDeckContainer .tetr-piece-on-deck td.filled {
   background: var(--amber, #c52b36) !important;
 }
+
+
+/* ===== FIX: всегда видимая сетка Тетрамино (без изменения игровой логики) ===== */
+.tetr-board-wrap,
+#tetrGameTableContainer,
+#tetrPiecesOnDeckContainer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+}
+
+#tetrGameTableContainer {
+  max-width: 430px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+#tetrGameBoard.tetr-game-board {
+  display: table !important;
+  width: 100% !important;
+  max-width: 430px;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+  background: var(--panel, #171518) !important;
+  border: 2px solid var(--line-strong, #795044) !important;
+  overflow: hidden;
+}
+
+#tetrGameBoard.tetr-game-board tbody {
+  height: 100%;
+}
+
+#tetrGameBoard.tetr-game-board tbody tr {
+  height: 11.111%;
+}
+
+#tetrGameBoard.tetr-game-board tbody td {
+  display: table-cell !important;
+  width: 11.111% !important;
+  height: 11.111% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--line-strong, #795044) !important;
+  background-color: var(--panel-2, #21191a) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none;
+}
+
+#tetrGameBoard.tetr-game-board tbody td.filled {
+  background-color: var(--amber, #d52f3b) !important;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.22) !important;
+}
+
+#tetrPiecesOnDeckContainer {
+  display: flex !important;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck {
+  display: table !important;
+  flex: 1 1 0;
+  width: 0 !important;
+  min-width: 0;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+  background: var(--panel, #171518) !important;
+  border: 2px solid var(--line-strong, #795044) !important;
+  overflow: hidden;
+}
+
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck tbody tr {
+  height: 20%;
+}
+
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck tbody td {
+  display: table-cell !important;
+  width: 20% !important;
+  height: 20% !important;
+  padding: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, #795044) 62%, transparent) !important;
+  background-color: var(--panel-2, #21191a) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#tetrPiecesOnDeckContainer .tetr-piece-on-deck tbody td.filled {
+  background-color: var(--amber, #d52f3b) !important;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.22) !important;
+}
+
+@media (max-width: 480px) {
+  .tetr-layout { width: min(430px, 100%); }
+  #tetrGameBoard.tetr-game-board { width: 100% !important; }
+  #tetrPiecesOnDeckContainer { gap: 7px; }
+}
