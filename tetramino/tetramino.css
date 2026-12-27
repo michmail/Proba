@@ -46,28 +46,34 @@
 }
 #tetrGameTableContainer { width: 100%; }
 
+/* Поле и слоты фигур построены на CSS Grid: в Safari (iPhone) строки пустой таблицы
+   с высотой в процентах схлопываются, и вместо сетки виден белый квадрат. */
+.tetr-game-board,
+.tetr-game-board tbody,
+.tetr-piece-on-deck tbody { display: block; width: 100%; }
+.tetr-game-board tr { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.tetr-piece-on-deck tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tetr-game-board td,
+.tetr-piece-on-deck td { display: block; aspect-ratio: 1 / 1; min-width: 0; }
+
 .tetr-game-board {
-  display: table;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-collapse: collapse;
-  table-layout: fixed;
   background: var(--panel, #16150e);
   border: 3px solid var(--line-strong, #2c2818);
   border-radius: 8px;
   overflow: hidden;
 }
 .tetr-game-board td {
-  width: 11.111%;
-  height: 11.111%;
-  border: 1px solid var(--line, #2c2818);
+  border: 0 solid var(--line, #2c2818);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
   background: var(--panel-2, #1c1a10);
   cursor: pointer;
   transition: background .12s ease;
   padding: 0;
   box-sizing: border-box;
 }
+.tetr-game-board td:last-child { border-right-width: 0; }
+.tetr-game-board tr:last-child td { border-bottom-width: 0; }
 .tetr-game-board td:hover { background: var(--panel-3, #24221a); }
 .tetr-game-board td.filled {
   background: var(--amber, #c6a259);
@@ -93,10 +99,9 @@
   width: 100%;
 }
 .tetr-piece-on-deck {
+  display: block;
   width: 30%;
-  aspect-ratio: 1 / 1;
-  border-collapse: collapse;
-  table-layout: fixed;
+  align-self: flex-start;
   background: var(--panel, #16150e);
   border: 2px solid var(--line-strong, #2c2818);
   border-radius: 8px;
@@ -109,8 +114,6 @@
   transform: translateY(-1px);
 }
 .tetr-piece-on-deck td {
-  width: 20%;
-  height: 20%;
   border: 1px solid color-mix(in srgb, var(--line-strong, #795044) 45%, transparent);
   background: var(--panel-2, #21191a);
   padding: 0;
