@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#090d1c",
-  "theme_color": "#5b45d6",
+  "background_color": "#0b0b0e",
+  "theme_color": "#b51e32",
   "lang": "ru",
   "icons": [
     { "src": "IMG_5798.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
