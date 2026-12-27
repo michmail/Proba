@@ -11,7 +11,8 @@
         { id: 'yellow', name: 'Желтый', letter: 'Ж', hex: '#f59e0b' },
         { id: 'red', name: 'Красный', letter: 'К', hex: '#ef4444' }
     ];
-    const colorMap = { white: '#f5f5f5', blue: '#3b82f6', purple: '#8b5cf6', yellow: '#f59e0b', red: '#ef4444' };\n    let flowerSvgSequence = 0;
+    const colorMap = { white: '#f5f5f5', blue: '#3b82f6', purple: '#8b5cf6', yellow: '#f59e0b', red: '#ef4444' };
+    let flowerSvgSequence = 0;
 
     const combinations = [
         // Горизонтальные 3 цвета
@@ -121,7 +122,10 @@
         for (let i = 0; i < TOTAL_CELLS; i++) {
             const color = state.board[i];
             const cell = document.createElement('div');
-            cell.className = 'fb-cell' + (color ? ' fb-active' : '');\n            cell.setAttribute('role', 'button');\n            cell.setAttribute('tabindex', '0');\n            cell.setAttribute('aria-label', color ? 'Убрать ' + (flowerColors.find(c => c.id === color)?.name || 'цветок') : 'Добавить ' + (flowerColors.find(c => c.id === (state.selectedColor || 'white'))?.name || 'цветок'));
+            cell.className = 'fb-cell' + (color ? ' fb-active' : '');
+            cell.setAttribute('role', 'button');
+            cell.setAttribute('tabindex', '0');
+            cell.setAttribute('aria-label', color ? 'Убрать ' + (flowerColors.find(c => c.id === color)?.name || 'цветок') : 'Добавить ' + (flowerColors.find(c => c.id === (state.selectedColor || 'white'))?.name || 'цветок'));
             if (color) {
                 const info = flowerColors.find(c => c.id === color);
                 cell.innerHTML = flowerSvg(color, info ? info.letter : '?');
