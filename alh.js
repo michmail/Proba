@@ -200,4 +200,47 @@
     });
   }
 
+
+  /* MIVIX brand and privacy preferences */
+  (function applyMivix() {
+    var walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (p && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) nodes.push(n);
+    }
+    nodes.forEach(function (node) {
+      node.nodeValue = node.nodeValue.replace(/Ant Legion Helper/g, 'MIVIX').replace(/ANT LEGION HELPER/g, 'MIVIX').replace(/Ant Helper/g, 'MIVIX');
+    });
+    if (d.title) d.title = d.title.replace(/Ant Legion Helper/g, 'MIVIX');
+    $('meta[property="og:site_name"], meta[name="apple-mobile-web-app-title"]').forEach(function (m) { m.content = 'MIVIX'; });
+    $('use[href*="#logo"], use[href*="#mascot"]').forEach(function (u) {
+      var href = u.getAttribute('href') || '';
+      u.setAttribute('href', href.split('#')[0] + '#mivix-logo');
+    });
+    $('.mascot').forEach(function (el) { el.setAttribute('aria-label', 'Логотип MIVIX'); });
+  })();
+
+  (function cookieConsent() {
+    var key = 'mivix-cookie-consent-v1';
+    try { if (localStorage.getItem(key)) return; } catch (e) {}
+    function build() {
+      if (!d.body || d.querySelector('.mivix-cookie')) return;
+      var panel = d.createElement('section');
+      panel.className = 'mivix-cookie';
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-label', 'Настройки cookie');
+      panel.innerHTML = '<div class="mivix-cookie-copy"><strong>Ваши настройки конфиденциальности</strong><p>MIVIX использует необходимые данные браузера для работы настроек и сохранения выбранной темы. Аналитические и рекламные cookie не включены. Подробнее — в <a href="' + BASE + 'privacy/">политике конфиденциальности</a>.</p></div><div class="mivix-cookie-actions"><button type="button" class="mivix-cookie-necessary">Только необходимые</button><button type="button" class="mivix-cookie-accept">Принять</button></div>';
+      d.body.appendChild(panel);
+      function save(value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+        panel.classList.add('is-closing');
+        setTimeout(function () { if (panel.parentNode) panel.parentNode.removeChild(panel); }, 220);
+      }
+      $('.mivix-cookie-necessary', panel).addEventListener('click', function () { save('necessary'); });
+      $('.mivix-cookie-accept', panel).addEventListener('click', function () { save('accepted'); });
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', build);
+    else build();
+  })();
+
 })();
