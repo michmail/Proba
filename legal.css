@@ -44,8 +44,8 @@
 
 
 /* Результат выдачи токена доступа после оплаты */
-.domain-result{margin-top:14px;padding:16px;border:1px solid var(--line,rgba(120,90,50,.25));border-radius:14px;background:var(--panel,rgba(180,130,60,.06));}
-.domain-result h3{margin:0 0 8px;font-size:1.05rem}
-.domain-result p{margin:8px 0 0}
-.domain-result[hidden]{display:none}
+.token-result{margin-top:14px;padding:16px;border:1px solid var(--line,rgba(120,90,50,.25));border-radius:14px;background:var(--panel,rgba(180,130,60,.06));}
+.token-result h3{margin:0 0 8px;font-size:1.05rem}
+.token-result p{margin:8px 0 0}
+.token-result[hidden]{display:none}
 .access-token-value{display:block;max-width:100%;margin:10px 0;padding:14px;overflow-wrap:anywhere;white-space:normal;border-radius:12px;background:var(--panel);border:1px dashed var(--line);font-size:.95rem;user-select:all}
