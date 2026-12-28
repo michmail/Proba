@@ -123,7 +123,7 @@
   </header>
 
 <section class="card panel" aria-label="Статус подключения оплаты">
-    <p class="pay-small"><b>Подключение оплаты:</b> страница и выдача токенов подготовлены, но приём реальных платежей пока выключен. Сначала нужно развернуть платёжный сервер, внести настройки YooKassa и провести тестовую проверку. Сейчас деньги не списываются.</p>
+    <p class="pay-small"><b>Подключение оплаты:</b> Сервер MIVIX подключён к YooKassa, страница оплаты связана с API. Приём платежей пока выключен до завершения финальной проверки. Сейчас деньги не списываются.</p>
   </section>
 
 <section class="card panel" aria-labelledby="planTitle">
@@ -138,11 +138,11 @@
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Без регистрации и личного кабинета на сайте</li>
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Поддержка по email</li>
         </ul>
-        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Оплата оформляется по email, необходимому для чека. Приложение подключим к серверной проверке токена отдельным последним этапом.</p>
+        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Укажите email для связи по заказу и получения чека. После подтверждения оплаты токен можно использовать в приложении MIVIX.</p>
       </div>
       <form class="pay-form" id="payForm" novalidate>
         <div class="ctl">
-          <label class="ctl-label" for="payEmail">Email для платёжного чека</label>
+          <label class="ctl-label" for="payEmail">Email для связи по заказу и получения чека</label>
           <input class="input" type="email" id="payEmail" name="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required>
         </div>
         <label class="check"><input type="checkbox" name="agree"> <span>Я прочитал(а) и принимаю <a href="../oferta/">публичную оферту</a> и <a href="../privacy/">политику конфиденциальности</a></span></label>
@@ -156,22 +156,22 @@
 
   <section class="card panel doc" aria-labelledby="whatTitle">
     <h2 class="panel-title" id="whatTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg></span><span class="grow">Как устроены токены доступа</span></h2>
-    <p>После подтверждения оплаты система создаёт уникальный токен доступа. На сайте не создаётся аккаунт, пароль или личный кабинет — для платежа нужен только email, чтобы сформировать чек.</p>
+    <p>После подтверждения оплаты система создаёт уникальный токен доступа. На сайте не создаётся аккаунт, пароль или личный кабинет — для платежа нужен только email, для связи по заказу и отправки чека покупателю.</p>
     <ul>
       <li><b>Пользовательский токен:</b> действует 30 календарных дней после подтверждения платежа.</li>
       <li><b>Продление:</b> оформляется новой оплатой; автоматических списаний нет.</li>
       <li><b>Администраторский токен:</b> отдельный секретный токен, постоянный и не выдаётся покупателям.</li>
-      <li><b>Приложение:</b> подключение к серверной проверке токена добавим отдельным последним этапом.</li>
+      <li><b>Приложение:</b> токен проверяется сервером MIVIX через API доступа.</li>
     </ul>
   </section>
 
   <section class="card panel" aria-labelledby="howTitle">
     <h2 class="panel-title" id="howTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-share"/></svg></span><span class="grow">Как получить токен после оплаты</span></h2>
     <ol class="steps">
-      <li><span>Укажите email для платёжного чека и примите документы.</span></li>
+      <li><span>Укажите email для связи по заказу и получения чека, затем примите документы.</span></li>
       <li><span>Оплатите на защищённой странице ЮKassa — доступные способы оплаты показаны на ней.</span></li>
       <li><span>После подтверждения платежа YooKassa сайт автоматически создаст персональный токен доступа.</span></li>
-      <li><span>Токен будет показан на странице заказа. Подключение его к приложению выполним отдельным этапом.</span></li>
+      <li><span>Токен будет показан на странице заказа — его можно будет скопировать и использовать в приложении.</span></li>
     </ol>
     <p class="pay-small" style="margin-top:12px">Токен действует 30 дней с момента подтверждения оплаты. Администраторский токен не выдаётся через публичную форму и не зависит от подписок.</p>
   </section>
@@ -192,7 +192,7 @@
 
   <section class="card panel doc" aria-labelledby="whoTitle">
     <h2 class="panel-title" id="whoTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg></span><span class="grow">Кто оказывает услугу</span></h2>
-    <p>Самозанятый (плательщик налога на профессиональный доход) <b>Поляков Михаил Сергеевич</b>, ИНН 390706748731. Чек формируется в приложении «Мой налог» и приходит на email.</p>
+    <p>Самозанятый (плательщик налога на профессиональный доход) <b>Поляков Михаил Сергеевич</b>, ИНН 390706748731. Продавец формирует чек в приложении «Мой налог» после оплаты и отправляет его на указанный email.</p>
     <div class="doc-links"><a class="btn btn-sm btn-ghost" href="../contacts/">Контакты и реквизиты</a><a class="btn btn-sm btn-ghost" href="../oferta/">Публичная оферта</a><a class="btn btn-sm btn-ghost" href="../privacy/">Политика конфиденциальности</a></div>
   </section>
 </main>
