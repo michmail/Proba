@@ -9,13 +9,14 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at TEXT NOT NULL,
   paid_at TEXT
 );
-
-CREATE TABLE IF NOT EXISTS domains (
-  slug TEXT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS access_tokens (
+  token_id TEXT PRIMARY KEY,
   order_id TEXT NOT NULL UNIQUE REFERENCES orders(order_id),
+  token_hash TEXT NOT NULL UNIQUE,
+  encrypted_token TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  expires_at TEXT NOT NULL
+  expires_at TEXT NOT NULL,
+  revoked_at TEXT
 );
-
 CREATE INDEX IF NOT EXISTS idx_orders_payment_id ON orders(payment_id);
-CREATE INDEX IF NOT EXISTS idx_domains_expires_at ON domains(expires_at);
+CREATE INDEX IF NOT EXISTS idx_access_tokens_expires_at ON access_tokens(expires_at);
