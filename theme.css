@@ -10,27 +10,28 @@
   --font-head: 'Rubik', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  --bg: #fbf3df;
-  --pattern: #dcc58a;
-  --panel: #fffbf0;
-  --panel-2: #fff0cc;
-  --panel-3: #f8e5b8;
-  --line: #e5d09b;
-  --line-strong: #c9aa5c;
-  --ink: #3b2812;
-  --ink-2: #5a4224;
-  --muted: #76593a;
+  /* Светлая тема MIVIX: фарфоровая основа, графит и фирменный янтарь */
+  --bg: #f3f1eb;
+  --pattern: #d7d2c7;
+  --panel: #fffefa;
+  --panel-2: #f3efe5;
+  --panel-3: #e9e3d6;
+  --line: #ded8ca;
+  --line-strong: #b8ad98;
+  --ink: #292820;
+  --ink-2: #494638;
+  --muted: #777160;
 
-  --amber: #ffb21f;
-  --amber-hi: #ffc84a;
-  --amber-lo: #f28c00;
-  --amber-edge: #b45f00;
-  --on-amber: #3a1d00;
+  --amber: #f4a900;
+  --amber-hi: #ffc43d;
+  --amber-lo: #e99a00;
+  --amber-edge: #a96800;
+  --on-amber: #2b1b00;
 
-  --leaf: #3f8a1c;
-  --leaf-hi: #62b333;
-  --leaf-edge: #275d0c;
-  --leaf-ink: #2c6a0e;
+  --leaf: #438d28;
+  --leaf-hi: #65ad43;
+  --leaf-edge: #2b6419;
+  --leaf-ink: #356f22;
 
   --wood-hi: #a8723a;
   --wood-lo: #855526;
@@ -38,17 +39,17 @@
   --on-wood: #fff4dc;
 
   --clay: #c4501f;
-  --accent-text: #b25800;
+  --accent-text: #a86600;
 
-  --st-ready-bg: #e3f2d2;   --st-ready-tx: #2a640d;   --st-ready-bd: #b3da8e;
-  --st-test-bg: #ffeebb;    --st-test-tx: #7a4800;    --st-test-bd: #efc552;
-  --st-dev-bg: #fddccd;     --st-dev-tx: #8c3210;     --st-dev-bd: #efae8e;
+  --st-ready-bg: #e5f1df;   --st-ready-tx: #2e6420;   --st-ready-bd: #b8d5a9;
+  --st-test-bg: #fff0c8;    --st-test-tx: #765000;    --st-test-bd: #e8c66f;
+  --st-dev-bg: #f8e2d8;     --st-dev-tx: #873c20;     --st-dev-bd: #e5b29d;
 
-  --nav-bg: rgba(251, 243, 223, .86);
-  --glow: rgba(255, 178, 31, .32);
-  --shadow: 0 14px 30px -16px rgba(96, 58, 8, .45);
-  --shadow-sm: 0 6px 14px -8px rgba(96, 58, 8, .4);
-  --soil: #4d3118;
+  --nav-bg: rgba(243, 241, 235, .88);
+  --glow: rgba(244, 169, 0, .20);
+  --shadow: 0 14px 30px -16px rgba(49, 42, 27, .22);
+  --shadow-sm: 0 6px 14px -8px rgba(49, 42, 27, .18);
+  --soil: #332719;
   --soil-ink: #f5e6c4;
   --grass: #5fae2b;
   --radius: 22px;
