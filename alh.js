@@ -20,7 +20,7 @@
     var t = curTheme();
     $$('meta[name="theme-color"]').forEach(function (m) {
       m.removeAttribute('media');
-      m.setAttribute('content', t === 'dark' ? '#0b0b0e' : '#f7f2e9');
+      m.setAttribute('content', t === 'dark' ? '#0b0b0e' : '#f3f1eb');
     });
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
