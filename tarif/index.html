@@ -117,32 +117,33 @@
     <span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span>
     <div>
       <h1>Тариф и оплата</h1>
-      <p>Доступ к приложению MIVIX с ИИ-подсказками на 30 дней за 300 ₽. Ссылка на файл и токен выдаются сразу после оплаты.</p>
+      <p>Персональный поддомен MIVIX на 30 дней за 300 ₽. Адрес выдаётся после подтверждения оплаты.</p>
     </div>
   </header>
 
 <section class="card panel" aria-labelledby="planTitle">
-    <h2 class="panel-title" id="planTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span><span class="grow">Тариф «1 месяц»</span></h2>
+    <h2 class="panel-title" id="planTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span><span class="grow">Тариф «Персональный домен на 30 дней»</span></h2>
     <div class="plan">
       <div>
         <div class="plan-price"><span class="plan-sum">300 ₽</span><span class="plan-per">за 1 месяц (30 дней) доступа</span></div>
         <ul class="plan-list">
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Приложение MIVIX для Android — установочный файл по персональной одноразовой ссылке</li>
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Токен доступа на 30 дней с момента оплаты</li>
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>ИИ-подсказки по экрану игры: пронумерованные метки показывают, куда нажать</li>
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Калькуляторы и помощники игровых режимов внутри приложения</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Персональный адрес вида имя.vi-mix.ru на 30 календарных дней</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Автоматическая выдача адреса после подтверждения платежа YooKassa</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Персональный поддомен закрепляется за вашим заказом на весь оплаченный срок</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Без регистрации и личного кабинета на сайте</li>
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Поддержка по email</li>
         </ul>
-        <p class="pay-small" style="margin-top:12px">Онлайн-инструменты на этом сайте остаются бесплатными. Платный только доступ к приложению с ИИ-подсказками. Цена указана в рублях, НДС не облагается.</p>
+        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Оплата оформляется по email, необходимому для чека. Приложение подключим к персональным доменам отдельным последним этапом.</p>
       </div>
       <form class="pay-form" id="payForm" novalidate>
         <div class="ctl">
-          <label class="ctl-label" for="payEmail">Email для чека и данных доступа</label>
+          <label class="ctl-label" for="payEmail">Email для платёжного чека</label>
           <input class="input" type="email" id="payEmail" name="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required>
         </div>
         <label class="check"><input type="checkbox" name="agree"> <span>Я прочитал(а) и принимаю <a href="../oferta/">публичную оферту</a> и <a href="../privacy/">политику конфиденциальности</a></span></label>
-        <button class="btn" type="submit" id="payBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>Оплатить 300 ₽</button>
+        <button class="btn" type="submit" id="payBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>Получить персональный домен — 300 ₽</button>
         <p class="pay-note" id="payNote" role="status" aria-live="polite" hidden></p>
+        <div class="domain-result" id="domainResult" hidden aria-live="polite"></div>
         <p class="pay-small">Оплата проходит на защищённой странице ЮKassa. Данные карты мы не получаем и не храним.</p>
       </form>
     </div>
@@ -164,12 +165,12 @@
   <section class="card panel" aria-labelledby="howTitle">
     <h2 class="panel-title" id="howTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-share"/></svg></span><span class="grow">Как получить доступ после оплаты</span></h2>
     <ol class="steps">
-      <li><span>Укажите email и нажмите «Оплатить 300 ₽». Email нужен для чека и копии данных доступа.</span></li>
+      <li><span>Укажите email для платёжного чека и примите документы.</span></li>
       <li><span>Оплатите на защищённой странице ЮKassa — доступные способы оплаты показаны на ней.</span></li>
-      <li><span>После оплаты вы вернётесь на сайт: на странице появятся <b>персональная одноразовая ссылка</b> на файл приложения и <b>токен доступа</b>. Те же данные придут на email.</span></li>
-      <li><span>Скачайте файл и установите его (Android попросит разрешить установку из этого источника), откройте приложение и введите токен.</span></li>
+      <li><span>После подтверждения платежа YooKassa сайт автоматически закрепит за заказом уникальный поддомен вида <b>имя.vi-mix.ru</b>.</span></li>
+      <li><span>Адрес будет показан на странице заказа. Подключение его к приложению выполним отдельным этапом.</span></li>
     </ol>
-    <p class="pay-small" style="margin-top:12px">Ссылка работает один раз — сохраните файл и письмо. Токен действует 30 дней с момента оплаты. Если ссылка потерялась или не открылась, напишите на email — пришлём новую без доплаты.</p>
+    <p class="pay-small" style="margin-top:12px">Поддомен закрепляется на 30 дней с момента подтверждения оплаты. Администраторский домен не выдаётся через публичную форму и не зависит от подписок.</p>
   </section>
 
   <section class="card panel doc" aria-labelledby="refTitle">
@@ -179,8 +180,8 @@
 
   <section class="card panel" aria-labelledby="faqTitle">
     <h2 class="panel-title" id="faqTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg></span><span class="grow">Частые вопросы</span></h2>
-    <details class="faq-item"><summary>Нужна ли регистрация и пароль?</summary><div class="faq-body">Нет. Нужны только email (для чека и данных доступа) и токен, который выдаётся после оплаты.</div></details>
-    <details class="faq-item"><summary>Что будет через 30 дней?</summary><div class="faq-body">Токен перестанет действовать, и ИИ-подсказки отключатся. Чтобы продолжить, оформите новую оплату — автоматических списаний нет.</div></details>
+    <details class="faq-item"><summary>Нужна ли регистрация и пароль?</summary><div class="faq-body">Нет. На сайте нет регистрации и входа. Для оформления платежа нужен только email для чека.</div></details>
+    <details class="faq-item"><summary>Что будет через 30 дней?</summary><div class="faq-body">Срок персонального поддомена закончится. Для продления потребуется новая оплата; автоматических списаний нет.</div></details>
     <details class="faq-item"><summary>Приложение может нажимать вместо меня?</summary><div class="faq-body">Нет. Оно только рисует метки поверх экрана, а все нажатия вы делаете сами.</div></details>
     <details class="faq-item"><summary>Это официальный продукт игры?</summary><div class="faq-body">Нет. Это независимый помощник для игроков, он не связан с разработчиками Ant Legion. Правила игры и последствия их нарушения — на стороне игрока, подробности в <a href="../oferta/">оферте</a>.</div></details>
     <details class="faq-item"><summary>Кому писать, если что-то не работает?</summary><div class="faq-body">На email из раздела <a href="../contacts/">«Контакты и реквизиты»</a>. Укажите email, с которым оплачивали, и опишите проблему.</div></details>
