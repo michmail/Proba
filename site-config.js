@@ -9,5 +9,6 @@ window.ALH_CONFIG = {
   subscriptionPlan: '30d',
   // Заполнить URL Cloudflare Worker после настройки D1 и YooKassa.
   payUrl: '',
-  paymentStatusUrl: ''
+  paymentStatusUrl: '',
+  accessVerifyUrl: ''
 };
