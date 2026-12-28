@@ -4,8 +4,8 @@ window.ALH_CONFIG = {
   ai: '',
   aiToken: '',
   subscriptionPlan: '30d',
-  // Заполнить только после публикации Worker и проверки тестового платежа.
-  payUrl: '',
-  paymentStatusUrl: '',
+  // VPS MIVIX API. Приём платежей остаётся выключенным на сервере до финальной проверки.
+  payUrl: 'https://vi-mix.ru/api/payments/create',
+  paymentStatusUrl: 'https://vi-mix.ru/api/payments/status',
   accessVerifyUrl: 'https://vi-mix.ru/api/access/verify'
 };
