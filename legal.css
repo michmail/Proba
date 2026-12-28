@@ -41,3 +41,11 @@
 
 /* Пункт «Приложение» в верхнем меню главной: на средних экранах скрыт, чтобы не сжимать логотип */
 @media (min-width: 900px) and (max-width: 1139px) { .nav-links > .nav-app { display: none; } }
+
+
+/* Результат выдачи персонального домена после подтверждения оплаты */
+.domain-result{margin-top:14px;padding:16px;border:1px solid var(--line,rgba(120,90,50,.25));border-radius:14px;background:var(--panel,rgba(180,130,60,.06));}
+.domain-result h3{margin:0 0 8px;font-size:1.05rem}
+.domain-result a{display:inline-block;font-weight:800;font-size:1.1rem;overflow-wrap:anywhere}
+.domain-result p{margin:8px 0 0}
+.domain-result[hidden]{display:none}
