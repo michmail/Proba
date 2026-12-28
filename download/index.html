@@ -3,49 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Скачать приложение — MIVIX</title>
-<meta name="description" content="Страница загрузки приложения MIVIX. APK появится после завершения подготовки приложения.">
-<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<title>Приложение MIVIX</title>
+<meta name="description" content="Скачать приложение MIVIX для Android.">
+<meta name="theme-color" content="#f7f2e9">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/jpeg" href="../IMG_5798.jpeg">
+<link rel="apple-touch-icon" href="../IMG_5798.jpeg">
 <link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="../tool-page.css">
-<link rel="stylesheet" href="../legal.css">
-<script src="../site-config.js"></script>
+<style>
+.download-page{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 18px 24px;text-align:center}
+.download-card{width:min(100%,480px);padding:clamp(26px,7vw,44px);display:grid;justify-items:center;gap:22px}
+.download-logo{width:88px;height:88px;object-fit:cover;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.download-title{font-size:clamp(1.7rem,6vw,2.25rem);letter-spacing:-.04em}
+.download-actions{width:100%;display:grid;gap:14px}
+.download-actions .btn{width:100%}
+.download-secondary{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:800;color:var(--ink-2)}
+.download-secondary a{text-decoration:none}
+.download-secondary a:hover{color:var(--accent-text)}
+@media(prefers-reduced-motion:no-preference){.download-card{animation:download-in .45s ease both}@keyframes download-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  try{var t=localStorage.getItem('alh-theme');if(t==='dark'||t==='light')root.dataset.theme=t;}catch(e){}
+})();
+</script>
 </head>
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<a class="skip-link" href="#main">К содержимому</a>
-<header class="nav" id="nav">
-  <div class="container"><div class="nav-in">
-    <a class="brand" href="../"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg><span>MIVIX</span></a>
-    <ul class="nav-links">
-      <li><a class="nav-link" href="../">Главная</a></li>
-      <li><a class="nav-link" href="../tarif/">Подписка</a></li>
-      <li><a class="nav-link" href="./" aria-current="page">Скачать приложение</a></li>
-    </ul>
-    <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false"><svg class="i i-sun"><use href="../icons.svg#i-sun"/></svg><svg class="i i-moon"><use href="../icons.svg#i-moon"/></svg></button>
-    <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><svg class="i i-open"><use href="../icons.svg#i-menu"/></svg></button>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Главное меню"><ul>
-    <li><a class="nav-link" href="../">Главная</a></li>
-    <li><a class="nav-link" href="../tarif/">Подписка</a></li>
-    <li><a class="nav-link" href="./" aria-current="page">Скачать приложение</a></li>
-  </ul></nav></div>
-</header>
-<main id="main" class="container tool-page">
-  <nav class="crumbs" aria-label="Вы здесь"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Скачать приложение</span></nav>
-  <header class="tool-head"><span class="hex hex--leaf"><svg class="i"><use href="../icons.svg#i-bolt"/></svg></span><div><h1>Скачать приложение MIVIX</h1><p>Здесь появится актуальная версия приложения для Android.</p></div></header>
-  <section class="card panel doc">
-    <h2 class="panel-title">Загрузка пока готовится</h2>
-    <p>Мы сначала завершаем оплату и выдачу персональных доменов. Сам файл приложения и проверку доступа подключим отдельным последним этапом, как и запланировано.</p>
-    <p><a class="btn" href="../tarif/">Посмотреть подписку</a></p>
+<main class="download-page">
+  <section class="card download-card" aria-labelledby="downloadTitle">
+    <img class="download-logo" src="../IMG_5798.jpeg" alt="MIVIX">
+    <h1 class="download-title" id="downloadTitle">MIVIX для Android</h1>
+    <div class="download-actions">
+      <a class="btn" href="../app-release.apk" download="MIVIX.apk">Скачать приложение</a>
+    </div>
+    <nav class="download-secondary" aria-label="Навигация">
+      <a href="../">На главную</a>
+      <a href="../tarif/">Подписка</a>
+    </nav>
   </section>
 </main>
-<footer class="footer"><div class="container"><div class="footer-grid">
-  <a class="brand" href="../"><svg class="logo" viewBox="0 0 64 64"><use href="../icons.svg#logo"/></svg><span>MIVIX</span></a>
-  <div class="footer-copy">MIVIX 2026–2027</div>
-</div><nav class="footer-copy footer-links" aria-label="Документы"><a href="../tarif/">Подписка и оплата</a><a href="../oferta/">Публичная оферта</a><a href="../privacy/">Политика конфиденциальности</a></nav></div></footer>
 <script src="../alh.js"></script>
 </body>
 </html>
