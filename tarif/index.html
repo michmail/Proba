@@ -118,27 +118,27 @@
     <span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span>
     <div>
       <h1>Тариф и оплата</h1>
-      <p>Персональный поддомен MIVIX на 30 дней за 300 ₽. Адрес выдаётся после подтверждения оплаты.</p>
+      <p>Персональный токен доступа к приложению MIVIX на 30 дней за 300 ₽. Токен выдаётся после подтверждения оплаты.</p>
     </div>
   </header>
 
 <section class="card panel" aria-label="Статус подключения оплаты">
-    <p class="pay-small"><b>Подключение оплаты:</b> страница и выдача доменов подготовлены, но приём реальных платежей пока выключен. Сначала нужно развернуть платёжный сервер, внести настройки YooKassa и провести тестовую проверку. Сейчас деньги не списываются.</p>
+    <p class="pay-small"><b>Подключение оплаты:</b> страница и выдача токенов подготовлены, но приём реальных платежей пока выключен. Сначала нужно развернуть платёжный сервер, внести настройки YooKassa и провести тестовую проверку. Сейчас деньги не списываются.</p>
   </section>
 
 <section class="card panel" aria-labelledby="planTitle">
-    <h2 class="panel-title" id="planTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span><span class="grow">Тариф «Персональный домен на 30 дней»</span></h2>
+    <h2 class="panel-title" id="planTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg></span><span class="grow">Тариф «Доступ по токену на 30 дней»</span></h2>
     <div class="plan">
       <div>
         <div class="plan-price"><span class="plan-sum">300 ₽</span><span class="plan-per">за 30 календарных дней</span></div>
         <ul class="plan-list">
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Персональный адрес вида имя.vi-mix.ru на 30 календарных дней</li>
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Автоматическая выдача адреса после подтверждения платежа YooKassa</li>
-          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Персональный поддомен закрепляется за вашим заказом на весь оплаченный срок</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Персональный токен доступа к приложению на 30 календарных дней</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Автоматическая выдача токена после подтверждения платежа YooKassa</li>
+          <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Токен привязывается к вашему заказу на весь оплаченный срок</li>
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Без регистрации и личного кабинета на сайте</li>
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Поддержка по email</li>
         </ul>
-        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Оплата оформляется по email, необходимому для чека. Приложение подключим к персональным доменам отдельным последним этапом.</p>
+        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Оплата оформляется по email, необходимому для чека. Приложение подключим к серверной проверке токена отдельным последним этапом.</p>
       </div>
       <form class="pay-form" id="payForm" novalidate>
         <div class="ctl">
@@ -146,46 +146,46 @@
           <input class="input" type="email" id="payEmail" name="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required>
         </div>
         <label class="check"><input type="checkbox" name="agree"> <span>Я прочитал(а) и принимаю <a href="../oferta/">публичную оферту</a> и <a href="../privacy/">политику конфиденциальности</a></span></label>
-        <button class="btn" type="submit" id="payBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>Получить персональный домен — 300 ₽</button>
+        <button class="btn" type="submit" id="payBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>Получить токен доступа — 300 ₽</button>
         <p class="pay-note" id="payNote" role="status" aria-live="polite" hidden></p>
-        <div class="domain-result" id="domainResult" hidden aria-live="polite"></div>
+        <div class="domain-result" id="tokenResult" hidden aria-live="polite"></div>
         <p class="pay-small">Оплата проходит на защищённой странице ЮKassa. Данные карты мы не получаем и не храним.</p>
       </form>
     </div>
   </section>
 
   <section class="card panel doc" aria-labelledby="whatTitle">
-    <h2 class="panel-title" id="whatTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg></span><span class="grow">Как устроены персональные домены</span></h2>
-    <p>После подтверждения оплаты система закрепляет за заказом уникальный адрес вида <b>случайное-имя.vi-mix.ru</b>. На сайте не создаётся аккаунт, пароль или личный кабинет — для платежа нужен только email, чтобы сформировать чек.</p>
+    <h2 class="panel-title" id="whatTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg></span><span class="grow">Как устроены токены доступа</span></h2>
+    <p>После подтверждения оплаты система создаёт уникальный токен доступа. На сайте не создаётся аккаунт, пароль или личный кабинет — для платежа нужен только email, чтобы сформировать чек.</p>
     <ul>
-      <li><b>Обычный домен:</b> действует 30 календарных дней после подтверждения платежа.</li>
+      <li><b>Пользовательский токен:</b> действует 30 календарных дней после подтверждения платежа.</li>
       <li><b>Продление:</b> оформляется новой оплатой; автоматических списаний нет.</li>
-      <li><b>Администраторский домен:</b> отдельный постоянный адрес, он не выдаётся покупателям и не зависит от подписки.</li>
-      <li><b>Приложение:</b> подключение к доменам и проверку доступа добавим отдельным последним этапом.</li>
+      <li><b>Администраторский токен:</b> отдельный секретный токен, постоянный и не выдаётся покупателям.</li>
+      <li><b>Приложение:</b> подключение к серверной проверке токена добавим отдельным последним этапом.</li>
     </ul>
   </section>
 
   <section class="card panel" aria-labelledby="howTitle">
-    <h2 class="panel-title" id="howTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-share"/></svg></span><span class="grow">Как получить домен после оплаты</span></h2>
+    <h2 class="panel-title" id="howTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-share"/></svg></span><span class="grow">Как получить токен после оплаты</span></h2>
     <ol class="steps">
       <li><span>Укажите email для платёжного чека и примите документы.</span></li>
       <li><span>Оплатите на защищённой странице ЮKassa — доступные способы оплаты показаны на ней.</span></li>
-      <li><span>После подтверждения платежа YooKassa сайт автоматически закрепит за заказом уникальный поддомен вида <b>имя.vi-mix.ru</b>.</span></li>
-      <li><span>Адрес будет показан на странице заказа. Подключение его к приложению выполним отдельным этапом.</span></li>
+      <li><span>После подтверждения платежа YooKassa сайт автоматически создаст персональный токен доступа.</span></li>
+      <li><span>Токен будет показан на странице заказа. Подключение его к приложению выполним отдельным этапом.</span></li>
     </ol>
-    <p class="pay-small" style="margin-top:12px">Поддомен закрепляется на 30 дней с момента подтверждения оплаты. Администраторский домен не выдаётся через публичную форму и не зависит от подписок.</p>
+    <p class="pay-small" style="margin-top:12px">Токен действует 30 дней с момента подтверждения оплаты. Администраторский токен не выдаётся через публичную форму и не зависит от подписок.</p>
   </section>
 
   <section class="card panel doc" aria-labelledby="refTitle">
     <h2 class="panel-title" id="refTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-reset"/></svg></span><span class="grow">Возврат денег</span></h2>
-    <p>Если после подтверждения оплаты персональный поддомен не был выдан или не стал доступен по причинам на стороне сервиса, обратитесь в поддержку по email. Порядок отказа от услуги и возврата средств описан в разделе 7 <a href="../oferta/">оферты</a>.</p>
+    <p>Если после подтверждения оплаты токен не был выдан или не стал доступен по причинам на стороне сервиса, обратитесь в поддержку по email. Порядок отказа от услуги и возврата средств описан в разделе 7 <a href="../oferta/">оферты</a>.</p>
   </section>
 
   <section class="card panel" aria-labelledby="faqTitle">
     <h2 class="panel-title" id="faqTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg></span><span class="grow">Частые вопросы</span></h2>
     <details class="faq-item"><summary>Нужна ли регистрация и пароль?</summary><div class="faq-body">Нет. На сайте нет регистрации и входа. Для оформления платежа нужен только email для чека.</div></details>
-    <details class="faq-item"><summary>Что будет через 30 дней?</summary><div class="faq-body">Срок персонального поддомена закончится. Для продления потребуется новая оплата; автоматических списаний нет.</div></details>
-    <details class="faq-item"><summary>Когда появится приложение для скачивания?</summary><div class="faq-body">Ссылку на установочный файл добавим после завершения настройки доменов и подключения приложения к проверке доступа.</div></details>
+    <details class="faq-item"><summary>Что будет через 30 дней?</summary><div class="faq-body">Срок действия токена закончится. Для продления потребуется новая оплата; автоматических списаний нет.</div></details>
+    <details class="faq-item"><summary>Когда появится приложение для скачивания?</summary><div class="faq-body">Ссылку на установочный файл добавим после подключения приложения к серверной проверке токена.</div></details>
     <details class="faq-item"><summary>Это официальный продукт игры?</summary><div class="faq-body">Нет. Это независимый помощник для игроков, он не связан с разработчиками Ant Legion. Правила игры и последствия их нарушения — на стороне игрока, подробности в <a href="../oferta/">оферте</a>.</div></details>
     <details class="faq-item"><summary>Кому писать, если что-то не работает?</summary><div class="faq-body">На email из раздела <a href="../contacts/">«Контакты и реквизиты»</a>. Укажите email, с которым оплачивали, и опишите проблему.</div></details>
   </section>
