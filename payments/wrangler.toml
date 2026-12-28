@@ -1,0 +1,9 @@
+name = "mivix-payments"
+main = "worker.js"
+compatibility_date = "2026-12-28"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mivix-payments"
+database_id = "PASTE_D1_DATABASE_ID_HERE"
