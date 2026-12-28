@@ -13,6 +13,21 @@
 
 Админский адрес резервируется отдельно в DNS/серверной конфигурации и никогда не создаётся этим публичным API.
 
+## Развёртывание
+
+В каталоге `payments/` находится `wrangler.toml`. После создания D1 подставьте его ID в `database_id`, затем выполните:
+
+```bash
+cd payments
+npx wrangler d1 create mivix-payments
+npx wrangler d1 execute mivix-payments --remote --file=./schema.sql
+npx wrangler secret put YOOKASSA_SHOP_ID
+npx wrangler secret put YOOKASSA_SECRET_KEY
+npx wrangler deploy
+```
+
+Переменные Worker задаются в настройках Cloudflare: `PUBLIC_SITE_URL`, `ALLOW_ORIGIN`, `RECEIPT_VAT_CODE`, при необходимости `RECEIPT_TAX_SYSTEM_CODE`.
+
 ## До включения приёма платежей
 
 Платёжный кабинет и договор с YooKassa должны быть оформлены совершеннолетним владельцем/уполномоченным представителем. Не публикуйте секретный ключ в GitHub, HTML или JavaScript.
