@@ -5,25 +5,28 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   function normalize(r) {
-    if (!Array.isArray(r) || !r.length) return [100, 0, 0, 0, 0];
+    if (!Array.isArray(r) || r.length !== 5) throw new RangeError('Таблица шансов должна содержать ровно пять качеств');
     var s = 0;
     r = r.map(function (x) {
       x = Number(x);
       return Number.isFinite(x) && x > 0 ? x : 0;
     });
     for (var i = 0; i < r.length; i++) s += r[i];
-    return s > 0 ? r.map(function (x) { return x / s * 100; }) : [100, 0, 0, 0, 0];
+    return s > 0 ? r.map(function (x) { return x / s * 100; }) : [0, 0, 0, 0, 0];
   }
 
   function roll(rates, rnd) {
-    var r = normalize(rates), x = rnd() * 100, acc = 0, i;
+    var r = normalize(rates), x, acc = 0, i;
+    if (!r.some(function (value) { return value > 0; })) throw new RangeError('Сумма шансов должна быть больше нуля');
+    rnd = typeof rnd === 'function' ? rnd : Math.random;
+    x = rnd() * 100;
     for (i = 0; i < r.length; i++) { acc += r[i]; if (x < acc) return i; }
     return r.length - 1;
   }
   // Одна попытка. st = {progress}. Возвращает {q, pity}. Прогресс мифического копится на каждой попытке.
   function pull(st, typeId, data, rnd) {
     var t = data.types.filter(function (x) { return x.id === typeId; })[0];
-    if (!t || !Array.isArray(data.rates[typeId])) throw new RangeError('Неизвестный тип янтаря или таблица шансов');
+    if (!t || !data.rates || !Array.isArray(data.rates[typeId]) || data.rates[typeId].length !== 5) throw new RangeError('Неизвестный тип янтаря или некорректная таблица шансов');
     rnd = typeof rnd === 'function' ? rnd : Math.random;
     var current = Number(st.progress);
     current = Number.isFinite(current) ? Math.max(0, Math.min(100, current)) : 0;
@@ -43,7 +46,7 @@
   }
   function expectedAttempts(progress, typeId, goalQ, data) {
     var t = data.types.filter(function (x) { return x.id === typeId; })[0];
-    if (!t || !Array.isArray(data.rates[typeId])) return Infinity;
+    if (!t || !data.rates || !Array.isArray(data.rates[typeId]) || data.rates[typeId].length !== 5) return Infinity;
     goalQ = Math.max(0, Math.min(4, Math.floor(Number(goalQ))));
     if (!Number.isFinite(goalQ)) return Infinity;
     var rates = normalize(data.rates[typeId]), success = 0;
