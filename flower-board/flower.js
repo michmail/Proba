@@ -287,51 +287,15 @@
 
     // ============ ПОИСК (перебор) ============
     function buildBoardFromCounts() {
-        const total = Object.values(state.flowerCounts).reduce((a,b)=>a+b,0);
+        const total = Object.values(state.flowerCounts).reduce((a, b) => a + b, 0);
         if (total <= 0) return;
-        // Простой жадный перебор: идём по комбинациям приоритета
-        const board = Array(TOTAL_CELLS).fill(null);
-        const remaining = { ...state.flowerCounts };
-        const used = new Set();
-        const placements = [];
-        for (const combo of combinations) {
-            const len = combo.colors.length;
-            if (combo.type === 'horizontal') {
-                for (let r=0;r<ROWS;r++) for (let sc=0;sc+len<=COLS;sc++) {
-                    const pattern = []; for (let i=0;i<len;i++) pattern.push(r*COLS+sc+i);
-                    placements.push({ combo, pattern });
-                }
-            } else {
-                for (let c=0;c<COLS;c++) for (let sr=0;sr+len<=ROWS;sr++) {
-                    const pattern = []; for (let i=0;i<len;i++) pattern.push((sr+i)*COLS+c);
-                    placements.push({ combo, pattern });
-                }
-            }
-        }
-        // Сортируем по приоритету: rare > 4 цвета > 3 цвета
-        placements.sort((a,b) => {
-            const score = (p) => (p.combo.rarity === 'rare' ? 1000 : 0) + p.combo.colors.length * 100 + (state.selectedSoldierTypes.includes(p.combo.unit) ? 500 : 0);
-            return score(b) - score(a);
-        });
-        for (const p of placements) {
-            if (used.has(p.combo.id)) continue;
-            const need = {};
-            let ok = true, newCells = 0;
-            for (let i=0;i<p.pattern.length;i++) {
-                const cell = p.pattern[i], color = p.combo.colors[i];
-                if (board[cell] === null) { need[color] = (need[color]||0)+1; newCells++; }
-                else if (board[cell] !== color) { ok = false; break; }
-            }
-            if (!ok) continue;
-            for (const c in need) if ((remaining[c]||0) < need[c]) { ok = false; break; }
-            if (!ok) continue;
-            for (let i=0;i<p.pattern.length;i++) {
-                const cell = p.pattern[i];
-                if (board[cell] === null) { board[cell] = p.combo.colors[i]; remaining[p.combo.colors[i]]--; }
-            }
-            used.add(p.combo.id);
-        }
-        state.board = board;
+        const result = window.FlowerCore.buildBoardFromCounts(
+            state.flowerCounts,
+            combinations,
+            state.selectedSoldierTypes,
+            { rows: ROWS, cols: COLS, beamWidth: 320 }
+        );
+        state.board = result.board;
         recalc();
         renderBoard();
     }
