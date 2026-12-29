@@ -80,6 +80,8 @@ const Flower = require('../flower-board/flower-core.js');
   const longPity = { types: [{ id: 'x', pity: 0.0001 }], rates: { x: [100, 0, 0, 0, 0] } };
   assert.equal(Amber.expectedAttempts(0, 'x', 4, longPity), 1000000, 'long fractional pity cycles must be calculated exactly');
   assert.throws(() => Amber.pull({ progress: 0 }, 'missing', longPity, () => 0.5), RangeError);
+  assert.throws(() => Amber.roll([0, 0, 0, 0, 0], () => 0.5), RangeError, 'zero-sum probability tables must not silently return a quality');
+  assert.equal(Amber.expectedAttempts(0, 'x', 4, { types: [{ id: 'x', pity: 0 }], rates: { x: [] } }), Infinity, 'malformed probability tables must not produce a fake estimate');
 
 })();
 
