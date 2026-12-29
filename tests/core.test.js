@@ -27,7 +27,8 @@ const Flower = require('../flower-board/flower-core.js');
   // Deterministic generated states: every returned plan must replay legally.
   for (let seed = 1; seed <= 4; seed++) {
     let generated = [['a', 'a', 'b', 'b'], ['b', 'b', 'a', 'a'], [], []];
-    const rnd = Sort.rng(seed);
+    let randomState = seed >>> 0;
+    const rnd = () => { randomState = (randomState * 1664525 + 1013904223) >>> 0; return randomState / 4294967296; };
     for (let step = 0; step < 3; step++) {
       const legal = Sort.legalMoves(generated, 4);
       if (!legal.length) break;
