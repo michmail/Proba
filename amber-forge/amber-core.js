@@ -5,10 +5,16 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   function normalize(r) {
-    var s = 0, i; r = r.map(function (x) { x = +x; return x > 0 ? x : 0; });
-    for (i = 0; i < r.length; i++) s += r[i];
-    return s ? r.map(function (x) { return x / s * 100; }) : [100, 0, 0, 0, 0];
+    if (!Array.isArray(r) || !r.length) return [100, 0, 0, 0, 0];
+    var s = 0;
+    r = r.map(function (x) {
+      x = Number(x);
+      return Number.isFinite(x) && x > 0 ? x : 0;
+    });
+    for (var i = 0; i < r.length; i++) s += r[i];
+    return s > 0 ? r.map(function (x) { return x / s * 100; }) : [100, 0, 0, 0, 0];
   }
+
   function roll(rates, rnd) {
     var r = normalize(rates), x = rnd() * 100, acc = 0, i;
     for (i = 0; i < r.length; i++) { acc += r[i]; if (x < acc) return i; }
@@ -16,11 +22,18 @@
   }
   // Одна попытка. st = {progress}. Возвращает {q, pity}. Прогресс мифического копится на каждой попытке.
   function pull(st, typeId, data, rnd) {
-    var t = data.types.filter(function (x) { return x.id === typeId; })[0], q, pity = false;
-    st.progress = Math.min(100, (st.progress || 0) + (t ? t.pity : 0));
-    if (st.progress >= 100) { q = 4; pity = true; st.progress = 0; }
-    else { q = roll(data.rates[typeId], rnd); if (q === 4) st.progress = 0; }
-    return { q: q, pity: pity };
+    var t = data.types.filter(function (x) { return x.id === typeId; })[0];
+    if (!t || !Array.isArray(data.rates[typeId])) throw new RangeError('Неизвестный тип янтаря или таблица шансов');
+    rnd = typeof rnd === 'function' ? rnd : Math.random;
+    var current = Number(st.progress);
+    current = Number.isFinite(current) ? Math.max(0, Math.min(100, current)) : 0;
+    var pity = Number(t.pity);
+    pity = Number.isFinite(pity) ? Math.max(0, pity) : 0;
+    st.progress = Math.min(100, current + pity);
+    if (st.progress >= 100) { st.progress = 0; return { q: 4, pity: true }; }
+    var q = roll(data.rates[typeId], rnd);
+    if (q === 4) st.progress = 0;
+    return { q: q, pity: false };
   }
   // Сколько попыток до качества ≥ goalQ
   function attemptsToGoal(progress, typeId, goalQ, data, rnd, max) {
@@ -30,22 +43,23 @@
   }
   function expectedAttempts(progress, typeId, goalQ, data) {
     var t = data.types.filter(function (x) { return x.id === typeId; })[0];
-    if (!t || !data.rates[typeId]) return Infinity;
+    if (!t || !Array.isArray(data.rates[typeId])) return Infinity;
     goalQ = Math.max(0, Math.min(4, Math.floor(Number(goalQ))));
+    if (!Number.isFinite(goalQ)) return Infinity;
     var rates = normalize(data.rates[typeId]), success = 0;
     for (var q = goalQ; q < rates.length; q++) success += rates[q] / 100;
-    var pity = Math.max(0, Number(t.pity) || 0);
-    var p = Math.max(0, Math.min(100, Number(progress) || 0));
-    var survival = 1, expected = 0;
-    for (var i = 0; i < 10000 && survival > 1e-14; i++) {
-      expected += survival;
-      var advanced = p + pity;
-      if (advanced >= 100) return expected;
-      survival *= 1 - success;
-      p = advanced;
-      if (pity === 0 && success === 0) return Infinity;
-    }
-    return survival <= 1e-14 ? expected : Infinity;
+    success = Math.max(0, Math.min(1, success));
+    var pity = Number(t.pity);
+    pity = Number.isFinite(pity) ? Math.max(0, pity) : 0;
+    var p = Number(progress);
+    p = Number.isFinite(p) ? Math.max(0, Math.min(100, p)) : 0;
+    if (success >= 1) return 1;
+    var guaranteedAt = pity > 0 ? Math.max(1, Math.ceil((100 - p) / pity - 1e-12)) : Infinity;
+    if (!Number.isFinite(guaranteedAt)) return success > 0 ? 1 / success : Infinity;
+    if (success <= 0) return guaranteedAt;
+    // E[min(geometric(success), guaranteedAt)] = sum of survival
+    // probabilities; closed form avoids a 10,000-iteration truncation.
+    return -Math.expm1(guaranteedAt * Math.log1p(-success)) / success;
   }
   function estimate(progress, typeId, goalQ, data, rnd, runs) {
     runs = runs || 1000;
