@@ -5,6 +5,7 @@
   'use strict';
   function buildBoardFromCounts(counts, combinations, selectedUnits, options) {
     options = options || {};
+    selectedUnits = selectedUnits || [];
     var rows = options.rows || 5, cols = options.cols || 7, total = rows * cols;
     var width = Math.max(40, Math.min(800, Number(options.beamWidth) || 320));
     var colors = Object.keys(counts || {}).sort();
@@ -32,11 +33,17 @@
     function score(s) { return s.power * 1000 + s.selected * 500 + s.rare * 100 + s.count * 10; }
     for (var ci = 0; ci < combinations.length; ci++) {
       var next = [], seen = {};
+      function add(entry) {
+        var key = entry.board.map(function (v) { return v || '-'; }).join(',') + '|' + colors.map(function (c) { return entry.remaining[c] || 0; }).join(',');
+        var old = seen[key];
+        if (old !== undefined) {
+          if (next[old].value < entry.value) next[old] = entry;
+        } else { seen[key] = next.length; next.push(entry); }
+      }
       states.forEach(function (state) {
         var skip = { board: state.board, remaining: state.remaining, chosen: state.chosen, power: state.power, selected: state.selected, rare: state.rare, count: state.count };
         skip.value = score(skip);
-        var sk = state.board.map(function (v) { return v || '-'; }).join(',') + '|' + colors.map(function (c) { return state.remaining[c] || 0; }).join(',');
-        seen[sk] = next.length; next.push(skip);
+        add(skip);
         candidates[ci].forEach(function (p) {
           var need = {}, valid = true;
           for (var k = 0; k < p.cells.length; k++) {
@@ -61,11 +68,7 @@
             count: state.count + 1
           };
           entry.value = score(entry);
-          var key = board.map(function (v) { return v || '-'; }).join(',') + '|' + colors.map(function (c) { return remaining[c] || 0; }).join(',');
-          var old = seen[key];
-          if (old !== undefined) {
-            if (next[old].value < entry.value) next[old] = entry;
-          } else { seen[key] = next.length; next.push(entry); }
+          add(entry);
         });
       });
       next.sort(function (a, b) { return b.value - a.value; });
