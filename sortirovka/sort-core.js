@@ -81,11 +81,11 @@
   }
 
   // ---------- цель ----------
-  function isSolvedP(p) {
+  function isSolvedP(p, cap) {
     var seen = {};
     for (var i = 0; i < p.length; i++) {
       var f = p[i]; if (!f.length) continue;
-      if (!uniform(f) || f.charAt(0) === UNKNOWN) return false;
+      if (f.length !== cap || !uniform(f) || f.charAt(0) === UNKNOWN) return false;
       if (seen[f.charAt(0)]) return false;
       seen[f.charAt(0)] = 1;
     }
@@ -95,7 +95,7 @@
     for (var i = 0; i < p.length; i++) { var f = p[i]; if (f.length && f.charAt(f.length - 1) === UNKNOWN) return true; }
     return false;
   }
-  function isSolved(state) { return isSolvedP(pack(state)); }
+  function isSolved(state, cap) { return isSolvedP(pack(state), cap); }
 
   // Admissible lower bound for A*: one pour removes at most one colour boundary
   // and at most one separated fragment of a colour.
@@ -118,6 +118,8 @@
   // ---------- проверка поля ----------
   function analyze(state, cap) {
     var counts = {}, unknown = 0, total = 0, i, errors = [], solvedFlasks = 0, empty = 0;
+    if (!Array.isArray(state)) return { flasks: 0, empty: 0, unknown: 0, total: 0, counts: {}, solved: 0, moves: 0, predicted: [], missingSum: 0, newColors: 0, extra: 0, errors: ['Поле должно быть массивом колб'] };
+    if (!Number.isInteger(cap) || cap < 1) return { flasks: state.length, empty: 0, unknown: 0, total: 0, counts: {}, solved: 0, moves: 0, predicted: [], missingSum: 0, newColors: 0, extra: 0, errors: ['Некорректная вместимость колбы'] };
     state.forEach(function (f, idx) {
       if (!f.length) empty++;
       if (f.length > cap) errors.push('В колбе ' + (idx + 1) + ' больше ' + cap + ' клеток');
@@ -130,7 +132,9 @@
       if (n > cap) errors.push(c.name + ': ' + n + ' клеток, а колба вмещает ' + cap);
       if (n > 0 && n < cap) { predicted.push({ k: c.k, have: n, missing: cap - n }); missingSum += cap - n; }
     });
-    var extra = unknown - missingSum;       // неизвестных клеток сверх «досыпки» уже видимых цветов
+    var extra = unknown - missingSum;
+    var validation = validateState(state, cap);
+    if (validation && errors.indexOf(validation) < 0) errors.push(validation);
     return {
       flasks: state.length, empty: empty, unknown: unknown, total: total, counts: counts, solved: solvedFlasks,
       moves: movesList(state, cap).length, predicted: predicted, missingSum: missingSum,
@@ -167,10 +171,26 @@
     var allowed = {};
     COLORS.forEach(function (color) { allowed[color.k] = true; });
     allowed[UNKNOWN] = true;
+    var counts = {}, unknown = 0;
     for (var i = 0; i < state.length; i++) {
       if (!Array.isArray(state[i])) return 'Колба ' + (i + 1) + ' имеет неверный формат';
       if (state[i].length > cap) return 'Колба ' + (i + 1) + ' переполнена';
-      for (var j = 0; j < state[i].length; j++) if (!allowed[state[i][j]]) return 'Неизвестный цвет в колбе ' + (i + 1);
+      for (var j = 0; j < state[i].length; j++) {
+        var color = state[i][j];
+        if (!allowed[color]) return 'Неизвестный цвет в колбе ' + (i + 1);
+        if (color === UNKNOWN) unknown++;
+        else counts[color] = (counts[color] || 0) + 1;
+      }
+    }
+    var missing = 0;
+    for (var colorKey in counts) {
+      if (counts[colorKey] > cap) return 'Цвет ' + colorKey + ' встречается чаще вместимости колбы';
+      if (counts[colorKey] < cap) missing += cap - counts[colorKey];
+    }
+    if (missing > unknown) return 'Не хватает скрытых клеток, чтобы собрать все цвета';
+    if ((unknown - missing) % cap !== 0) return 'Количество скрытых клеток не соответствует полным наборам цветов';
+    if (!unknown) {
+      for (var known in counts) if (counts[known] !== cap) return 'Цвет ' + known + ' должен занимать ровно ' + cap + ' клеток';
     }
     return '';
   }
@@ -182,7 +202,7 @@
     var maxNodes = Math.max(1000, Math.min(2000000, Number(opt.maxNodes) || 200000));
     var self = { status: error ? 'invalid' : 'running', result: null, expanded: 0, error: error };
     if (error) return self;
-    var start = pack(state), goal = reveal ? hasRevealP : isSolvedP;
+    var start = pack(state), goal = reveal ? hasRevealP : function (p) { return isSolvedP(p, cap); };
     var nodes = [{ s: start, g: 0, p: -1, m: null }], seen = {}, heap = new Heap(), expanded = 0;
     seen[key(start)] = 0;
     heap.push((reveal ? 0 : heur(start)) * w, 0);
@@ -223,7 +243,7 @@
     var error = validateState(state, cap);
     if (error) return { ok: false, moves: [], status: 'invalid', nodes: 0, error: error };
     var p = pack(state);
-    if (opt.reveal ? hasRevealP(p) : isSolvedP(p)) return { ok: true, moves: [], status: 'found', nodes: 0 };
+    if (opt.reveal ? hasRevealP(p) : isSolvedP(p, cap)) return { ok: true, moves: [], status: 'found', nodes: 0 };
     var s = createSearch(state, cap, opt), st;
     while ((st = s.run(20000)) === 'running') { /* synchronous test helper */ }
     return { ok: st === 'found', moves: st === 'found' ? s.result.moves : [], status: st, nodes: s.expanded, error: s.error || '' };
@@ -245,7 +265,7 @@
       if (d.length + m[2] > cap) return false;
       p = applyP(p, m);
     }
-    return reveal ? hasRevealP(p) : isSolvedP(p);
+    return reveal ? hasRevealP(p) : isSolvedP(p, cap);
   }
 
   // ---------- случайные поля ----------
