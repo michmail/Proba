@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Скачать MIVIX для Android</title>
-<meta name="description" content="Скачать последнюю сборку приложения MIVIX для Android.">
+<title>Приложение MIVIX</title>
+<meta name="description" content="Скачать приложение MIVIX для Android.">
 <meta name="theme-color" content="#f7f2e9">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/jpeg" href="../IMG_5798.jpeg">
@@ -17,13 +17,9 @@
 .download-title{font-size:clamp(1.7rem,6vw,2.25rem);letter-spacing:-.04em}
 .download-actions{width:100%;display:grid;gap:14px}
 .download-actions .btn{width:100%}
-.download-version{display:grid;gap:5px;color:var(--ink-2);font-weight:800}
-.download-version strong{color:var(--ink);font-size:1.12rem}
-.download-description{font-size:.92rem;font-weight:600;line-height:1.5;color:var(--ink-2)}
 .download-secondary{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:800;color:var(--ink-2)}
 .download-secondary a{text-decoration:none}
 .download-secondary a:hover{color:var(--accent-text)}
-.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.download-card{animation:download-in .45s ease both}@keyframes download-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
 <script>
@@ -39,13 +35,8 @@
   <section class="card download-card" aria-labelledby="downloadTitle">
     <img class="download-logo" src="../IMG_5798.jpeg" alt="MIVIX">
     <h1 class="download-title" id="downloadTitle">MIVIX для Android</h1>
-    <div class="download-version" aria-live="polite">
-      <strong id="appVersion">Проверяем последнюю версию…</strong>
-      <span id="versionCode"></span>
-    </div>
-    <p class="download-description" id="releaseDescription">Получаем данные последней успешной сборки.</p>
     <div class="download-actions">
-      <a class="btn" id="downloadButton" href="#" aria-disabled="true">Загрузка версии…</a>
+      <a class="btn" href="../app-release.apk" download="MIVIX.apk">Скачать приложение</a>
     </div>
     <nav class="download-secondary" aria-label="Навигация">
       <a href="../">На главную</a>
@@ -53,48 +44,6 @@
     </nav>
   </section>
 </main>
-<script>
-(function(){
-  'use strict';
-  var updateBase='https://vi-mix.ru/updates/mivix/';
-  var versionNode=document.getElementById('appVersion');
-  var codeNode=document.getElementById('versionCode');
-  var descriptionNode=document.getElementById('releaseDescription');
-  var button=document.getElementById('downloadButton');
-
-  function showUnavailable(){
-    versionNode.textContent='Версия пока недоступна';
-    codeNode.textContent='';
-    descriptionNode.textContent='Не удалось получить информацию о последней сборке. Попробуйте обновить страницу позже.';
-    button.textContent='Сборка временно недоступна';
-    button.setAttribute('aria-disabled','true');
-    button.removeAttribute('href');
-  }
-
-  fetch(updateBase+'latest.json?site-check='+Date.now(),{
-    cache:'no-store',
-    headers:{'Cache-Control':'no-cache'}
-  }).then(function(response){
-    if(!response.ok) throw new Error('HTTP '+response.status);
-    return response.json();
-  }).then(function(data){
-    var versionName=String(data.versionName||'').trim();
-    var versionCode=Number(data.versionCode);
-    var apkName=String(data.apk||'').trim();
-    if(!versionName || !Number.isSafeInteger(versionCode) || versionCode<1 ||
-       !/^[A-Za-z0-9._-]+\.apk$/.test(apkName)){
-      throw new Error('Некорректные данные сборки');
-    }
-    versionNode.textContent='Последняя версия: '+versionName;
-    codeNode.textContent='Сборка №'+versionCode;
-    descriptionNode.textContent=String(data.description||'Последняя успешно опубликованная сборка MIVIX.');
-    button.href=updateBase+encodeURIComponent(apkName);
-    button.setAttribute('download',apkName);
-    button.removeAttribute('aria-disabled');
-    button.textContent='Скачать MIVIX '+versionName;
-  }).catch(showUnavailable);
-})();
-</script>
 <script src="../alh.js"></script>
 </body>
 </html>
