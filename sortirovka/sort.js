@@ -159,8 +159,8 @@
     say(reveal ? 'Ищу ходы до раскрытия скрытого цвета…' : 'Ищу решение…');
     (function loop() {
       var sr = S.search; if (!sr) return;
-      var st = sr.run(8000);
-      if (st === 'running') { say((reveal ? 'Ищу ходы до раскрытия… ' : 'Ищу решение… ') + sr.expanded + ' позиций'); setTimeout(loop, 0); return; }
+      var st = sr.run(350);
+      if (st === 'running') { say((reveal ? 'Ищу ходы до раскрытия… ' : 'Ищу решение… ') + sr.expanded + ' позиций'); (window.requestAnimationFrame || function (fn) { setTimeout(fn, 0); })(loop); return; }
       cancelSearch();
       if (st === 'found') {
         var mv = sr.result.moves;
