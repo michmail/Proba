@@ -49,7 +49,9 @@
     if (!t || !data.rates || !Array.isArray(data.rates[typeId]) || data.rates[typeId].length !== 5) return Infinity;
     goalQ = Math.max(0, Math.min(4, Math.floor(Number(goalQ))));
     if (!Number.isFinite(goalQ)) return Infinity;
-    var rates = normalize(data.rates[typeId]), success = 0;
+    var rates;
+    try { rates = normalize(data.rates[typeId]); } catch (e) { return Infinity; }
+    var success = 0;
     for (var q = goalQ; q < rates.length; q++) success += rates[q] / 100;
     success = Math.max(0, Math.min(1, success));
     var pity = Number(t.pity);
