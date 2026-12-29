@@ -151,7 +151,7 @@
     var a = C.analyze(S.flasks, S.cap);
     if (a.errors.length) { say('Исправьте ошибки: ' + a.errors[0]); return; }
     if (!a.total) { say('Поле пустое — добавьте цвета.'); return; }
-    if (C.isSolved(S.flasks) && !a.unknown) { say('Колбы уже отсортированы — ходов не нужно.'); return; }
+    if (C.isSolved(S.flasks, S.cap) && !a.unknown) { say('Колбы уже отсортированы — ходов не нужно.'); return; }
     var reveal = a.unknown > 0;
     S.search = C.createSearch(S.flasks, S.cap, { reveal: reveal, maxNodes: S.limit }); S.searching = true;
     var start = C.clone(S.flasks);
