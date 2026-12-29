@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const Sort = require('../sortirovka/sort-core.js');
 const Hex = require('../hex/hex-core.js');
 const Amber = require('../amber-forge/amber-core.js');
+const Scorpion = require('../buff-calculator/scorpion-core.js');
 
 (function sortSolver() {
   const state = [['a', 'b'], ['b'], []];
@@ -29,6 +30,21 @@ const Amber = require('../amber-forge/amber-core.js');
   const state = { progress: 0 };
   const pulled = Amber.pull(state, 'x', data, () => 0.5);
   assert.deepEqual(pulled, { q: 4, pity: true });
+})();
+
+(function scorpionPlanning() {
+  const conversion = { 1: 1, 2: 3, 3: 9, 4: 27, 5: 81, 6: 243, 7: 729, 8: 2187, 9: 6561 };
+  const short = Scorpion.plan(1, 2, { 1: 2 }, conversion);
+  assert.equal(short.totalRequired, 3, 'one scorpion level requires three current-level components');
+  assert.equal(short.missing, 1, 'short inventory must report exact missing green equivalent');
+  assert.equal(short.usedGreen, 2);
+  const exact = Scorpion.plan(1, 3, { 1: 3, 2: 3 }, conversion);
+  assert.equal(exact.totalRequired, 12, 'multi-level cost must add each upgrade step');
+  assert.equal(exact.enough, true);
+  assert.equal(exact.usedGreen, 12);
+  assert.deepEqual(exact.usedComponents, { 2: 3, 1: 3 });
+  const cannotDowngrade = Scorpion.plan(1, 2, { 2: 50 }, conversion);
+  assert.equal(cannotDowngrade.totalAvailable, 0, 'components above target range must not be counted');
 })();
 
 console.log('MIVIX core smoke tests: OK');
