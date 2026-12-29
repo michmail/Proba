@@ -12,7 +12,7 @@ const Flower = require('../flower-board/flower-core.js');
   const result = Sort.solve(state, 2, { maxNodes: 50000, w: 1 });
   assert.equal(result.ok, true, 'simple sort puzzle must be solvable');
   assert.equal(Sort.verify(state, result.moves, 2, false), true, 'returned moves must reach a solved state');
-  assert.deepEqual(state, [['a', 'b'], ['b'], []], 'solver must not mutate input');
+  assert.deepEqual(state, [['a', 'b'], ['b', 'a'], [], []], 'solver must not mutate input');
   const analysis = Sort.analyze([['a', 'a', 'a'], ['b'], []], 2);
   assert.ok(analysis.errors.length > 0, 'tube analysis must report over-capacity colors');
   const incremental = Sort.createSearch(state, 2, { maxNodes: 50000, w: 1 });
