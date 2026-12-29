@@ -22,6 +22,25 @@ const Flower = require('../flower-board/flower-core.js');
   assert.equal(Sort.verify(state, incremental.result.moves, 2, false), true);
 })();
 
+  const invalid = Sort.solve([['a', 'z'], []], 4);
+  assert.equal(invalid.status, 'invalid', 'invalid colour input must be rejected before search');
+  assert.equal(Sort.verify(state, [[99, 0, 1]], 2, false), false, 'route verifier must reject out-of-range tube indexes');
+
+  // Deterministic generated states: every returned plan must replay legally.
+  for (let seed = 1; seed <= 4; seed++) {
+    let generated = [['a', 'a', 'b', 'b'], ['b', 'b', 'a', 'a'], [], []];
+    const rnd = Sort.rng(seed);
+    for (let step = 0; step < 3; step++) {
+      const legal = Sort.legalMoves(generated, 4);
+      if (!legal.length) break;
+      generated = Sort.applyMove(generated, legal[Math.floor(rnd() * legal.length)]);
+    }
+    const solved = Sort.solve(generated, 4, { maxNodes: 100000 });
+    assert.equal(solved.ok, true, 'A* must solve deterministic reachable tube state #' + seed);
+    assert.equal(Sort.verify(generated, solved.moves, 4, false), true, 'generated solution must pass independent replay #' + seed);
+  }
+})();
+ 
 (function hexResolution() {
   const board = Hex.makeBoard(1);
   board.cells[0].stack = [2];
