@@ -1,3 +1,5 @@
+import './tetramino-core.js';
+const TetraCore = globalThis.TetraminoCore;
 // tetramino.js — 61 фигура (1 + 4 + 10 + 21 + 25), без «дырявых»,
 // диагонали и зеркала включены, рисование своих, автоочистка линий, алгоритм без ИИ.
 
@@ -345,14 +347,21 @@ async function runAutoPlace() {
 
   while (running && deck.some(Boolean)) {
     if (paused) { await sleep(100); continue; }
-    let idx = deck.findIndex(Boolean);
-    const shape = SHAPES[deck[idx]];
-    const mv = findBestPlacement(shape);
-    if (!mv) { deck[idx] = null; renderDeck(); continue; }
 
+    const activePieces = deck.map(key => key && SHAPES[key] ? SHAPES[key] : null);
+    const plan = TetraCore.plan(board, activePieces, { beamWidth: 180 });
+    if (!plan.moves.length) {
+      deck = [null, null, null];
+      renderDeck();
+      break;
+    }
+
+    // Планировщик рассматривает все порядки фигур и несколько ходов вперёд.
+    const mv = plan.moves[0];
+    const idx = mv.pieceIndex;
     history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
 
-    place(mv.v, mv.r, mv.c, 1);
+    place(mv.shape, mv.r, mv.c, 1);
     score += clearCompletedLines();
     deck[idx] = null;
     moves++;
