@@ -6,7 +6,6 @@
   var button = document.getElementById('payBtn');
   var note = document.getElementById('payNote');
   var result = document.getElementById('tokenResult');
-  var email = document.getElementById('payEmail');
   var agree = form.querySelector('input[name="agree"]');
   function message(text, isError) {
     note.hidden = !text;
@@ -129,7 +128,6 @@
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     message('', false);
-    if (!email.value || !email.checkValidity()) { email.reportValidity(); return; }
     if (!agree.checked) { message('Подтвердите согласие с офертой и политикой конфиденциальности.', true); return; }
     if (!cfg.payUrl || !/^https:\/\//.test(cfg.payUrl)) { message('Приём платежей пока не включён. Сначала необходимо завершить настройку YooKassa.', true); return; }
     button.disabled = true;
@@ -138,7 +136,7 @@
       var response = await fetch(cfg.payUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.value.trim(), plan: '30d', agree: true })
+        body: JSON.stringify({ plan: '30d', agree: true })
       });
       var data = await response.json();
       if (!response.ok || !data.confirmationUrl || !data.orderId) throw new Error(data.error || 'Не удалось создать платёж.');
