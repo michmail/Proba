@@ -48,7 +48,7 @@ const Scorpion = require('../buff-calculator/scorpion-core.js');
   assert.equal(spare.usedGreen, 3);
   const bestFit = Scorpion.plan(1, 4, { 3: 5, 2: 13 }, conversion);
   assert.equal(bestFit.usedGreen, 39, 'planner must prefer an exact combination over a wasteful high-tier selection');
-  assert.deepEqual(bestFit.usedComponents, { 3: 3, 2: 4 });
+  assert.deepEqual(bestFit.usedComponents, { 3: 4, 2: 1 }, 'planner must minimize the number of components when green-equivalent totals match');
   const cannotDowngrade = Scorpion.plan(1, 2, { 2: 50 }, conversion);
   assert.equal(cannotDowngrade.totalAvailable, 0, 'components above target range must not be counted');
 })();
