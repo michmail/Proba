@@ -6,6 +6,7 @@ const Amber = require('../amber-forge/amber-core.js');
 const Scorpion = require('../buff-calculator/scorpion-core.js');
 const Tetra = require('../tetramino/tetramino-core.js');
 const Flower = require('../flower-board/flower-core.js');
+const Adv = require('../adventures/adventures-core.js');
 
 (function sortSolver() {
   const state = [['a', 'b'], ['b', 'a'], [], []];
@@ -128,6 +129,27 @@ const Flower = require('../flower-board/flower-core.js');
   assert.deepEqual(simulated, result.board, 'reported final board must match replayed moves');
   assert.throws(() => Tetra.plan(board, [[[0, 0], [0, 0]]]), TypeError, 'duplicate cells in a piece must be rejected');
   assert.throws(() => Tetra.plan(board, [[['x', 0]]]), TypeError, 'non-integer piece coordinates must be rejected');
+})();
+
+(function adventureSelection() {
+  const data = {
+    ants: [
+      { id: 1, name: 'A', troop: 'Боец', rank: 3 },
+      { id: 2, name: 'B', troop: 'Стрелок', rank: 3 },
+      { id: 3, name: 'C', troop: 'Разведчик', rank: 0 },
+      { id: 4, name: 'D', troop: 'Боец', rank: 1 }
+    ],
+    troops: ['Боец', 'Стрелок', 'Разведчик', 'Мирный'],
+    rankNames: ['Мифический', 'Эпический', 'Фиолетовый', 'Синий'],
+    counters: { 'Боец': {}, 'Стрелок': {}, 'Разведчик': {}, 'Мирный': {} },
+    synergies: [{ id: 1, name: 'Связка', need: [1, 2], minStars: 2, bonus: 100, desc: 'Тест' }]
+  };
+  const owned = { 1: { stars: 2 }, 2: { stars: 2 }, 3: { stars: 2 }, 4: { stars: 2 } };
+  const plan = Adv.plan(owned, [], false, data, 2);
+  assert.equal(plan.squad.length, 2);
+  assert.deepEqual(plan.squad.map(x => x.ant.id).sort(), [1, 2], 'selection must account for complete synergy value, not just individual rank');
+  assert.equal(plan.active.length, 1);
+  assert.equal(new Set(plan.squad.map(x => x.ant.id)).size, plan.squad.length, 'an ant cannot appear twice in a squad');
 })();
 
 (function flowerOptimization() {
