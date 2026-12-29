@@ -4,6 +4,7 @@ const Sort = require('../sortirovka/sort-core.js');
 const Hex = require('../hex/hex-core.js');
 const Amber = require('../amber-forge/amber-core.js');
 const Scorpion = require('../buff-calculator/scorpion-core.js');
+const Tetra = require('../tetramino/tetramino-core.js');
 
 (function sortSolver() {
   const state = [['a', 'b'], ['b'], []];
@@ -51,6 +52,28 @@ const Scorpion = require('../buff-calculator/scorpion-core.js');
   assert.deepEqual(bestFit.usedComponents, { 3: 4, 2: 1 }, 'planner must minimize the number of components when green-equivalent totals match');
   const cannotDowngrade = Scorpion.plan(1, 2, { 2: 50 }, conversion);
   assert.equal(cannotDowngrade.totalAvailable, 0, 'components above target range must not be counted');
+})();
+
+(function tetraminoLookahead() {
+  const board = Array.from({ length: 9 }, () => Array(9).fill(0));
+  board[0].fill(1, 0, 8);
+  const original = board.map(row => row.slice());
+  const pieces = [[[0, 0]], [[0, 0]], [[0, 0]]];
+  const result = Tetra.plan(board, pieces, { beamWidth: 80 });
+  assert.equal(result.placed, 3, 'planner must use all three available pieces when legal');
+  assert.equal(result.complete, true);
+  assert.ok(result.points >= 9, 'planner must recognize and score a completed row');
+  assert.deepEqual(board, original, 'Tetramino planner must not mutate the input board');
+  let simulated = board.map(row => row.slice());
+  result.moves.forEach(move => {
+    move.shape.forEach(([r, c]) => {
+      assert.equal(simulated[move.r + r][move.c + c], 0, 'planned placement must be collision-free');
+      simulated[move.r + r][move.c + c] = 1;
+    });
+    const clear = Tetra.clearCompleted(simulated);
+    assert.equal(clear.points, move.points, 'reported points must match the actual board transition');
+  });
+  assert.deepEqual(simulated, result.board, 'reported final board must match replayed moves');
 })();
 
 console.log('MIVIX core smoke tests: OK');
