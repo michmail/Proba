@@ -13,15 +13,13 @@ const Flower = require('../flower-board/flower-core.js');
   assert.equal(result.ok, true, 'simple sort puzzle must be solvable');
   assert.equal(Sort.verify(state, result.moves, 2, false), true, 'returned moves must reach a solved state');
   assert.deepEqual(state, [['a', 'b'], ['b'], []], 'solver must not mutate input');
-  const invalid = Sort.analyze([['a', 'a', 'a'], ['b'], []], 2);
-  assert.ok(invalid.errors.length > 0, 'tube analysis must report impossible over-capacity colors');
-  const incremental = Sort.createSearch(state, 2, { maxNodes: 50000, w: 1.5 });
+  const analysis = Sort.analyze([['a', 'a', 'a'], ['b'], []], 2);
+  assert.ok(analysis.errors.length > 0, 'tube analysis must report over-capacity colors');
+  const incremental = Sort.createSearch(state, 2, { maxNodes: 50000, w: 1 });
   let status = incremental.run(1);
   while (status === 'running') status = incremental.run(1000);
   assert.equal(status, 'found', 'incremental tube search must finish with a valid solution');
   assert.equal(Sort.verify(state, incremental.result.moves, 2, false), true);
-})();
-
   const invalid = Sort.solve([['a', 'z'], []], 4);
   assert.equal(invalid.status, 'invalid', 'invalid colour input must be rejected before search');
   assert.equal(Sort.verify(state, [[99, 0, 1]], 2, false), false, 'route verifier must reject out-of-range tube indexes');
@@ -40,7 +38,7 @@ const Flower = require('../flower-board/flower-core.js');
     assert.equal(Sort.verify(generated, solved.moves, 4, false), true, 'generated solution must pass independent replay #' + seed);
   }
 })();
- 
+
 (function hexResolution() {
   const board = Hex.makeBoard(1);
   board.cells[0].stack = [2];
