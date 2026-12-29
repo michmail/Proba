@@ -75,7 +75,7 @@ const Adv = require('../adventures/adventures-core.js');
   assert.equal(Amber.expectedAttempts(0, 'x', 4, pityOnly), 2, 'pity progress must be included in the exact expectation');
   const impossible = { types: [{ id: 'x', pity: 0 }], rates: { x: [100, 0, 0, 0, 0] } };
   assert.equal(Amber.expectedAttempts(0, 'x', 4, impossible), Infinity, 'unreachable target must be reported as impossible');
-  const sanitized = Amber.normalize([Infinity, 10, -5]);
+  const sanitized = Amber.normalize([Infinity, 10, -5, 0, 0]);
   assert.ok(sanitized.every(Number.isFinite), 'probability normalization must discard non-finite values');
   assert.ok(Math.abs(sanitized.reduce((a, b) => a + b, 0) - 100) < 1e-8);
   const longPity = { types: [{ id: 'x', pity: 0.0001 }], rates: { x: [100, 0, 0, 0, 0] } };
