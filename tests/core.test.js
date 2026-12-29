@@ -5,6 +5,7 @@ const Hex = require('../hex/hex-core.js');
 const Amber = require('../amber-forge/amber-core.js');
 const Scorpion = require('../buff-calculator/scorpion-core.js');
 const Tetra = require('../tetramino/tetramino-core.js');
+const Flower = require('../flower-board/flower-core.js');
 
 (function sortSolver() {
   const state = [['a', 'b'], ['b'], []];
@@ -74,6 +75,31 @@ const Tetra = require('../tetramino/tetramino-core.js');
     assert.equal(clear.points, move.points, 'reported points must match the actual board transition');
   });
   assert.deepEqual(simulated, result.board, 'reported final board must match replayed moves');
+})();
+
+(function flowerOptimization() {
+  const combos = [
+    { id: 1, type: 'horizontal', colors: ['red', 'red', 'red'], unit: 'shooter', rarity: 'common', power: 2000 },
+    { id: 2, type: 'horizontal', colors: ['blue', 'blue', 'blue'], unit: 'scout', rarity: 'common', power: 2000 }
+  ];
+  const result = Flower.buildBoardFromCounts(
+    { red: 3, blue: 3 }, combos, ['scout'], { rows: 2, cols: 3, beamWidth: 80 }
+  );
+  assert.equal(result.power, 4000, 'flower optimizer should fit both non-conflicting combinations');
+  assert.deepEqual(result.chosen.sort(), [1, 2]);
+  assert.equal(result.board.filter(Boolean).length, 6);
+  const counts = result.board.reduce((acc, color) => {
+    if (color) acc[color] = (acc[color] || 0) + 1;
+    return acc;
+  }, {});
+  assert.ok(counts.red <= 3 && counts.blue <= 3, 'flower solver must never spend more flowers than available');
+  const conflict = Flower.buildBoardFromCounts(
+    { red: 3, blue: 3 }, [
+      { id: 3, type: 'horizontal', colors: ['red', 'red', 'red'], unit: 'shooter', rarity: 'common', power: 2000 },
+      { id: 4, type: 'horizontal', colors: ['blue', 'blue', 'blue'], unit: 'scout', rarity: 'common', power: 2000 }
+    ], [], { rows: 1, cols: 3, beamWidth: 80 }
+  );
+  assert.equal(conflict.power, 2000, 'overlapping incompatible patterns cannot both be selected');
 })();
 
 console.log('MIVIX core smoke tests: OK');
