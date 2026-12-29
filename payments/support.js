@@ -4,7 +4,6 @@
   if (!form) return;
   var cfg = window.ALH_CONFIG || {};
   var amount = document.getElementById('supportAmount');
-  var email = document.getElementById('supportEmail');
   var agree = form.querySelector('input[name="agree"]');
   var button = document.getElementById('supportBtn');
   var note = document.getElementById('supportNote');
@@ -19,7 +18,6 @@
     event.preventDefault();
     message('', false);
     if (!amount.value || !amount.checkValidity()) { amount.reportValidity(); return; }
-    if (!email.value || !email.checkValidity()) { email.reportValidity(); return; }
     if (!agree.checked) { message('Подтвердите условия поддержки.', true); return; }
     if (!cfg.payUrl || !/^https:\/\//.test(cfg.payUrl)) {
       message('Приём платежей пока не настроен.', true);
@@ -41,7 +39,7 @@
       var response = await fetch(endpoint.toString(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: amount.value, email: email.value.trim(), agree: true })
+        body: JSON.stringify({ amount: amount.value, agree: true })
       });
       var data = await response.json();
       if (!response.ok || !data.confirmationUrl || !data.orderId) {
