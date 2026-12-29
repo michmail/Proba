@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Приложение MIVIX</title>
-<meta name="description" content="Скачать приложение MIVIX для Android.">
+<title>Приложение MIVIX — актуальная версия</title>
+<meta name="description" content="Скачать актуальную версию приложения MIVIX для Android.">
 <meta name="theme-color" content="#f7f2e9">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/jpeg" href="../IMG_5798.jpeg">
@@ -21,7 +21,7 @@
 .download-secondary a{text-decoration:none}
 .download-secondary a:hover{color:var(--accent-text)}
 @media(prefers-reduced-motion:no-preference){.download-card{animation:download-in .45s ease both}@keyframes download-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
-</style>
+.download-version{margin:0;color:var(--ink-2);font-size:.88rem;line-height:1.5;max-width:34ch}\n</style>
 <script>
 (function(){
   var root=document.documentElement;
@@ -36,7 +36,8 @@
     <img class="download-logo" src="../IMG_5798.jpeg" alt="MIVIX">
     <h1 class="download-title" id="downloadTitle">MIVIX для Android</h1>
     <div class="download-actions">
-      <a class="btn" href="../app-release.apk" download="MIVIX.apk">Скачать приложение</a>
+      <a class="btn" id="downloadApk" href="https://github.com/michmail/Proba/releases/download/android-latest/MIVIX.apk">Скачать актуальную версию</a>
+      <p class="download-version" id="downloadStatus" role="status" aria-live="polite">Официальная сборка MIVIX для Android. Ссылка ведёт на последнюю опубликованную версию.</p>
     </div>
     <nav class="download-secondary" aria-label="Навигация">
       <a href="../">На главную</a>
