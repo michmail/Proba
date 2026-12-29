@@ -606,3 +606,63 @@ body::after{background:radial-gradient(55% 40% at 90% 0%,rgba(218,48,59,.16),tra
 .tool .tool-top .hex { --size:66px; }
 .menu a .hex,.mobile-menu .sub .hex { --size:36px; }
 .tool-head .hex { --size:62px; }
+
+
+/* MIVIX premium finish: sharper typography, dimensional controls and iconography */
+:root {
+  --font-head: 'Rubik', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+html { text-rendering: optimizeLegibility; }
+body { font-size: clamp(1rem, .97rem + .16vw, 1.1rem); letter-spacing: .005em; }
+h1,h2,h3,h4,.brand,.nav-link,.btn,.badge,.tool-title {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4 { letter-spacing: -.025em; }
+p,li,label,input,select,textarea { letter-spacing: .008em; }
+.i {
+  width: 1.32em;
+  height: 1.32em;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18));
+  shape-rendering: geometricPrecision;
+}
+.hex .i,.float-hex .i {
+  width: 49%;
+  height: 49%;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 4px rgba(255,214,145,.24));
+}
+.nav-link .i,.icon-btn .i { width: 1.28em; height: 1.28em; }
+.brand { gap: 11px; font-family: var(--font-head); font-weight: 900; letter-spacing: .075em; text-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.brand .logo {
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  filter: drop-shadow(0 5px 3px rgba(35,12,10,.3)) drop-shadow(0 0 9px rgba(238,164,74,.24));
+  animation: mivix-logo-3d 7s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes mivix-logo-3d {
+  0% { transform: perspective(420px) rotateY(0deg) rotateX(0deg) scale(1); }
+  24% { transform: perspective(420px) rotateY(90deg) rotateX(9deg) scale(1.05); }
+  50% { transform: perspective(420px) rotateY(180deg) rotateX(0deg) scale(1); }
+  74% { transform: perspective(420px) rotateY(270deg) rotateX(-9deg) scale(1.05); }
+  100% { transform: perspective(420px) rotateY(360deg) rotateX(0deg) scale(1); }
+}
+.btn,.icon-btn,.tool,.card,.badge,.hex {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn {
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+  box-shadow: 0 5px 0 var(--edge,var(--amber-edge)), 0 13px 22px -9px rgba(28,12,12,.34), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.12);
+}
+.tool,.card,.stat,.colony,.support,.cta {
+  box-shadow: 0 12px 28px -18px rgba(34,17,14,.34), inset 0 1px 0 rgba(255,255,255,.62);
+}
+.badge { font-weight: 800; letter-spacing: .035em; }
+@media (prefers-reduced-motion: reduce) {
+  .brand .logo { animation: none !important; }
+}
