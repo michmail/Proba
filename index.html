@@ -322,10 +322,22 @@
             <li><svg class="i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Часы на код, тесты и отладку</li>
             <li><svg class="i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Новые инструменты и свежие данные</li>
           </ul>
-          <div class="support-actions">
-            <a class="btn btn-sm" aria-disabled="true" role="link"><svg class="i" aria-hidden="true"><use href="icons.svg#i-heart"/></svg>Поддержать</a>
-            <span class="soon-note"><svg class="i" aria-hidden="true"><use href="icons.svg#i-clock"/></svg>Скоро</span>
-          </div>
+          <form class="support-form" id="supportForm" novalidate>
+            <div class="support-fields">
+              <div class="support-field">
+                <label for="supportAmount">Сумма поддержки, ₽</label>
+                <input class="input" id="supportAmount" name="amount" type="number" min="10" max="100000" step="0.01" value="100" inputmode="decimal" required>
+              </div>
+              <div class="support-field">
+                <label for="supportEmail">Email для чека</label>
+                <input class="input" id="supportEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required>
+              </div>
+            </div>
+            <label class="support-consent"><input type="checkbox" name="agree" required> <span>Подтверждаю добровольную поддержку проекта. Платёж не предоставляет подписку или токен доступа. <a href="privacy/">Политика конфиденциальности</a></span></label>
+            <button class="btn btn-sm" type="submit" id="supportBtn"><svg class="i" aria-hidden="true"><use href="icons.svg#i-heart"/></svg>Поддержать проект</button>
+            <p class="support-note" id="supportNote" role="status" aria-live="polite" hidden></p>
+            <p class="soon-note">Сумма — от 10 до 100 000 ₽. Оплата проходит на защищённой странице YooKassa.</p>
+          </form>
         </div>
       </div>
     </div>
@@ -364,5 +376,6 @@
 <script src="alh.js"></script>
 <script src="token-wallet.js"></script>
 <script src="pwa-install.js"></script>
+<script src="payments/support.js"></script>
 </body>
 </html>
