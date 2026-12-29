@@ -20,3 +20,17 @@ CREATE TABLE IF NOT EXISTS access_tokens (
 );
 CREATE INDEX IF NOT EXISTS idx_orders_payment_id ON orders(payment_id);
 CREATE INDEX IF NOT EXISTS idx_access_tokens_expires_at ON access_tokens(expires_at);
+
+
+-- Отдельные заказы поддержки: не связаны с подписками и не создают токены доступа.
+CREATE TABLE IF NOT EXISTS support_orders (
+  order_id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  amount TEXT NOT NULL,
+  currency TEXT NOT NULL,
+  status TEXT NOT NULL,
+  payment_id TEXT UNIQUE,
+  created_at TEXT NOT NULL,
+  paid_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_support_orders_payment_id ON support_orders(payment_id);
