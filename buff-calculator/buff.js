@@ -17,12 +17,12 @@
 
     var tierPower = {
         1: 4, 2: 6, 3: 8, 4: 12, 5: 15, 6: 20, 7: 25,
-        8: 33, 9: 45, 10: 60, 11: 80, 12: 100, 13: 125
+        8: 33, 9: 45, 10: 60, 11: 80, 12: 100, 13: 125, 14: 180
     };
 
     var tierSecretion = {
         1: 4, 2: 6, 3: 8, 4: 10, 5: 12, 6: 14, 7: 16,
-        8: 18, 9: 20, 10: 24, 11: 32, 12: 40, 13: 50
+        8: 18, 9: 20, 10: 24, 11: 32, 12: 40, 13: 50, 14: null
     };
 
     var tierDiamondCostPrecomputed = {
@@ -43,12 +43,21 @@
 
     var tierMM = {
         1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 40, 7: 55,
-        8: 70, 9: 85, 10: 110, 11: 125, 12: 150, 13: 160
+        8: 70, 9: 85, 10: 110, 11: 125, 12: 150, 13: 160, 14: null
+    };
+
+    var tier14Details = {
+        fighter: { hp: 5350, damage: 54, speed: 400, carry: 42, recruitMinutes: 13, cost: 'T1 ×2266, T2 ×600, T4 ×225, T5 ×52, T9 ×1' },
+        archer: { hp: 4621, damage: 102, speed: 400, carry: 42, recruitMinutes: 13, cost: 'T1 ×2266, T2 ×600, T4 ×225, T5 ×52, T9 ×1' },
+        scout: { hp: 4620, damage: 65, speed: 650, carry: 28, recruitMinutes: 13, cost: 'T1 ×2266, T2 ×600, T4 ×225, T5 ×52, T9 ×1' },
+        carrier: { hp: 5136, damage: 96, speed: 240, carry: 60, recruitMinutes: 13, cost: 'T1 ×2266, T2 ×984, T4 ×225, T5 ×52, T9 ×1' }
     };
 
     var tierEfficiency = {};
-    for (var t = 1; t <= 13; t++) {
-        tierEfficiency[t] = (tierMM[t] / tierPower[t]).toFixed(2);
+    for (var t = 1; t <= 14; t++) {
+        tierEfficiency[t] = tierMM[t] != null && tierPower[t] > 0
+            ? (tierMM[t] / tierPower[t]).toFixed(2)
+            : null;
     }
 
     function getEfficiencySymbol(tier) {
@@ -85,7 +94,7 @@
 
     function getEfficiencyValue(tier) {
         if (tierEfficiency && tierEfficiency[tier]) return tierEfficiency[tier];
-        return '0.00';
+        return '—';
     }
 
     function cleanDecimal(numStr) {
@@ -170,7 +179,7 @@
         if (!tierButtonsContainer) return;
         tierButtonsContainer.innerHTML = '';
 
-        for (var ti = 1; ti <= 13; ti++) {
+        for (var ti = 1; ti <= 14; ti++) {
             var button = document.createElement('div');
             button.className = 'buff-tier-btn';
             if (ti === currentTier) button.classList.add('active');
@@ -187,10 +196,12 @@
             button.appendChild(eff);
             button.dataset.tier = ti;
             keyable(button);
-            button.title = 'Т' + ti + ': Мощь=' + tierPower[ti] +
-                           ', ММ=' + tierMM[ti] +
-                           ', Эффективность=' + cleanDecimal(tierEfficiency[ti]) +
-                           ' ' + getEfficiencySymbol(ti);
+            var detail = ti === 14 ? tier14Details[troopTypeSelect ? troopTypeSelect.value : 'fighter'] : null;
+            button.title = 'Т' + ti + (ti === 14 ? ' (Мутант)' : '') + ': Мощь=' + tierPower[ti] +
+                           ', ММ=' + (tierMM[ti] == null ? 'нет подтверждённых данных' : tierMM[ti]) +
+                           ', Эффективность=' + (tierEfficiency[ti] || 'нет данных') +
+                           (detail ? ', HP=' + detail.hp + ', урон=' + detail.damage + ', скорость=' + detail.speed +
+                           ', груз=' + detail.carry + ', найм=' + detail.recruitMinutes + ' мин, стоимость: ' + detail.cost : '');
 
             button.addEventListener('click', function () {
                 setActiveTier(parseInt(this.dataset.tier));
@@ -297,8 +308,8 @@
         var totalHours = totalSeconds / 3600;
         var totalDays = totalHours / 24;
         var totalPowerValue = unitsForBuff * powerPerUnit;
-        var mmPerUnit = tierMM[currentTier] || 0;
-        var efficiency = tierEfficiency[currentTier] || '0.00';
+        var mmPerUnit = tierMM[currentTier] == null ? '—' : tierMM[currentTier];
+        var efficiency = tierEfficiency[currentTier] || '—';
 
         if (totalUnitsElement) totalUnitsElement.textContent = formatNumber(unitsForBuff);
         if (totalPowerElement) totalPowerElement.textContent = formatNumber(totalPowerValue);
@@ -411,7 +422,7 @@
                 if (leavesCostInput && state.leavesCost) leavesCostInput.value = state.leavesCost;
                 if (waterCostInput && state.waterCost) waterCostInput.value = state.waterCost;
                 if (mushroomsCostInput && state.mushroomsCost) mushroomsCostInput.value = state.mushroomsCost;
-                if (state.tier && state.tier >= 1 && state.tier <= 13) {
+                if (state.tier && state.tier >= 1 && state.tier <= 14) {
                     currentTier = state.tier;
                     setActiveTier(state.tier);
                 }
@@ -463,7 +474,7 @@
     function createLossTierButtons() {
         if (!lossTierButtonsContainer) return;
         lossTierButtonsContainer.innerHTML = '';
-        for (var tier = 1; tier <= 13; tier++) {
+        for (var tier = 1; tier <= 14; tier++) {
             var button = createTierButton(tier, tier === currentLossTier, setActiveLossTier);
             lossTierButtonsContainer.appendChild(button);
         }
@@ -472,7 +483,7 @@
     function createModalTierButtons() {
         if (!modalTierButtonsContainer) return;
         modalTierButtonsContainer.innerHTML = '';
-        for (var tier = 1; tier <= 13; tier++) {
+        for (var tier = 1; tier <= 14; tier++) {
             var button = createTierButton(tier, tier === currentModalTier, setActiveModalTier);
             modalTierButtonsContainer.appendChild(button);
         }
@@ -495,10 +506,12 @@
         button.appendChild(eff);
         button.dataset.tier = tier;
         keyable(button);
-        button.title = 'Т' + tier + ': Мощь=' + (tierPower[tier] || 0) +
-                       ', ММ=' + (tierMM[tier] || 0) +
-                       ', Эффективность=' + cleanDecimal(tierEfficiency[tier] || '0.00') +
-                       ' ' + getEfficiencySymbol(tier);
+        var detail = tier === 14 ? tier14Details[troopTypeSelect ? troopTypeSelect.value : 'fighter'] : null;
+        button.title = 'Т' + tier + (tier === 14 ? ' (Мутант)' : '') + ': Мощь=' + (tierPower[tier] || 0) +
+                       ', ММ=' + (tierMM[tier] == null ? 'нет подтверждённых данных' : tierMM[tier]) +
+                       ', Эффективность=' + (tierEfficiency[tier] || 'нет данных') +
+                       (detail ? ', HP=' + detail.hp + ', урон=' + detail.damage + ', скорость=' + detail.speed +
+                       ', груз=' + detail.carry + ', найм=' + detail.recruitMinutes + ' мин, стоимость: ' + detail.cost : '');
 
         button.addEventListener('click', function () {
             clickHandler(tier);
@@ -533,8 +546,8 @@
 
         var caveCapacity = Math.max(0, parseFloat(caveCapacityInput.value) || 0);
         var powerPerUnit = tierPower[currentLossTier] || 0;
-        var mmPerUnit = tierMM[currentLossTier] || 0;
-        var efficiency = tierEfficiency[currentLossTier] || '0.00';
+        var mmPerUnit = tierMM[currentLossTier] == null ? '—' : tierMM[currentLossTier];
+        var efficiency = tierEfficiency[currentLossTier] || '—';
         var lossUnits = Math.max(0, Math.floor(caveCapacity));
         var lossTotalPower = lossUnits * powerPerUnit;
 
@@ -570,15 +583,19 @@
 
         var totalSecretion = 0;
         var totalDiamonds = 0;
+        var hasUnknownRecoveryData = false;
 
         for (var i = 0; i < troopsForRecovery.length; i++) {
             var troop = troopsForRecovery[i];
             var count = Math.max(0, Math.floor(Number(troop.count) || 0));
-            var secretionPerUnit = tierSecretion[troop.tier] || 0;
-            totalSecretion += count * secretionPerUnit;
-
-            var diamondRow = tierDiamondCostPrecomputed[troop.tier] || { costPerUnit: 0.4 };
-            totalDiamonds += count * diamondRow.costPerUnit;
+            var secretionPerUnit = tierSecretion[troop.tier];
+            var diamondRow = tierDiamondCostPrecomputed[troop.tier];
+            if (secretionPerUnit == null || !diamondRow) {
+                hasUnknownRecoveryData = true;
+            } else {
+                totalSecretion += count * secretionPerUnit;
+                totalDiamonds += count * diamondRow.costPerUnit;
+            }
         }
 
         totalDiamonds = Math.ceil(totalDiamonds * 100) / 100;
@@ -600,11 +617,18 @@
             recoveryDays = recoveryHours / 24;
         }
 
-        if (totalSecretionElement) totalSecretionElement.textContent = formatNumber(totalSecretion);
+        if (totalSecretionElement) totalSecretionElement.textContent = hasUnknownRecoveryData ? 'нет данных по выбранному тиру' : formatNumber(totalSecretion);
         if (dailySecretionElement) dailySecretionElement.textContent = formatNumber(dailySecretionTotal) + '/день';
-        if (recoveryHoursElement) recoveryHoursElement.textContent = cleanDecimal(recoveryHours.toFixed(1));
-        if (recoveryDaysElement) recoveryDaysElement.textContent = cleanDecimal(recoveryDays.toFixed(1));
-        if (totalDiamondsElement) totalDiamondsElement.textContent = formatNumber(totalDiamonds);
+        if (recoveryHoursElement) recoveryHoursElement.textContent = hasUnknownRecoveryData ? '—' : cleanDecimal(recoveryHours.toFixed(1));
+        if (recoveryDaysElement) recoveryDaysElement.textContent = hasUnknownRecoveryData ? '—' : cleanDecimal(recoveryDays.toFixed(1));
+        if (totalDiamondsElement) totalDiamondsElement.textContent = hasUnknownRecoveryData ? 'нет данных' : formatNumber(totalDiamonds);
+        var recoveryNotice = document.getElementById('recoveryNotice');
+        if (recoveryNotice) {
+            recoveryNotice.hidden = !hasUnknownRecoveryData;
+            recoveryNotice.textContent = hasUnknownRecoveryData
+                ? 'Для T14 (мутантов) открытые источники не подтверждают расход секреций и стоимость восстановления в алмазах. Эти значения не подменяются догадками.'
+                : '';
+        }
 
         if (recoveryResult) recoveryResult.style.display = 'block';
         updateDiamondRatesInfo();
@@ -696,8 +720,8 @@
             var second = document.createElement('div');
             second.className = 'buff-troop-meta';
             var diamondRow = tierDiamondCostPrecomputed[troop.tier];
-            var cost = (diamondRow && diamondRow.costPerUnit) ? diamondRow.costPerUnit : 0.4;
-            second.textContent = 'Алмазов: ' + formatNumber(troop.count * cost) + ' | Эффективность: ' + cleanDecimal(troop.efficiency || getEfficiencyValue(troop.tier));
+            var costText = diamondRow ? formatNumber(troop.count * diamondRow.costPerUnit) : 'нет данных';
+            second.textContent = 'Алмазов: ' + costText + ' | Эффективность: ' + (troop.efficiency || getEfficiencyValue(troop.tier));
 
             info.appendChild(first);
             info.appendChild(second);
@@ -774,11 +798,11 @@
             var saved = localStorage.getItem('troopModalState');
             if (saved) {
                 var state = JSON.parse(saved);
-                if (state.lossTier >= 1 && state.lossTier <= 13) {
+                if (state.lossTier >= 1 && state.lossTier <= 14) {
                     currentLossTier = state.lossTier;
                     setActiveLossTier(state.lossTier);
                 }
-                if (state.modalTier >= 1 && state.modalTier <= 13) {
+                if (state.modalTier >= 1 && state.modalTier <= 14) {
                     currentModalTier = state.modalTier;
                     setActiveModalTier(state.modalTier);
                 }
