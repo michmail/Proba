@@ -233,6 +233,8 @@
         if (cell.opened) {
             cell.opened = false; gameState.openedCells--; gameState.moves--;
             gameState.completedLines = []; gameState.completedLinesCount = 0;
+            checkLinesForCurrentMode();
+            if (gameState.gameMode === GAME_MODES.CREATE && gameState.currentWinningScheme) evaluateSchemeProgress(gameState.currentWinningScheme);
             renderBoard(); updateUI(); saveGameState();
             if (!gameState.gameOver) provideAIHint();
             return;
@@ -274,37 +276,33 @@
         return lines;
     }
 
+    function getRelevantLines(scheme) {
+        var all = getAllLines();
+        if (!scheme) return all;
+        return scheme.lines.map(function (entry) {
+            return all.find(function (line) { return line.type === entry.type && line.index === entry.index; });
+        }).filter(Boolean);
+    }
+
     function checkLinesForCurrentMode() {
-        var lines = getAllLines();
+        var lines = gameState.gameMode === GAME_MODES.CREATE
+            ? getRelevantLines(gameState.currentWinningScheme)
+            : getAllLines();
         var newCompletedLines = [];
-        var newCount = 0;
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i];
-            var alreadyDone = false;
-            for (var j = 0; j < gameState.completedLines.length; j++) {
-                var l = gameState.completedLines[j];
-                if (l.type === line.type && l.index === line.index) { alreadyDone = true; break; }
-            }
+            var alreadyDone = gameState.completedLines.some(function (item) { return item.type === line.type && item.index === line.index; });
             if (alreadyDone) continue;
-            var openedCount = 0;
-            for (var k = 0; k < line.cells.length; k++) {
-                var cell = line.cells[k];
-                if (gameState.board[cell.row][cell.col].opened) openedCount++;
-            }
-            if (openedCount >= WIN_LINE_LENGTH) { newCompletedLines.push(line); newCount++; }
+            var openedCount = line.cells.reduce(function (sum, cell) {
+                return sum + (gameState.board[cell.row][cell.col].opened ? 1 : 0);
+            }, 0);
+            if (openedCount === WIN_LINE_LENGTH) newCompletedLines.push(line);
         }
-        if (newCount > 0) {
-            for (var m = 0; m < newCompletedLines.length; m++) {
-                var nl = newCompletedLines[m];
-                var exists = false;
-                for (var n = 0; n < gameState.completedLines.length; n++) {
-                    var cl = gameState.completedLines[n];
-                    if (cl.type === nl.type && cl.index === nl.index) { exists = true; break; }
-                }
-                if (!exists) { gameState.completedLines.push(nl); gameState.completedLinesCount++; }
-            }
-            if (gameState.gameMode === GAME_MODES.AVOID && newCount > 0) gameState.gameOver = true;
-        }
+        newCompletedLines.forEach(function (line) {
+            gameState.completedLines.push(line);
+            gameState.completedLinesCount++;
+        });
+        if (gameState.gameMode === GAME_MODES.AVOID && newCompletedLines.length) gameState.gameOver = true;
     }
 
     function highlightCompletedLine(line) {
@@ -423,114 +421,49 @@
     }
 
     function wouldCompleteLine(row, col) {
-        var lines = getAllLines();
+        var lines = getRelevantLines(gameState.currentWinningScheme);
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i];
-            var alreadyDone = false;
-            for (var j = 0; j < gameState.completedLines.length; j++) {
-                var l = gameState.completedLines[j];
-                if (l.type === line.type && l.index === line.index) { alreadyDone = true; break; }
-            }
-            if (alreadyDone) continue;
-            var inLine = false;
-            for (var k = 0; k < line.cells.length; k++) {
-                var c = line.cells[k];
-                if (c.row === row && c.col === col) { inLine = true; break; }
-            }
-            if (!inLine) continue;
-            var openedCount = 0;
-            for (var k2 = 0; k2 < line.cells.length; k2++) {
-                var c2 = line.cells[k2];
-                if (gameState.board[c2.row][c2.col].opened) openedCount++;
-            }
+            if (gameState.completedLines.some(function (item) { return item.type === line.type && item.index === line.index; })) continue;
+            var contains = line.cells.some(function (cell) { return cell.row === row && cell.col === col; });
+            if (!contains) continue;
+            var openedCount = line.cells.reduce(function (sum, cell) {
+                return sum + (gameState.board[cell.row][cell.col].opened ? 1 : 0);
+            }, 0);
             if (openedCount === WIN_LINE_LENGTH - 1) return true;
         }
         return false;
     }
 
     function evaluateCellsForCurrentScheme(cells) {
-        var lines = getAllLines();
         var cellScores = [];
         var scheme = gameState.currentWinningScheme;
+        var lines = getRelevantLines(scheme);
         var movesLeft = MAX_MOVES - gameState.moves;
-        var linesNeeded = TARGET_LINES_FOR_CREATE_MODE - gameState.completedLinesCount;
+        var linesNeeded = Math.max(0, TARGET_LINES_FOR_CREATE_MODE - gameState.completedLinesCount);
         var urgency = Math.max(1, linesNeeded / Math.max(movesLeft, 1)) * 10;
         for (var i = 0; i < cells.length; i++) {
-            var cell = cells[i];
-            var score = 0;
+            var cell = cells[i], score = 0;
             if (wouldCompleteLine(cell.row, cell.col)) score += 10000000;
-            if (scheme) {
-                var isKeyCell = false;
-                for (var k = 0; k < scheme.keyCells.length; k++) {
-                    var kc = scheme.keyCells[k];
-                    if (kc[0] === cell.row && kc[1] === cell.col) { isKeyCell = true; break; }
-                }
-                if (isKeyCell) score += 5000 * urgency;
-                for (var s = 0; s < scheme.lines.length; s++) {
-                    var schemeLine = scheme.lines[s];
-                    var fieldLine = null;
-                    for (var l = 0; l < lines.length; l++) {
-                        if (lines[l].type === schemeLine.type && lines[l].index === schemeLine.index) { fieldLine = lines[l]; break; }
-                    }
-                    if (!fieldLine) continue;
-                    var inLine = false;
-                    for (var k2 = 0; k2 < fieldLine.cells.length; k2++) {
-                        var c = fieldLine.cells[k2];
-                        if (c.row === cell.row && c.col === cell.col) { inLine = true; break; }
-                    }
-                    if (!inLine) continue;
-                    var isCompleted = false;
-                    for (var l2 = 0; l2 < gameState.completedLines.length; l2++) {
-                        var cl = gameState.completedLines[l2];
-                        if (cl.type === schemeLine.type && cl.index === schemeLine.index) { isCompleted = true; break; }
-                    }
-                    if (isCompleted) continue;
-                    var openedInLine = 0;
-                    for (var k3 = 0; k3 < fieldLine.cells.length; k3++) {
-                        var c3 = fieldLine.cells[k3];
-                        if (gameState.board[c3.row][c3.col].opened) openedInLine++;
-                    }
-                    if (openedInLine === 4) score += 100000 * urgency;
-                    else if (openedInLine === 3) score += 10000 * urgency;
-                    else if (openedInLine === 2) score += 1000 * urgency;
-                    else if (openedInLine === 1) score += 100 * urgency;
-                    else score += 10;
-                }
-            }
+            if (scheme && scheme.keyCells.some(function (key) { return key[0] === cell.row && key[1] === cell.col; })) score += 5000 * urgency;
             for (var li = 0; li < lines.length; li++) {
                 var line = lines[li];
-                var inLine2 = false;
-                for (var k4 = 0; k4 < line.cells.length; k4++) {
-                    var c4 = line.cells[k4];
-                    if (c4.row === cell.row && c4.col === cell.col) { inLine2 = true; break; }
-                }
-                if (!inLine2) continue;
-                var isCompleted2 = false;
-                for (var m = 0; m < gameState.completedLines.length; m++) {
-                    var cl2 = gameState.completedLines[m];
-                    if (cl2.type === line.type && cl2.index === line.index) { isCompleted2 = true; break; }
-                }
-                if (isCompleted2) continue;
-                var openedCount = 0;
-                for (var k5 = 0; k5 < line.cells.length; k5++) {
-                    var c5 = line.cells[k5];
-                    if (gameState.board[c5.row][c5.col].opened) openedCount++;
-                }
-                if (openedCount === 4) score += 500000 * urgency;
-                else if (openedCount === 3) score += 50000 * urgency;
-                else if (openedCount === 2) score += 5000 * urgency;
-                else if (openedCount === 1) score += 500;
+                if (gameState.completedLines.some(function (item) { return item.type === line.type && item.index === line.index; })) continue;
+                if (!line.cells.some(function (point) { return point.row === cell.row && point.col === cell.col; })) continue;
+                var opened = line.cells.reduce(function (sum, point) {
+                    return sum + (gameState.board[point.row][point.col].opened ? 1 : 0);
+                }, 0);
+                if (opened === 4) score += 100000 * urgency;
+                else if (opened === 3) score += 10000 * urgency;
+                else if (opened === 2) score += 1000 * urgency;
+                else if (opened === 1) score += 100 * urgency;
+                else score += 10;
             }
-            var row = cell.row, col = cell.col;
-            var isEarlyGame = gameState.moves < 5;
-            if (row === 2 && col === 2) score += isEarlyGame ? 50000 : 1000;
-            else if ((row === 2 && (col === 1 || col === 3)) || (col === 2 && (row === 1 || row === 3))) score += isEarlyGame ? 20000 : 500;
-            else if ((row === 0 || row === 4) && (col === 0 || col === 4)) score += isEarlyGame ? 15000 : 400;
-            else if (row === 0 || row === 4 || col === 0 || col === 4) score += isEarlyGame ? 10000 : 300;
-            else score += isEarlyGame ? 5000 : 100;
-            if (cell.type === 'ant') score += isEarlyGame ? 10000 : 200;
-            else if (cell.type === 'trap') score += isEarlyGame ? 5000 : 50;
-            score += Math.random() * 100;
+            var distance = Math.abs(cell.row - 2) + Math.abs(cell.col - 2);
+            score += Math.max(0, 20 - distance * 3);
+            if (cell.type === 'ant') score += 200;
+            else if (cell.type === 'trap') score += 50;
+            score += Math.random() * 0.01;
             cellScores.push({ cell: cell, score: score });
         }
         return cellScores;
