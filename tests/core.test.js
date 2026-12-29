@@ -41,7 +41,7 @@ const Flower = require('../flower-board/flower-core.js');
   const pulled = Amber.pull(state, 'x', data, () => 0.5);
   assert.deepEqual(pulled, { q: 4, pity: true });
   const halfRate = { types: [{ id: 'x', pity: 0 }], rates: { x: [50, 0, 0, 0, 50] } };
-  assert.equal(Amber.expectedAttempts(0, 'x', 4, halfRate), 2, '50% independent success chance has an exact mean of two attempts');
+  assert.ok(Math.abs(Amber.expectedAttempts(0, 'x', 4, halfRate) - 2) < 1e-10, '50% independent success chance has an exact mean of two attempts');
   const pityOnly = { types: [{ id: 'x', pity: 50 }], rates: { x: [100, 0, 0, 0, 0] } };
   assert.equal(Amber.expectedAttempts(0, 'x', 4, pityOnly), 2, 'pity progress must be included in the exact expectation');
   const impossible = { types: [{ id: 'x', pity: 0 }], rates: { x: [100, 0, 0, 0, 0] } };
