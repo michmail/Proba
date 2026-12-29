@@ -28,10 +28,34 @@
     while (n < max) { n++; if (pull(st, typeId, data, rnd).q >= goalQ) return n; }
     return -1;
   }
-  function estimate(progress, typeId, goalQ, data, rnd, runs) {
-    runs = runs || 1000; var sum = 0, ok = 0, mx = 0, i;
-    for (i = 0; i < runs; i++) { var n = attemptsToGoal(progress, typeId, goalQ, data, rnd, 5000); if (n > 0) { sum += n; ok++; if (n > mx) mx = n; } }
-    return { avg: ok ? sum / ok : -1, max: mx, ok: ok };
+  function expectedAttempts(progress, typeId, goalQ, data) {
+    var t = data.types.filter(function (x) { return x.id === typeId; })[0];
+    if (!t || !data.rates[typeId]) return Infinity;
+    goalQ = Math.max(0, Math.min(4, Math.floor(Number(goalQ))));
+    var rates = normalize(data.rates[typeId]), success = 0;
+    for (var q = goalQ; q < rates.length; q++) success += rates[q] / 100;
+    var pity = Math.max(0, Number(t.pity) || 0);
+    var p = Math.max(0, Math.min(100, Number(progress) || 0));
+    var survival = 1, expected = 0;
+    for (var i = 0; i < 10000 && survival > 1e-14; i++) {
+      expected += survival;
+      var advanced = p + pity;
+      if (advanced >= 100) return expected;
+      survival *= 1 - success;
+      p = advanced;
+      if (pity === 0 && success === 0) return Infinity;
+    }
+    return survival <= 1e-14 ? expected : Infinity;
   }
-  return { normalize: normalize, roll: roll, pull: pull, attemptsToGoal: attemptsToGoal, estimate: estimate };
+  function estimate(progress, typeId, goalQ, data, rnd, runs) {
+    runs = runs || 1000;
+    var sum = 0, ok = 0, mx = 0, i;
+    for (i = 0; i < runs; i++) {
+      var n = attemptsToGoal(progress, typeId, goalQ, data, rnd, 5000);
+      if (n > 0) { sum += n; ok++; if (n > mx) mx = n; }
+    }
+    var exact = expectedAttempts(progress, typeId, goalQ, data);
+    return { avg: Number.isFinite(exact) ? exact : -1, max: mx, ok: ok, simulatedAvg: ok ? sum / ok : -1, exact: Number.isFinite(exact) };
+  }
+  return { normalize: normalize, roll: roll, pull: pull, attemptsToGoal: attemptsToGoal, expectedAttempts: expectedAttempts, estimate: estimate };
 });
