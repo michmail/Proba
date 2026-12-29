@@ -14,6 +14,7 @@
     note.setAttribute('data-state', isError ? 'error' : 'info');
   }
   function showToken(token, expiresAt) {
+    if (window.MivixTokenWallet) window.MivixTokenWallet.save(token, expiresAt);
     form.hidden = true;
     message('', false);
 
