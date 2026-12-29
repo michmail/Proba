@@ -244,8 +244,13 @@
         checkLinesForCurrentMode();
         if (gameState.gameMode === GAME_MODES.CREATE && gameState.currentWinningScheme) {
             evaluateSchemeProgress(gameState.currentWinningScheme);
+            if (gameState.completedLinesCount >= TARGET_LINES_FOR_CREATE_MODE) {
+                gameState.gameOver = true;
+                gameState.gameWon = true;
+            }
         }
         renderBoard(); updateUI(); saveGameState();
+        if (gameState.gameOver) { updateUI(); saveGameState(); return; }
 
         if (gameState.moves >= MAX_MOVES) {
             gameState.gameOver = true;
