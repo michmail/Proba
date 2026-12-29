@@ -51,6 +51,13 @@ const Flower = require('../flower-board/flower-core.js');
   assert.ok(move && move.g >= 0 && move.g < 3, 'hex lookahead must return a valid tray slot');
   assert.ok(Hex.canPlace(openBoard, move.cell), 'hex lookahead must return a free cell');
   assert.deepEqual(openBoard.cells.map(cell => cell.stack), before, 'hex search must not mutate the source board');
+  const inventoryBefore = Hex.totalTiles(openBoard);
+  const hexTrial = Hex.cloneBoard(openBoard);
+  const placed = Hex.place(hexTrial, move.cell, tray[move.g], 3);
+  assert.ok(placed && placed.points >= 0, 'legal hex placement must resolve');
+  assert.equal(inventoryBefore + tray[move.g].length, Hex.totalTiles(hexTrial) + placed.points, 'hex resolution must conserve tiles except those scored by burning');
+  assert.throws(() => Hex.makeBoard(0), RangeError, 'invalid hex board radii must be rejected');
+  assert.throws(() => Hex.place(openBoard, 0, [99], 3), TypeError, 'invalid tile colours must be rejected');
 })();
 
 (function amberMath() {
@@ -142,6 +149,8 @@ const Flower = require('../flower-board/flower-core.js');
     ], [], { rows: 1, cols: 3, beamWidth: 80 }
   );
   assert.equal(conflict.power, 2000, 'overlapping incompatible patterns cannot both be selected');
+  assert.throws(() => Flower.buildBoardFromCounts({ red: -1 }, combos, [], {}), RangeError, 'negative flower inventory must be rejected');
+  assert.throws(() => Flower.buildBoardFromCounts({ red: 3 }, [{ id: 1, type: 'diagonal', colors: ['red'] }], [], {}), TypeError, 'unsupported combination directions must be rejected');
 })();
 
 console.log('MIVIX core smoke tests: OK');
