@@ -57,6 +57,7 @@
             <svg class="i chev" aria-hidden="true"><use href="../icons.svg#i-chevron"/></svg>
           </button>
           <ul class="menu" id="toolsMenu">
+            <li><a href="../events/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calendar"/></svg></span><span>События Ant Legion</span></a></li>
             <li><a href="./" aria-current="page"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Расчёт развития войск</span><span class="badge badge-test">BETA</span></a></li>
             <li><a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a></li>
             <li><a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a></li>
@@ -90,6 +91,7 @@
             <svg class="i chev" aria-hidden="true" style="margin-left:auto"><use href="../icons.svg#i-chevron"/></svg>
           </button>
           <div class="sub" id="mobileSub">
+            <a href="../events/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calendar"/></svg></span><span>События Ant Legion</span></a>
             <a href="./" aria-current="page"><span class="hex "><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg></span><span>Расчёт развития войск</span><span class="badge badge-test">BETA</span></a>
             <a href="../tetramino/"><span class="hex hex--leaf"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-tetris"/></svg></span><span>Мудрость муравьев: тетрамино</span></a>
             <a href="../trap/"><span class="hex hex--clay"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span><span>Муравьи в ловушке</span></a>
@@ -123,6 +125,7 @@
   </header>
 
   <div class="buff-toolbar" role="toolbar" aria-label="Дополнительные расчёты">
+    <a class="btn btn-sm btn-ghost" href="../events/"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calendar"/></svg>События Ant Legion</a>
     <button class="btn btn-sm btn-ghost" type="button" id="openInstructionModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>Инструкция</button>
     <button class="btn btn-sm btn-leaf" type="button" id="openLossModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-hexbreak"/></svg>Потери для бафа</button>
     <button class="btn btn-sm btn-leaf" type="button" id="openRecoveryModal"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-flask"/></svg>Восстановление войск</button>
@@ -248,8 +251,8 @@
       <h2 class="panel-title" id="stratTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-spark"/></svg></span>Стратегия по Т7</h2>
       <p class="panel-lede">Т7 — самый выгодный тир по эффективности (2.20 ММ на единицу мощи). Есть два способа им распорядиться:</p>
       <div class="buff-strategy-grid">
-        <div class="buff-strategy-item"><span class="buff-strategy-num">1</span><div><div class="buff-strategy-title">Перетренировка на ивентах</div><p>Перетренировывайте Т7 в ивентах, где засчитываются только ускорения.</p></div></div>
-        <div class="buff-strategy-item"><span class="buff-strategy-num">2</span><div><div class="buff-strategy-title">Копить и отправлять на баф</div><p>Накапливайте Т7 и отправляйте их на баф, когда лазареты заполнены.</p></div></div>
+        <div class="buff-strategy-item"><span class="buff-strategy-num">1</span><div><div class="buff-strategy-title">Подготовка к этапу тренировки</div><p>Проверьте, что именно засчитывает текущий этап: количество войск, прирост мощи или потраченные ускорения. Условия могут меняться.</p></div></div>
+        <div class="buff-strategy-item"><span class="buff-strategy-num">2</span><div><div class="buff-strategy-title">Планировать ресурсы заранее</div><p>Сверяйте стоимость, время и целевую мощь с текущими параметрами игры. Подробности режимов — в <a href="../events/">справочнике событий</a>.</p></div></div>
       </div>
     </section>
   </div>
@@ -460,6 +463,7 @@
 
 <script src="../alh.js"></script>
 <script src="../alh-modal.js"></script>
+<script src="scorpion-core.js"></script>
 <script src="buff.js"></script>
 <script src="../pwa-install.js"></script>
 
