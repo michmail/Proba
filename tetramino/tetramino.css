@@ -272,3 +272,71 @@
 /* чтобы палец рисовал по полю, а не прокручивал страницу */
 .tetr-game-board { touch-action: none; user-select: none; -webkit-user-select: none; }
 .tetr-piece-on-deck.draw-active { -webkit-user-select: none; }
+
+
+/* Надёжная сетка 9×9: одна таблица, без пустого слоя поверх поля.
+   Ячейки становятся непосредственными grid-элементами — Safari не схлопывает строки. */
+#tetrGameTableContainer {
+  width:min(100%,430px)!important;
+  max-width:100%;
+  aspect-ratio:1/1;
+  margin-inline:auto;
+  position:relative;
+  isolation:isolate;
+}
+#tetrGameBoard.tetr-game-board {
+  display:grid!important;
+  grid-template-columns:repeat(9,minmax(0,1fr))!important;
+  grid-template-rows:repeat(9,minmax(0,1fr))!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1/1;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  padding:0!important;
+  margin:0!important;
+  position:relative;
+  z-index:1;
+  background:var(--panel)!important;
+}
+#tetrGameBoard > tbody,
+#tetrGameBoard > tbody > tr {
+  display:contents!important;
+}
+#tetrGameBoard > tbody > tr > td {
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-right:1px solid var(--line-strong)!important;
+  border-bottom:1px solid var(--line-strong)!important;
+  border-radius:0!important;
+  background:var(--panel-2)!important;
+  box-shadow:none;
+}
+#tetrGameBoard > tbody > tr > td:nth-child(9n) { border-right:0!important; }
+#tetrGameBoard > tbody > tr > td:nth-child(n+73) { border-bottom:0!important; }
+#tetrGameBoard > tbody > tr > td.box-right { border-right:3px solid var(--amber-edge)!important; }
+#tetrGameBoard > tbody > tr > td.box-bottom { border-bottom:3px solid var(--amber-edge)!important; }
+#tetrGameBoard > tbody > tr > td.box-right.box-bottom {
+  border-right:3px solid var(--amber-edge)!important;
+  border-bottom:3px solid var(--amber-edge)!important;
+}
+#tetrGameBoard > tbody > tr > td.filled {
+  background:linear-gradient(145deg,var(--amber-hi),var(--amber-lo))!important;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)!important;
+}
+#tetrGameBoard::before,#tetrGameBoard::after,
+#tetrGameTableContainer::before,#tetrGameTableContainer::after,
+.tetr-board-wrap::before,.tetr-board-wrap::after {
+  content:none!important;display:none!important;
+}
+@media(max-width:480px) {
+  #tetrGameTableContainer { width:100%!important; }
+}
