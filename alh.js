@@ -20,7 +20,7 @@
     var t = curTheme();
     $$('meta[name="theme-color"]').forEach(function (m) {
       m.removeAttribute('media');
-      m.setAttribute('content', t === 'dark' ? '#0b0b0e' : '#f3f1eb');
+      m.setAttribute('content', t === 'dark' ? '#090809' : '#f7f3ed');
     });
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
@@ -224,11 +224,11 @@
       });
     });
     $$('svg.logo').forEach(function (svg) {
-      var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'MIVIX';
+      var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
       svg.parentNode.replaceChild(img, svg);
     });
     $$('.hero-art .mascot').forEach(function (svg) {
-      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'Логотип MIVIX';
+      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'Логотип MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
       svg.parentNode.replaceChild(img, svg);
     });
     $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + 'IMG_5798.jpeg'; });
@@ -256,5 +256,106 @@
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', build);
     else build();
   })();
+
+
+  /* ---------- Единый поиск по разделам MIVIX ---------- */
+  (function initMivixSearch() {
+    var navIn = $('.nav-in');
+    if (!navIn || $('.mivix-search-trigger', navIn)) return;
+    var items = [
+      { title:'Калькулятор постройки войск', path:'buff-calculator/', desc:'Расчёт ресурсов, времени и ускорений', keys:'войска калькулятор ресурсы ускорения' },
+      { title:'Мудрость муравьёв: Тетрамино', path:'tetramino/', desc:'Поле 9×9, фигуры и подсказки ходов', keys:'тетрис тетрамино головоломка поле' },
+      { title:'Муравьи в ловушке', path:'trap/', desc:'Тактическая головоломка с уровнями', keys:'ловушка игра тактика' },
+      { title:'Цветочная доска', path:'flower-board/', desc:'Цветы, комбинации и игровые бонусы', keys:'цветы цветочная доска комбинации' },
+      { title:'Наследия Ant Legion', path:'legacy/', desc:'Справочник наследий и муравьёв', keys:'наследия справочник ant legion' },
+      { title:'Подбор отряда', path:'adventures/', desc:'Состав отряда и рекомендации', keys:'отряд подбор приключения' },
+      { title:'Сортировка колб', path:'sortirovka/', desc:'Логическая игра с цветами и колбами', keys:'сортировка колбы бутылки' },
+      { title:'Уничтожение блоков', path:'hex/', desc:'Головоломка с шестигранным полем', keys:'блоки hex шестигранник' },
+      { title:'Симулятор получения наследий', path:'amber-forge/', desc:'Вероятности и расчёт попыток', keys:'симулятор янтарь шанс вероятность' },
+      { title:'События Ant Legion', path:'events/', desc:'Календарь и информация об игровых событиях', keys:'ивенты события календарь' },
+      { title:'Подписка и тарифы', path:'tarif/', desc:'Доступ MIVIX на 30 дней', keys:'оплата токен тариф подписка' },
+      { title:'Скачать приложение', path:'download/', desc:'Установка приложения MIVIX', keys:'apk скачать android приложение' }
+    ];
+    var trigger = d.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'mivix-search-trigger';
+    trigger.setAttribute('aria-label', 'Поиск по MIVIX');
+    trigger.innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Поиск</span>';
+    var themeButton = $('#themeBtn');
+    navIn.insertBefore(trigger, themeButton || $('#burger') || null);
+
+    var overlay = d.createElement('div');
+    overlay.className = 'mivix-search-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML = '<section class="mivix-search-dialog" role="dialog" aria-modal="true" aria-labelledby="mivixSearchTitle"><div class="mivix-search-head"><strong id="mivixSearchTitle">Поиск по MIVIX</strong><button class="mivix-search-close" type="button" aria-label="Закрыть поиск">×</button></div><div class="mivix-search-field-wrap"><input class="mivix-search-field" type="search" autocomplete="off" placeholder="Например: тетрамино, цветы, подписка" aria-label="Что найти на сайте"></div><div class="mivix-search-hint">Введите название инструмента или ключевое слово · Esc — закрыть</div><div class="mivix-search-results" role="list"></div></section>';
+    d.body.appendChild(overlay);
+    var field = $('.mivix-search-field', overlay);
+    var results = $('.mivix-search-results', overlay);
+    var closeButton = $('.mivix-search-close', overlay);
+    function drawResults(query) {
+      var q = String(query || '').trim().toLocaleLowerCase('ru');
+      var found = items.filter(function (item) {
+        return !q || (item.title + ' ' + item.desc + ' ' + item.keys).toLocaleLowerCase('ru').indexOf(q) !== -1;
+      });
+      if (!q) found = found.slice(0, 7);
+      results.innerHTML = '';
+      if (!found.length) {
+        var empty = d.createElement('div');
+        empty.className = 'mivix-search-empty';
+        empty.textContent = 'Ничего не найдено. Попробуйте другое название.';
+        results.appendChild(empty);
+        return;
+      }
+      found.forEach(function (item) {
+        var link = d.createElement('a');
+        link.className = 'mivix-search-result';
+        link.href = BASE + item.path;
+        link.setAttribute('role', 'listitem');
+        var icon = d.createElement('span');
+        icon.className = 'mivix-search-result-icon';
+        icon.textContent = '✦';
+        var copy = d.createElement('span');
+        copy.className = 'mivix-search-result-copy';
+        var title = d.createElement('strong');
+        title.textContent = item.title;
+        var desc = d.createElement('small');
+        desc.textContent = item.desc;
+        copy.append(title, desc);
+        link.append(icon, copy);
+        results.appendChild(link);
+      });
+    }
+    function openSearch() {
+      overlay.hidden = false;
+      field.value = '';
+      drawResults('');
+      root.classList.add('mivix-search-open');
+      window.requestAnimationFrame(function () { field.focus(); });
+    }
+    function closeSearch() {
+      overlay.hidden = true;
+      root.classList.remove('mivix-search-open');
+      trigger.focus();
+    }
+    trigger.addEventListener('click', openSearch);
+    closeButton.addEventListener('click', closeSearch);
+    overlay.addEventListener('click', function (event) { if (event.target === overlay) closeSearch(); });
+    field.addEventListener('input', function () { drawResults(field.value); });
+    field.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        var first = $('.mivix-search-result', results);
+        if (first) first.click();
+      }
+    });
+    d.addEventListener('keydown', function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (overlay.hidden) openSearch(); else closeSearch();
+      } else if (event.key === 'Escape' && !overlay.hidden) {
+        closeSearch();
+      }
+    });
+  })();
+
 
 })();
