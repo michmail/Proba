@@ -21,7 +21,6 @@
   function initFilters() {
     chips('fTroop', D.troops, 'troop', 'Все'); chips('fRar', R, 'rar', 'Все');
     $('fArmy').innerHTML = '<option value="">Любой</option>' + (D.armies || []).map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('');
-    $('demoBanner').hidden = !D.demo;
   }
   function setChip(id, val) { $(id).querySelectorAll('.chip').forEach(function (c) { var on = c.getAttribute('data-v') === String(val); c.classList.toggle('active', on); c.setAttribute('aria-pressed', on); }); }
 
