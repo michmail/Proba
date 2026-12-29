@@ -237,7 +237,7 @@
     <!-- ========== ЭФФЕКТИВНОСТЬ ========== -->
     <section class="card panel buff-effcard" aria-labelledby="effTitle">
       <h2 class="panel-title" id="effTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-target"/></svg></span>Эффективность тиров (ММ / Мощь)</h2>
-      <p class="panel-lede">Чем выше коэффициент, тем больше ММ даёт каждая единица мощи. Значки: <b>★</b> — от 2.1, <b>✓</b> — от 2.0, <b>!</b> — от 1.8, <b>×</b> — ниже.</p>
+      <p class="panel-lede">Чем выше коэффициент, тем больше ММ даёт каждая единица мощи. Для T14 (мутантов) подтверждена мощь 180, но ММ и коэффициент эффективности в открытых источниках не подтверждены.</p>
       <div class="buff-efficiency-grid">
         <div class="buff-eff-group is-high"><span class="buff-eff-sym" aria-hidden="true">★</span><div class="buff-eff-body"><div class="buff-eff-name">Самые выгодные <span class="buff-eff-range">(от 2.1)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т7 · 2.20</span><span class="buff-eff-chip">Т8 · 2.12</span></div></div></div>
         <div class="buff-eff-group is-medium"><span class="buff-eff-sym" aria-hidden="true">✓</span><div class="buff-eff-body"><div class="buff-eff-name">Выгодные <span class="buff-eff-range">(от 2.0)</span></div><div class="buff-eff-tiers"><span class="buff-eff-chip">Т5 · 2.00</span><span class="buff-eff-chip">Т6 · 2.00</span></div></div></div>
@@ -388,6 +388,7 @@
       <div class="buff-control"><span class="buff-label">Список войск</span>
         <div class="buff-troop-list" id="troopList"><p class="buff-troop-empty">Добавьте войска для восстановления</p></div>
         <button class="btn btn-sm btn-ghost" type="button" id="addTroopBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg>Добавить войска</button></div>
+      <p class="hint" id="recoveryNotice" hidden></p>
       <div class="buff-result-block" id="recoveryResult" style="display:none">
         <div class="buff-result-item"><span class="buff-result-label">Всего секреций</span><span class="buff-result-value" id="totalSecretion">0</span></div>
         <div class="buff-result-item"><span class="buff-result-label">Ежедневные секреции</span><span class="buff-result-value" id="dailySecretion">0</span></div>
