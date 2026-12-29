@@ -110,18 +110,46 @@
   }
   // Лучший ход: {g, cell, score, points, moves, burned}
   function bestMove(b, tray, burn) {
-    var best = null;
+    var first = [], free = freeCells(b);
     tray.forEach(function (g, gi) {
       if (!g) return;
-      freeCells(b).forEach(function (ci) {
+      free.forEach(function (ci) {
         var nb = cloneBoard(b), r = place(nb, ci, g, burn);
-        var moves = r.steps.filter(function (s) { return s.t === 'move'; }).length;
-        var sc = evaluate(nb, r.points, burn) + moves * 2;
-        // если после хода не останется свободных клеток — большой штраф
-        if (!freeCells(nb).length) sc -= 500;
-        if (!best || sc > best.score) best = { g: gi, cell: ci, score: sc, points: r.points, moves: moves, burned: r.steps.filter(function (s) { return s.t === 'burn'; }).length };
+        if (!r) return;
+        var moved = r.steps.filter(function (step) { return step.t === 'move'; }).length;
+        var burned = r.steps.filter(function (step) { return step.t === 'burn'; }).length;
+        var base = evaluate(nb, r.points, burn) + moved * 2 + 35;
+        if (!freeCells(nb).length) base -= 500;
+        first.push({ g: gi, cell: ci, board: nb, points: r.points, moves: moved, burned: burned, base: base });
       });
     });
+    if (!first.length) return null;
+    first.sort(function (a, b) { return b.base - a.base; });
+    // Two-ply search over the remaining tray: avoid locally attractive moves
+    // that leave the other available groups unusable.
+    var limit = Math.min(64, first.length), best = null;
+    for (var fi = 0; fi < limit; fi++) {
+      var candidate = first[fi], secondBest = evaluate(candidate.board, candidate.points, burn) + candidate.moves * 2 + 35;
+      for (var gi = 0; gi < tray.length; gi++) {
+        if (gi === candidate.g || !tray[gi]) continue;
+        var cells = freeCells(candidate.board);
+        for (var ci = 0; ci < cells.length; ci++) {
+          var nextBoard = cloneBoard(candidate.board);
+          var next = place(nextBoard, cells[ci], tray[gi], burn);
+          if (!next) continue;
+          var nextMoves = next.steps.filter(function (step) { return step.t === 'move'; }).length;
+          var value = evaluate(nextBoard, candidate.points + next.points, burn) +
+            (candidate.moves + nextMoves) * 2 + 70;
+          if (!freeCells(nextBoard).length) value -= 500;
+          if (value > secondBest) secondBest = value;
+        }
+      }
+      var result = {
+        g: candidate.g, cell: candidate.cell, score: secondBest,
+        points: candidate.points, moves: candidate.moves, burned: candidate.burned
+      };
+      if (!best || result.score > best.score) best = result;
+    }
     return best;
   }
 
