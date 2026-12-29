@@ -6,11 +6,29 @@
   function buildBoardFromCounts(counts, combinations, selectedUnits, options) {
     options = options || {};
     selectedUnits = selectedUnits || [];
-    var rows = options.rows || 5, cols = options.cols || 7, total = rows * cols;
-    var width = Math.max(40, Math.min(800, Number(options.beamWidth) || 320));
-    var colors = Object.keys(counts || {}).sort();
+    if (!Array.isArray(combinations) || !Array.isArray(selectedUnits)) throw new TypeError('Некорректный список комбинаций или типов войск');
+    var rows = options.rows == null ? 5 : Math.floor(Number(options.rows));
+    var cols = options.cols == null ? 7 : Math.floor(Number(options.cols));
+    if (!Number.isFinite(rows) || !Number.isFinite(cols) || rows < 1 || cols < 1 || rows > 20 || cols > 20) throw new RangeError('Размер доски должен быть от 1 до 20 клеток по каждой стороне');
+    var total = rows * cols;
+    var width = Math.max(40, Math.min(800, Math.floor(Number(options.beamWidth) || 320)));
+    if (counts == null || typeof counts !== 'object' || Array.isArray(counts)) throw new TypeError('Количество цветков должно быть объектом');
+    var colors = Object.keys(counts).sort();
     var initial = {};
-    colors.forEach(function (c) { initial[c] = Math.max(0, Math.floor(Number(counts[c]) || 0)); });
+    colors.forEach(function (c) {
+      var amount = Number(counts[c]);
+      if (!Number.isFinite(amount) || amount < 0) throw new RangeError('Некорректное количество цветков: ' + c);
+      initial[c] = Math.floor(amount);
+    });
+    var ids = {};
+    combinations.forEach(function (combo) {
+      if (!combo || combo.id == null || ids[combo.id]) throw new TypeError('У каждой комбинации должен быть уникальный ID');
+      ids[combo.id] = true;
+      if ((combo.type !== 'horizontal' && combo.type !== 'vertical') || !Array.isArray(combo.colors) || !combo.colors.length) throw new TypeError('Некорректная комбинация ' + combo.id);
+      if (combo.colors.length > (combo.type === 'horizontal' ? cols : rows)) throw new RangeError('Комбинация ' + combo.id + ' не помещается на доске');
+      if (combo.colors.some(function (color) { return typeof color !== 'string' || !color; })) throw new TypeError('Некорректный цвет в комбинации ' + combo.id);
+      if (combo.power != null && (!Number.isFinite(Number(combo.power)) || Number(combo.power) < 0)) throw new RangeError('Некорректная мощь комбинации ' + combo.id);
+    });
     var candidates = combinations.map(function (combo, comboIndex) {
       var out = [], len = combo.colors.length;
       var directions = combo.type === 'horizontal' ? ['horizontal'] : ['vertical'];
