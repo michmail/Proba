@@ -6,6 +6,7 @@
   var SIZE = 9, BOX = 3;
 
   function normalize(shape) {
+    if (!Array.isArray(shape) || !shape.length) throw new TypeError('Фигура должна содержать клетки');
     var minR = Infinity, minC = Infinity;
     shape.forEach(function (p) { minR = Math.min(minR, p[0]); minC = Math.min(minC, p[1]); });
     return shape.map(function (p) { return [p[0] - minR, p[1] - minC]; })
@@ -97,7 +98,19 @@
   function plan(board, pieces, options) {
     options = options || {};
     if (!validBoard(board)) throw new TypeError('Поле должно быть массивом 9×9');
-    var slots = pieces.map(function (shape, index) { return shape && shape.length ? { shape: shape, index: index } : null; })
+    if (!Array.isArray(pieces)) throw new TypeError('Фигуры должны быть массивом');
+    pieces.forEach(function (shape, index) {
+      if (shape == null) return;
+      if (!Array.isArray(shape) || !shape.length) throw new TypeError('Фигура ' + (index + 1) + ' пуста или имеет неверный формат');
+      var cells = Object.create(null);
+      shape.forEach(function (point) {
+        if (!Array.isArray(point) || point.length !== 2 || !Number.isInteger(point[0]) || !Number.isInteger(point[1])) throw new TypeError('Некорректная клетка фигуры ' + (index + 1));
+        var k = point[0] + ',' + point[1];
+        if (cells[k]) throw new TypeError('Фигура ' + (index + 1) + ' содержит повторяющуюся клетку');
+        cells[k] = true;
+      });
+    });
+    var slots = pieces.map(function (shape, index) { return shape && shape.length ? { shape: normalize(shape), index: index } : null; })
       .filter(Boolean);
     var width = Math.max(20, Math.min(500, Number(options.beamWidth) || 180));
     var states = [{ board: board.map(function (row) { return row.map(function (v) { return v ? 1 : 0; }); }), remaining: slots, moves: [], points: 0, value: heuristic(board) }];
