@@ -37,7 +37,7 @@
     <img class="download-logo" src="../IMG_5798.jpeg" alt="MIVIX">
     <h1 class="download-title" id="downloadTitle">MIVIX для Android</h1>
     <div class="download-actions">
-      <a class="btn" id="downloadApk" href="https://vi-mix.ru/updates/mivix/mivix-5.13.1-73.apk" download="MIVIX.apk">Скачать актуальную версию</a>
+      <a class="btn" id="downloadApk" href="https://vi-mix.ru/updates/mivix/latest.apk" download="MIVIX.apk">Скачать актуальную версию</a>
       <p class="download-version" id="downloadStatus" role="status" aria-live="polite">Официальная сборка MIVIX для Android.</p>
     </div>
     <nav class="download-secondary" aria-label="Навигация">
@@ -46,6 +46,51 @@
     </nav>
   </section>
 </main>
+
+<script>
+(function(){
+  var link = document.getElementById('downloadApk');
+  var status = document.getElementById('downloadStatus');
+  var base = 'https://vi-mix.ru/updates/mivix/';
+  var cacheKey = 'mivix-download-meta-v1';
+  var ttl = 24 * 60 * 60 * 1000;
+
+  function applyMeta(meta) {
+    var version = String(meta.versionName || '').trim();
+    var code = Number(meta.versionCode);
+    if (!version || !Number.isFinite(code) || code <= 0) throw new Error('Некорректные данные версии');
+    link.href = base + 'latest.apk?v=' + encodeURIComponent(code) + '&t=' + Date.now();
+    link.download = 'MIVIX-' + version + '.apk';
+    status.textContent = 'Актуальная версия ' + version + ' · сборка ' + code + '.';
+  }
+
+  var cached = null;
+  try {
+    cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+  } catch (e) {}
+
+  if (cached && cached.meta) {
+    try { applyMeta(cached.meta); } catch (e) { cached = null; }
+  }
+
+  if (cached && Date.now() - Number(cached.checkedAt || 0) < ttl) return;
+
+  fetch(base + 'latest.json?check=' + Date.now(), {
+    cache: 'no-store',
+    headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+  }).then(function(response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  }).then(function(meta) {
+    applyMeta(meta);
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({ checkedAt: Date.now(), meta: meta }));
+    } catch (e) {}
+  }).catch(function() {
+    if (!cached) status.textContent = 'Ссылка ведёт на последнюю опубликованную сборку. Номер версии временно недоступен.';
+  });
+})();
+</script>
 <script src="../alh.js"></script>
 </body>
 </html>
