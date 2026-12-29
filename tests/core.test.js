@@ -22,6 +22,14 @@ const Flower = require('../flower-board/flower-core.js');
   const result = Hex.resolve(board, 2);
   assert.equal(result.points, 2, 'matching adjacent top layers must burn at threshold');
   assert.equal(Hex.totalTiles(board), 0, 'burned tiles must be removed');
+  const openBoard = Hex.makeBoard(1);
+  openBoard.cells.forEach(cell => { cell.st = 'open'; cell.stack = []; });
+  const tray = [[1, 1], [2, 2], [3, 3]];
+  const before = openBoard.cells.map(cell => cell.stack.slice());
+  const move = Hex.bestMove(openBoard, tray, 3);
+  assert.ok(move && move.g >= 0 && move.g < 3, 'hex lookahead must return a valid tray slot');
+  assert.ok(Hex.canPlace(openBoard, move.cell), 'hex lookahead must return a free cell');
+  assert.deepEqual(openBoard.cells.map(cell => cell.stack), before, 'hex search must not mutate the source board');
 })();
 
 (function amberMath() {
