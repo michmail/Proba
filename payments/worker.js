@@ -1,7 +1,6 @@
 const PRICE="300.00",CURRENCY="RUB",PLAN_DAYS=30;
 const cors=env=>({"Access-Control-Allow-Origin":env.ALLOW_ORIGIN||"https://vi-mix.ru","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"});
 function json(data,status,env){return new Response(JSON.stringify(data),{status:status||200,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...cors(env)}});}
-function emailOK(v){return typeof v==="string"&&v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function auth(env){if(!env.YOOKASSA_SHOP_ID||!env.YOOKASSA_SECRET_KEY)throw Error("YooKassa secrets missing");return "Basic "+btoa(env.YOOKASSA_SHOP_ID+":"+env.YOOKASSA_SECRET_KEY);}
 async function yoo(env,path,options){const r=await fetch("https://api.yookassa.ru/v3/"+path,{...options,headers:{"Authorization":auth(env),"Content-Type":"application/json",...(options&&options.headers||{})}});const b=await r.json().catch(()=>({}));if(!r.ok)throw Error("YooKassa HTTP "+r.status);return b;}
 function b64(bytes){let s="";for(const x of bytes)s+=String.fromCharCode(x);return btoa(s);}
@@ -11,16 +10,14 @@ async function hash(v){return b64(new Uint8Array(await crypto.subtle.digest("SHA
 async function key(env){if(!env.TOKEN_ENCRYPTION_KEY)throw Error("TOKEN_ENCRYPTION_KEY missing");const k=unb64(env.TOKEN_ENCRYPTION_KEY);if(k.length!==32)throw Error("TOKEN_ENCRYPTION_KEY must decode to 32 bytes");return crypto.subtle.importKey("raw",k,{name:"AES-GCM"},false,["encrypt","decrypt"]);}
 async function seal(v,env){const iv=crypto.getRandomValues(new Uint8Array(12)),k=await key(env),c=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(v));return b64(new Uint8Array([...iv,...new Uint8Array(c)]));}
 async function unseal(v,env){const a=unb64(v),iv=a.slice(0,12),k=await key(env),c=await crypto.subtle.decrypt({name:"AES-GCM",iv},k,a.slice(12));return new TextDecoder().decode(c);}
-function receipt(env,email,amount,description){const vat=Number(env.RECEIPT_VAT_CODE);if(!Number.isInteger(vat)||vat<1||vat>6)throw Error("RECEIPT_VAT_CODE missing");const r={customer:{email},items:[{description,quantity:"1.00",amount:{value:amount,currency:CURRENCY},vat_code:vat,payment_mode:"full_payment",payment_subject:"service"}]};if(env.RECEIPT_TAX_SYSTEM_CODE)r.tax_system_code=Number(env.RECEIPT_TAX_SYSTEM_CODE);return r;}
 async function createPayment(req,env){
  let x;try{x=await req.json()}catch{return json({error:"Некорректный JSON"},400,env);}
- if(!emailOK(x.email))return json({error:"Укажите корректный email"},400,env);
  if(x.plan!=="30d"||x.agree!==true)return json({error:"Тариф или согласие не подтверждены"},400,env);
- const id=crypto.randomUUID(),email=x.email.trim().toLowerCase();
+ const id=crypto.randomUUID(),email="";
  await env.DB.prepare("INSERT INTO orders(order_id,email,plan,amount,currency,status,created_at) VALUES(?,?,'30d',?,?,'creating',?)").bind(id,email,PRICE,CURRENCY,new Date().toISOString()).run();
  try{
   const back=new URL("/tarif/",env.PUBLIC_SITE_URL||"https://vi-mix.ru");back.searchParams.set("order",id);
-  const pay=await yoo(env,"payments",{method:"POST",headers:{"Idempotence-Key":id},body:JSON.stringify({amount:{value:PRICE,currency:CURRENCY},capture:true,confirmation:{type:"redirect",return_url:back.toString()},description:"Доступ к приложению MIVIX на 30 дней",metadata:{order_id:id,plan:"30d"},receipt:receipt(env,email,PRICE,"Доступ к приложению MIVIX на 30 дней")})});
+  const pay=await yoo(env,"payments",{method:"POST",headers:{"Idempotence-Key":id},body:JSON.stringify({amount:{value:PRICE,currency:CURRENCY},capture:true,confirmation:{type:"redirect",return_url:back.toString()},description:"Доступ к приложению MIVIX на 30 дней",metadata:{order_id:id,plan:"30d"}})});
   if(!pay.id||!pay.confirmation||!pay.confirmation.confirmation_url)throw Error("Incomplete payment response");
   await env.DB.prepare("UPDATE orders SET payment_id=?,status='pending' WHERE order_id=? AND status='creating'").bind(pay.id,id).run();
   return json({confirmationUrl:pay.confirmation.confirmation_url,orderId:id},200,env);
@@ -28,16 +25,15 @@ async function createPayment(req,env){
 }
 async function createSupportPayment(req,env){
  let x;try{x=await req.json()}catch{return json({error:"Некорректный JSON"},400,env);}
- if(!emailOK(x.email))return json({error:"Укажите корректный email для чека"},400,env);
  if(x.agree!==true)return json({error:"Подтвердите условия поддержки"},400,env);
  const raw=String(x.amount==null?"":x.amount).trim().replace(",",".");
  if(!/^[0-9]{1,6}(?:\.[0-9]{1,2})?$/.test(raw))return json({error:"Введите сумму от 10 до 100 000 ₽"},400,env);
  const numeric=Number(raw);if(!Number.isFinite(numeric)||numeric<10||numeric>100000)return json({error:"Сумма должна быть от 10 до 100 000 ₽"},400,env);
- const amount=numeric.toFixed(2),id=crypto.randomUUID(),email=x.email.trim().toLowerCase(),description="Поддержка проекта MIVIX";
+ const amount=numeric.toFixed(2),id=crypto.randomUUID(),email="",description="Поддержка проекта MIVIX";
  await env.DB.prepare("INSERT INTO support_orders(order_id,email,amount,currency,status,created_at) VALUES(?,?,?,?,'creating',?)").bind(id,email,amount,CURRENCY,new Date().toISOString()).run();
  try{
   const back=new URL("/",env.PUBLIC_SITE_URL||"https://vi-mix.ru");back.searchParams.set("support","return");
-  const pay=await yoo(env,"payments",{method:"POST",headers:{"Idempotence-Key":id},body:JSON.stringify({amount:{value:amount,currency:CURRENCY},capture:true,confirmation:{type:"redirect",return_url:back.toString()},description,metadata:{kind:"support",order_id:id},receipt:receipt(env,email,amount,description)})});
+  const pay=await yoo(env,"payments",{method:"POST",headers:{"Idempotence-Key":id},body:JSON.stringify({amount:{value:amount,currency:CURRENCY},capture:true,confirmation:{type:"redirect",return_url:back.toString()},description,metadata:{kind:"support",order_id:id}})});
   if(!pay.id||!pay.confirmation||!pay.confirmation.confirmation_url)throw Error("Incomplete payment response");
   await env.DB.prepare("UPDATE support_orders SET payment_id=?,status='pending' WHERE order_id=? AND status='creating'").bind(pay.id,id).run();
   return json({confirmationUrl:pay.confirmation.confirmation_url,orderId:id},200,env);
