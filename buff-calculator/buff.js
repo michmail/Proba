@@ -272,28 +272,28 @@
     }
 
     function calculate() {
-        var foodCost = parseFloat(foodCostInput.value) || 0;
-        var leavesCost = parseFloat(leavesCostInput.value) || 0;
-        var waterCost = parseFloat(waterCostInput.value) || 0;
-        var mushroomsCost = parseFloat(mushroomsCostInput.value) || 0;
-        var buildTimePerUnit = parseFloat(buildTimeInput.value) || 0;
+        var foodCost = Math.max(0, parseFloat(foodCostInput.value) || 0);
+        var leavesCost = Math.max(0, parseFloat(leavesCostInput.value) || 0);
+        var waterCost = Math.max(0, parseFloat(waterCostInput.value) || 0);
+        var mushroomsCost = Math.max(0, parseFloat(mushroomsCostInput.value) || 0);
+        var buildTimePerUnit = Math.max(0, parseFloat(buildTimeInput.value) || 0);
         var powerPerUnit = tierPower[currentTier] || 0;
 
         var unitsForBuff = 0;
         if (currentMode === 'time') {
-            var speedupHours = parseFloat(speedupHoursInput.value) || 0;
+            var speedupHours = Math.max(0, parseFloat(speedupHoursInput.value) || 0);
             var speedupSeconds = speedupHours * 3600;
             unitsForBuff = buildTimePerUnit > 0 ? Math.floor(speedupSeconds / buildTimePerUnit) : 0;
         } else {
-            var powerBuff = parseFloat(powerBuffInput.value) || 0;
+            var powerBuff = Math.max(0, parseFloat(powerBuffInput.value) || 0);
             unitsForBuff = powerBuff > 0 && powerPerUnit > 0 ? Math.ceil(powerBuff / powerPerUnit) : 0;
         }
 
-        var totalFood = Math.round(foodCost * unitsForBuff);
-        var totalLeaves = Math.round(leavesCost * unitsForBuff);
-        var totalWater = Math.round(waterCost * unitsForBuff);
-        var totalMushrooms = Math.round(mushroomsCost * unitsForBuff);
-        var totalSeconds = Math.round(buildTimePerUnit * unitsForBuff);
+        var totalFood = Math.ceil(foodCost * unitsForBuff);
+        var totalLeaves = Math.ceil(leavesCost * unitsForBuff);
+        var totalWater = Math.ceil(waterCost * unitsForBuff);
+        var totalMushrooms = Math.ceil(mushroomsCost * unitsForBuff);
+        var totalSeconds = Math.ceil(buildTimePerUnit * unitsForBuff);
         var totalHours = totalSeconds / 3600;
         var totalDays = totalHours / 24;
         var totalPowerValue = unitsForBuff * powerPerUnit;
