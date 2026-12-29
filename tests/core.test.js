@@ -8,7 +8,7 @@ const Tetra = require('../tetramino/tetramino-core.js');
 const Flower = require('../flower-board/flower-core.js');
 
 (function sortSolver() {
-  const state = [['a', 'b'], ['b'], []];
+  const state = [['a', 'b'], ['b', 'a'], [], []];
   const result = Sort.solve(state, 2, { maxNodes: 50000, w: 1 });
   assert.equal(result.ok, true, 'simple sort puzzle must be solvable');
   assert.equal(Sort.verify(state, result.moves, 2, false), true, 'returned moves must reach a solved state');
@@ -23,6 +23,8 @@ const Flower = require('../flower-board/flower-core.js');
   const invalid = Sort.solve([['a', 'z'], []], 4);
   assert.equal(invalid.status, 'invalid', 'invalid colour input must be rejected before search');
   assert.equal(Sort.verify(state, [[99, 0, 1]], 2, false), false, 'route verifier must reject out-of-range tube indexes');
+  assert.equal(Sort.solve([['a'], [], []], 2).status, 'invalid', 'incomplete known colour sets must not be reported as solved');
+  assert.equal(Sort.isSolved([['a'], [], []], 2), false, 'a partial single-colour tube is not a completed tube');
 
   // Deterministic generated states: every returned plan must replay legally.
   for (let seed = 1; seed <= 4; seed++) {
