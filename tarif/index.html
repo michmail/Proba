@@ -139,14 +139,10 @@
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Без регистрации и личного кабинета на сайте</li>
           <li><svg class="i" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Поддержка по email</li>
         </ul>
-        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. Укажите email для связи по заказу и получения чека. После подтверждения оплаты токен можно использовать в приложении MIVIX.</p>
+        <p class="pay-small" style="margin-top:12px">На сайте нет регистрации и входа. После подтверждения оплаты токен можно использовать в приложении MIVIX.</p>
       </div>
       <form class="pay-form" id="payForm" novalidate>
-        <div class="ctl">
-          <label class="ctl-label" for="payEmail">Email для связи по заказу и получения чека</label>
-          <input class="input" type="email" id="payEmail" name="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required>
-        </div>
-        <label class="check"><input type="checkbox" name="agree"> <span>Я прочитал(а) и принимаю <a href="../oferta/">публичную оферту</a> и <a href="../privacy/">политику конфиденциальности</a></span></label>
+<label class="check"><input type="checkbox" name="agree"> <span>Я прочитал(а) и принимаю <a href="../oferta/">публичную оферту</a> и <a href="../privacy/">политику конфиденциальности</a></span></label>
         <button class="btn" type="submit" id="payBtn"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-bolt"/></svg>Получить токен доступа — 300 ₽</button>
         <p class="pay-note" id="payNote" role="status" aria-live="polite" hidden></p>
         <div class="token-result" id="tokenResult" hidden aria-live="polite"></div>
@@ -169,7 +165,7 @@
   <section class="card panel" aria-labelledby="howTitle">
     <h2 class="panel-title" id="howTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-share"/></svg></span><span class="grow">Как получить токен после оплаты</span></h2>
     <ol class="steps">
-      <li><span>Укажите email для связи по заказу и получения чека, затем примите документы.</span></li>
+      <li><span>Примите документы перед оплатой.</span></li>
       <li><span>Оплатите на защищённой странице ЮKassa — доступные способы оплаты показаны на ней.</span></li>
       <li><span>После подтверждения платежа YooKassa сайт автоматически создаст персональный токен доступа.</span></li>
       <li><span>Токен будет показан на странице заказа — его можно будет скопировать и использовать в приложении.</span></li>
@@ -184,7 +180,7 @@
 
   <section class="card panel" aria-labelledby="faqTitle">
     <h2 class="panel-title" id="faqTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg></span><span class="grow">Частые вопросы</span></h2>
-    <details class="faq-item"><summary>Нужна ли регистрация и пароль?</summary><div class="faq-body">Нет. На сайте нет регистрации и входа. Для оформления платежа нужен только email для чека.</div></details>
+    <details class="faq-item"><summary>Нужна ли регистрация и пароль?</summary><div class="faq-body">Нет. На сайте нет регистрации и входа. Для оформления платежа достаточно принять документы.</div></details>
     <details class="faq-item"><summary>Что будет через 30 дней?</summary><div class="faq-body">Срок действия токена закончится. Для продления потребуется новая оплата; автоматических списаний нет.</div></details>
     <details class="faq-item"><summary>Когда появится приложение для скачивания?</summary><div class="faq-body">Ссылку на установочный файл добавим после подключения приложения к серверной проверке токена.</div></details>
     <details class="faq-item"><summary>Это официальный продукт игры?</summary><div class="faq-body">Нет. Это независимый помощник для игроков, он не связан с разработчиками Ant Legion. Правила игры и последствия их нарушения — на стороне игрока, подробности в <a href="../oferta/">оферте</a>.</div></details>
@@ -193,7 +189,7 @@
 
   <section class="card panel doc" aria-labelledby="whoTitle">
     <h2 class="panel-title" id="whoTitle"><span class="mini-hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg></span><span class="grow">Кто оказывает услугу</span></h2>
-    <p>Самозанятый (плательщик налога на профессиональный доход) <b>Поляков Михаил Сергеевич</b>, ИНН 390706748731. Продавец формирует чек в приложении «Мой налог» после оплаты и отправляет его на указанный email.</p>
+    <p>Самозанятый (плательщик налога на профессиональный доход) <b>Поляков Михаил Сергеевич</b>, ИНН 390706748731. Продавец формирует необходимые документы в приложении «Мой налог» после оплаты.</p>
     <div class="doc-links"><a class="btn btn-sm btn-ghost" href="../contacts/">Контакты и реквизиты</a><a class="btn btn-sm btn-ghost" href="../oferta/">Публичная оферта</a><a class="btn btn-sm btn-ghost" href="../privacy/">Политика конфиденциальности</a></div>
   </section>
 </main>
