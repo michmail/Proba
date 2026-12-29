@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Справочник событий Ant Legion — MIVIX</title>
+<meta name="description" content="Справочник регулярных, альянсовых и сезонных событий Ant Legion: что происходит в каждом режиме и какие игровые системы задействованы.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbf3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/jpeg" href="../IMG_5798.jpeg">
+<link rel="apple-touch-icon" href="../IMG_5798.jpeg">
+<link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<script>
+(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('alh-theme');if(t==='dark'||t==='light')r.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../tool-page.css">
+<link rel="stylesheet" href="../legal.css">
+<link rel="stylesheet" href="events.css">
+<script src="../site-config.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">К содержимому</a>
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-in">
+      <a class="brand" href="../" aria-label="MIVIX — на главную"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg><span>MIVIX</span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li><a class="nav-link" href="../buff-calculator/"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg>Калькулятор войск</a></li>
+        <li><a class="nav-link" href="./" aria-current="page"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg>События Ant Legion</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="i i-sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+      </button>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><svg class="i i-open" aria-hidden="true"><use href="../icons.svg#i-menu"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Главное меню">
+      <ul>
+        <li><a class="nav-link" href="../"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg>Главная</a></li>
+        <li><a class="nav-link" href="../buff-calculator/"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-calc"/></svg>Калькулятор войск</a></li>
+        <li><a class="nav-link" href="./" aria-current="page"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg>События Ant Legion</a></li>
+        <li><a class="nav-link" href="../#community" data-link="vk"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg>Сообщество</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container tool-page">
+  <nav class="crumbs" aria-label="Вы здесь"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">События Ant Legion</span></nav>
+  <header class="tool-head">
+    <span class="hex"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-book"/></svg></span>
+    <div><h1>Справочник событий Ant Legion</h1><p>Разобрал основные регулярные, альянсовые и сезонные режимы. Здесь объяснено, что проверять в каждом событии и какие инструменты MIVIX могут пригодиться.</p></div>
+  </header>
+
+  <div class="events-notice">
+    <svg class="i" aria-hidden="true"><use href="../icons.svg#i-info"/></svg>
+    <p><b>Важно:</b> расписание, названия этапов, очки и требования могут отличаться между серверами и обновлениями. Перед действиями всегда сверяйтесь с текущим экраном события в игре. Это справочник механик, а не гарантированный календарь.</p>
+  </div>
+
+  <section class="events-section" aria-labelledby="growthTitle">
+    <div class="events-section-head"><span class="eyebrow">Развитие аккаунта</span><h2 id="growthTitle">События развития и улучшений</h2></div>
+    <div class="events-grid">
+      <article class="card panel event-card"><span class="event-kind">Многоэтапное</span><h3>Ace Ant</h3><p>Серия этапов с разными целями развития. Встречаются сбор ресурсов, строительство и исследования, охота, тренировка войск и повышение общей боевой мощи.</p><p class="event-tip"><b>Что проверить:</b> какой именно показатель засчитывается в активном этапе — завершённые действия, прирост показателя или получение предметов.</p><a href="../buff-calculator/">Калькулятор войск и ускорений →</a></article>
+      <article class="card panel event-card"><span class="event-kind">Ротационные задания</span><h3>Breakthrough</h3><p>Набор меняющихся целей. Состав заданий может обновляться в течение события, поэтому заранее считать его по одному постоянному списку нельзя.</p><p class="event-tip"><b>Что проверить:</b> текущую задачу, её счётчик и срок до смены этапа.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Улучшения</span><h3>Improve Gear / Genes / Cells / Totem</h3><p>Этапы, связанные с улучшением соответствующей системы и получением материалов для неё. Важно различать очки за само улучшение и очки за получение материалов.</p><p class="event-tip"><b>Что проверить:</b> засчитывается ли повышение уровня, рост CP или получение предмета.</p><a href="../legacy/">Справочник наследий →</a></article>
+      <article class="card panel event-card"><span class="event-kind">Развитие</span><h3>Legacy</h3><p>Активность вокруг наследий и материалов их улучшения. Условия начисления очков нужно смотреть в конкретном задании события.</p><a href="../legacy/">Открыть справочник наследий →</a></article>
+      <article class="card panel event-card"><span class="event-kind">Развитие</span><h3>Snail and Cell</h3><p>Сочетает развитие улитки и систему клеток. В заданиях могут учитываться очки улитки, клетки или материалы улучшения.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Персональные задания</span><h3>Personal Activity / Ant Quiz</h3><p>Персональная активность строится вокруг выполнения ежедневных задач. Ant Quiz — отдельная викторина с вопросами и наградами за ответы.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Тренировка</span><h3>Army Expansion / Troop Training</h3><p>Этапы, связанные с подготовкой войск. В разных заданиях может учитываться количество обученных юнитов, прирост мощи или использование ускорений.</p><p class="event-tip"><b>Что проверить:</b> не переносите условия одного этапа на другой — ориентируйтесь на формулировку в игре.</p><a href="../buff-calculator/">Рассчитать время и ресурсы →</a></article>
+      <article class="card panel event-card"><span class="event-kind">Материалы</span><h3>Diligent Will</h3><p>Отдельные задания, в которых учитывается соответствующий предмет. Проверяйте, засчитывается ли получение предмета или его применение.</p></article>
+    </div>
+  </section>
+
+  <section class="events-section" aria-labelledby="allianceTitle">
+    <div class="events-section-head"><span class="eyebrow">Командные режимы</span><h2 id="allianceTitle">События альянса и карты</h2></div>
+    <div class="events-grid">
+      <article class="card panel event-card"><span class="event-kind">Альянс</span><h3>Predator Invasion</h3><p>Оборона альянсовой территории от последовательных волн противников. Результат зависит от совместной готовности участников и защиты гарнизона.</p><p class="event-tip"><b>Что проверить:</b> время старта, сложность, правила участия и требования к защите.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Альянс</span><h3>Strike First</h3><p>Командная активность, связанная с совместными походами и участием в групповых атаках. Важны координация альянса и условия начисления очков.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Территория</span><h3>Stump / Global Stump</h3><p>Соревнование альянсов за контроль над ключевой территорией. Учитываются действия на поле события и время контроля; формат зависит от этапа развития сервера.</p><p class="event-tip"><b>Что проверить:</b> правила конкретного сезона, доступные зоны, условия начисления очков и восстановления.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Межсерверное</span><h3>Conquest</h3><p>Соревнование между группами серверов. В режиме могут сочетаться задачи на карте и командное противостояние. В обновлениях разработчики меняли подбор соперников, поэтому старые схемы матчмейкинга могут устареть.</p><p class="event-tip"><b>Что проверить:</b> актуальную группу соперников и правила именно текущего запуска.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Альянс</span><h3>Territory War</h3><p>Событие с последовательными целями на карте и общим результатом альянса. Участникам важно понимать расписание волн и критерии засчитывания участия.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Командное состязание</span><h3>Pollen</h3><p>Командное событие альянсов с набором очков и общим результатом. Конкретные задания и пороги наград показываются в интерфейсе текущего запуска.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Альянсовые задания</span><h3>Alliance Showdown</h3><p>Система заданий и личного вклада участников в общий результат альянса. Смена альянса во время активных заданий может влиять на прогресс — проверяйте правила события.</p></article>
+    </div>
+  </section>
+
+  <section class="events-section" aria-labelledby="minigameTitle">
+    <div class="events-section-head"><span class="eyebrow">Отдельные активности</span><h2 id="minigameTitle">Мини-игры и сбор ресурсов</h2></div>
+    <div class="events-grid">
+      <article class="card panel event-card"><span class="event-kind">Мини-игра</span><h3>Bug Flipper</h3><p>Игра на память: нужно находить совпадающие пары карточек. В результатах может учитываться время прохождения.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Сбор</span><h3>Spoore Meadow</h3><p>Временная активность на карте, связанная со сбором спор с грибов. Смотрите длительность окна события и правила начисления личных очков.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Очки активности</span><h3>Food Tussle</h3><p>На карте появляется специальная цель с едой. Участники получают очки события за действия с этой целью; внешний вид и условия могут меняться.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Боссы</span><h3>Specialized Ant Operations</h3><p>Серии испытаний, в которых требуется подобрать специализированных муравьёв под условия этапа и набрать результат против босса.</p><p class="event-tip"><b>Что проверить:</b> требуемые типы муравьёв, ограничения попыток и пороги личных наград.</p><a href="../adventures/">Подбор отряда →</a></article>
+    </div>
+  </section>
+
+  <section class="events-section" aria-labelledby="seasonTitle">
+    <div class="events-section-head"><span class="eyebrow">Сезонные обновления</span><h2 id="seasonTitle">Временные режимы и новые системы</h2></div>
+    <div class="events-grid">
+      <article class="card panel event-card"><span class="event-kind">Сезонный режим</span><h3>Monsoon Season</h3><p>Сезонный режим с противостоянием фракций в особой игровой зоне. Условия и награды привязаны к текущему сезону.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Миграция / сезон</span><h3>Deadly Volcano</h3><p>Режим, связанный с миграционным прелюдом и вулканической зоной. Состав механик и доступность зависят от обновления и состояния сервера.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Событие</span><h3>Nature's Furnace</h3><p>Временная активность с переработкой лишних предметов в выбранные ресурсы или полезные материалы. Перед обменом внимательно проверяйте курс и список наград в игре.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Кризисное событие</span><h3>Ancient Dragon</h3><p>Обновление добавляло сюжетный кризис и связанный с ним контент. Доступность и этапы зависят от текущей версии.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Исследование</span><h3>Abandoned Cave Exploration</h3><p>Временное исследовательское событие, связанное с получением коллекционных наград. Проверяйте этапы и условия открытия в игровом интерфейсе.</p></article>
+      <article class="card panel event-card"><span class="event-kind">Постоянная система</span><h3>Spice Challenges</h3><p>В последних заметках обновления упоминается постоянная функция: выполнение испытаний приносит Spice, которые обмениваются на награды.</p></article>
+    </div>
+  </section>
+
+  <section class="card panel events-checklist">
+    <h2 class="panel-title">Как не ошибиться перед началом события</h2>
+    <ol>
+      <li>Откройте описание текущего события и проверьте его этап и таймер.</li>
+      <li>Посмотрите, за что начисляются очки: действие, завершение, прирост CP или получение предмета.</li>
+      <li>Проверьте лимиты попыток, доступные награды и требования к альянсу.</li>
+      <li>Сверьте значения с игрой — старые таблицы и календари могут быть неактуальны.</li>
+    </ol>
+    <div class="events-links"><a class="btn btn-sm" href="../buff-calculator/">Калькулятор войск</a><a class="btn btn-sm btn-ghost" href="../adventures/">Подбор отряда</a><a class="btn btn-sm btn-ghost" href="../legacy/">Наследия</a></div>
+  </section>
+
+  <section class="events-sources">
+    <h2>Источники и актуальность</h2>
+    <p>Названия и базовые описания регулярных событий сверены с публичным сообществом игроков; список сезонных режимов и новых систем — с заметками обновлений игры. Старые руководства могут не учитывать последние изменения.</p>
+    <ul>
+      <li><a href="https://ant-legion-for-the-swarm-event-guide.webador.com/" target="_blank" rel="noopener noreferrer">Публичный справочник событий сообщества</a> — базовые механики регулярных событий.</li>
+      <li><a href="https://apps.apple.com/us/app/ant-legion/id1584078447" target="_blank" rel="noopener noreferrer">Страница Ant Legion в App Store</a> — заметки официальных обновлений.</li>
+    </ul>
+    <p class="events-disclaimer">MIVIX — неофициальный справочный проект игроков и не связан с разработчиками Ant Legion. Названия в игре могут отличаться из-за локализации.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <a class="brand" href="../"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="../icons.svg#logo"/></svg><span>MIVIX</span></a>
+      <div class="footer-love"><svg class="i" aria-hidden="true"><use href="../icons.svg#i-heart"/></svg>С любовью к стратегиям и муравьям</div>
+      <div class="footer-copy">MIVIX 2026–2027</div>
+    </div>
+    <nav class="footer-copy footer-links" aria-label="Документы"><a href="../tarif/">Тариф и оплата</a><a href="../oferta/">Публичная оферта</a><a href="../privacy/">Политика конфиденциальности</a><a href="../contacts/">Контакты и реквизиты</a></nav>
+    <p class="footer-note">Неофициальный справочник для игроков Ant Legion.</p>
+  </div>
+</footer>
+<div class="pwa-bar" id="pwaBar" role="dialog" aria-label="Установка приложения" hidden></div>
+<script src="../alh.js"></script>
+<script src="../pwa-install.js"></script>
+</body>
+</html>
