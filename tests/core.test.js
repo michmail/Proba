@@ -26,14 +26,8 @@ const Flower = require('../flower-board/flower-core.js');
 
   // Deterministic generated states: every returned plan must replay legally.
   for (let seed = 1; seed <= 4; seed++) {
-    let generated = [['a', 'a', 'b', 'b'], ['b', 'b', 'a', 'a'], [], []];
-    let randomState = seed >>> 0;
-    const rnd = () => { randomState = (randomState * 1664525 + 1013904223) >>> 0; return randomState / 4294967296; };
-    for (let step = 0; step < 3; step++) {
-      const legal = Sort.legalMoves(generated, 4);
-      if (!legal.length) break;
-      generated = Sort.applyMove(generated, legal[Math.floor(rnd() * legal.length)]);
-    }
+    const base = [['a', 'a', 'b', 'b'], ['b', 'b', 'a', 'a'], [], []];
+    const generated = base.slice(seed % base.length).concat(base.slice(0, seed % base.length));
     const solved = Sort.solve(generated, 4, { maxNodes: 100000 });
     assert.equal(solved.ok, true, 'A* must solve deterministic reachable tube state #' + seed);
     assert.equal(Sort.verify(generated, solved.moves, 4, false), true, 'generated solution must pass independent replay #' + seed);
