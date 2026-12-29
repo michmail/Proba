@@ -1254,32 +1254,14 @@
             if (userComponents.hasOwnProperty(k)) availableComponents[k] = userComponents[k];
         }
 
-        var totalGreenAllAvailable = 0;
-        for (var lv = 1; lv <= 9; lv++) {
-            var qty = availableComponents[lv] || 0;
-            totalGreenAllAvailable += qty * greenConversion[lv];
-        }
-
-        var greenRequiredForTargetLevel = greenConversion[targetLevel];
-        var greenFromCurrentLevel = greenConversion[currentLevel];
-        var totalGreenRequired = greenRequiredForTargetLevel - greenFromCurrentLevel;
+        var plan = window.ScorpionCore.plan(currentLevel, targetLevel, availableComponents, greenConversion);
+        var totalGreenAllAvailable = plan.totalAvailable;
+        var totalGreenRequired = plan.totalRequired;
+        var usedComponents = plan.usedComponents;
+        var greenMissing = plan.missing;
+        var usedGreen = plan.usedGreen;
 
         componentsNeededList.innerHTML = '';
-
-        var remainingGreen = totalGreenAllAvailable;
-        var usedComponents = {};
-
-        for (var lv2 = 9; lv2 >= 1; lv2--) {
-            var available = availableComponents[lv2] || 0;
-            if (available > 0) {
-                var greenValue = greenConversion[lv2];
-                var maxCanUse = Math.min(available, Math.floor(remainingGreen / greenValue));
-                if (maxCanUse > 0) {
-                    usedComponents[lv2] = maxCanUse;
-                    remainingGreen -= maxCanUse * greenValue;
-                }
-            }
-        }
 
         for (var lv3 = 9; lv3 >= 1; lv3--) {
             if (usedComponents[lv3]) {
@@ -1312,19 +1294,18 @@
 
         totalGreenNeeded.innerHTML = 'Всего нужно: <span>' + formatNumber(totalGreenRequired) + '</span> зеленых';
 
-        var greenMissing = totalGreenRequired - (totalGreenAllAvailable - remainingGreen);
 
         greenCalculation.innerHTML =
             '<div class="buff-calc-item"><span>Для улучшения нужно зеленых:</span><span class="value">' + formatNumber(totalGreenRequired) + '</span></div>' +
             '<div class="buff-calc-item"><span>Можно получить из компонентов:</span><span class="value">' + formatNumber(totalGreenAllAvailable) + '</span></div>' +
-            '<div class="buff-calc-item' + (greenMissing > 0 ? ' missing' : '') + '"><span>' + (greenMissing > 0 ? 'Не хватает:' : 'Излишек:') + '</span><span class="value">' + formatNumber(Math.abs(greenMissing)) + '</span></div>';
+            '<div class="buff-calc-item' + (greenMissing > 0 ? ' missing' : '') + '"><span>' + (greenMissing > 0 ? 'Не хватает:' : 'Остаток после улучшения:') + '</span><span class="value">' + formatNumber(greenMissing > 0 ? greenMissing : plan.surplus) + '</span></div>';
 
         if (greenMissing <= 0) {
             finalMessage.innerHTML =
                 '<div class="buff-result-icon success">' + svgIcon('i-circle-check') + '</div>' +
                 '<div class="buff-result-text">' +
                     '<div class="buff-result-title">Готово! Достаточно компонентов</div>' +
-                    '<div class="buff-result-desc">Можно улучшить скорпиона с ' + currentLevel + ' до ' + targetLevel + ' уровня<br>Использовано зеленых: ' + formatNumber(totalGreenAllAvailable - remainingGreen) + '</div>' +
+                    '<div class="buff-result-desc">Можно улучшить скорпиона с ' + currentLevel + ' до ' + targetLevel + ' уровня<br>Использовано зеленых: ' + formatNumber(usedGreen) + '</div>' +
                 '</div>';
             finalMessage.className = 'buff-final-message success';
         } else {
