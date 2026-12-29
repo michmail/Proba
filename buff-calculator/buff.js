@@ -211,6 +211,28 @@
         }
     }
 
+    function updateTierInfo() {
+        var info = document.getElementById('tier14Info');
+        if (!info) return;
+        if (currentTier !== 14) {
+            info.hidden = true;
+            info.textContent = '';
+            return;
+        }
+        var type = troopTypeSelect ? troopTypeSelect.value : 'fighter';
+        var detail = tier14Details[type];
+        if (!detail) {
+            info.hidden = false;
+            info.textContent = 'Для выбранного типа войск нет подтверждённой карточки T14.';
+            return;
+        }
+        info.hidden = false;
+        info.textContent = 'T14 · Мутант: HP ' + detail.hp + ' · урон ' + detail.damage +
+            ' · скорость ' + detail.speed + ' · груз ' + detail.carry +
+            ' · найм ' + detail.recruitMinutes + ' мин. Стоимость: ' + detail.cost +
+            '. ММ, секреции и алмазная ставка не подтверждены.';
+    }
+
     function setActiveTier(tier) {
         if (!tierButtonsContainer) return;
         var buttons = tierButtonsContainer.querySelectorAll('.buff-tier-btn');
@@ -218,11 +240,19 @@
             buttons[i].classList.toggle('active', parseInt(buttons[i].dataset.tier) === tier);
         }
         currentTier = tier;
+        updateTierInfo();
         calculate();
         saveState();
     }
 
     function setupModeSwitcher() {
+        if (troopTypeSelect) {
+            troopTypeSelect.addEventListener('change', function () {
+                updateTierInfo();
+                createTierButtons();
+            });
+        }
+
         if (modeButtons) {
             for (var i = 0; i < modeButtons.length; i++) {
                 modeButtons[i].addEventListener('click', function () {
