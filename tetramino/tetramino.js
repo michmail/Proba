@@ -350,6 +350,8 @@ async function runAutoPlace() {
 
     const activePieces = deck.map(key => key && SHAPES[key] ? SHAPES[key] : null);
     const plan = TetraCore.plan(board, activePieces, { beamWidth: 180 });
+    totalMoves = moves + plan.placed;
+    renderBoard();
     if (!plan.moves.length) {
       deck = [null, null, null];
       renderDeck();
@@ -359,7 +361,7 @@ async function runAutoPlace() {
     // Планировщик рассматривает все порядки фигур и несколько ходов вперёд.
     const mv = plan.moves[0];
     const idx = mv.pieceIndex;
-    history.push({ board: board.map(row => row.slice()), score, moves, deck: deck.slice() });
+    history.push({ board: board.map(row => row.slice()), score, moves, totalMoves, deck: deck.slice() });
 
     place(mv.shape, mv.r, mv.c, 1);
     score += clearCompletedLines();
@@ -396,7 +398,7 @@ function newGame() {
 function undo() {
   const last = history.pop();
   if (!last) return;
-  board = last.board; score = last.score; moves = last.moves; deck = last.deck;
+  board = last.board; score = last.score; moves = last.moves; totalMoves = last.totalMoves == null ? moves + last.deck.filter(Boolean).length : last.totalMoves; deck = last.deck;
   renderBoard(); renderDeck();
   if (repeatBtn) repeatBtn.disabled = history.length === 0;
 }
