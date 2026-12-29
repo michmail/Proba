@@ -1,0 +1,42 @@
+name: Publish latest MIVIX Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - app-release.apk
+      - .github/workflows/publish-android.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-mivix-android
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check APK
+        run: |
+          test -s app-release.apk
+          file app-release.apk | grep -q 'Android package'
+
+      - name: Publish or update stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-latest"
+          NOTES="Автоматически обновляемая сборка MIVIX для Android. Файл заменяется при каждом обновлении app-release.apk в main."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "app-release.apk#MIVIX.apk" --clobber
+            gh release edit "$TAG" --title "MIVIX — актуальная версия" --notes "$NOTES"
+          else
+            gh release create "$TAG" "app-release.apk#MIVIX.apk" --title "MIVIX — актуальная версия" --notes "$NOTES"
+          fi
