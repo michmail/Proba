@@ -168,7 +168,7 @@
   function validateState(state, cap) {
     if (!Array.isArray(state) || state.length < 2) return 'Нужно минимум две колбы';
     if (!Number.isInteger(cap) || cap < 1) return 'Некорректная вместимость колбы';
-    var allowed = {};
+    var allowed = Object.create(null);
     COLORS.forEach(function (color) { allowed[color.k] = true; });
     allowed[UNKNOWN] = true;
     var counts = {}, unknown = 0;
