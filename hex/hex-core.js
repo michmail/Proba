@@ -21,7 +21,8 @@
   function rng(seed) { var s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
   function makeBoard(R) {
-    R = R == null ? 3 : R;
+    R = R == null ? 3 : Math.floor(Number(R));
+    if (!Number.isFinite(R) || R < 1 || R > 8) throw new RangeError('Радиус поля должен быть от 1 до 8');
     var cells = [], idx = {}, q, r;
     for (q = -R; q <= R; q++) for (r = Math.max(-R, -q - R); r <= Math.min(R, -q + R); r++) {
       var d = Math.max(Math.abs(q), Math.abs(r), Math.abs(-q - r));
@@ -48,7 +49,9 @@
 
   // Доводит поле до устойчивого состояния. Возвращает {points, steps:[{t:'move'|'burn',...}]}
   function resolve(b, burn) {
-    burn = burn || BURN;
+    if (!b || !Array.isArray(b.cells) || !Array.isArray(b.nb) || b.cells.length !== b.nb.length) throw new TypeError('Некорректное игровое поле');
+    burn = burn == null ? BURN : Math.floor(Number(burn));
+    if (!Number.isFinite(burn) || burn < 1 || burn > MAXH) throw new RangeError('Порог сгорания должен быть от 1 до ' + MAXH);
     var points = 0, steps = [], guard = 0, changed = true;
     while (changed && guard++ < 2000) {
       changed = false;
@@ -76,19 +79,22 @@
         }
       }
     }
+    if (changed) throw new RangeError('Разрешение поля превысило безопасный лимит шагов');
     return { points: points, steps: steps };
   }
 
   function canPlace(b, i) { var c = b.cells[i]; return !!c && c.st === 'open' && c.stack.length === 0; }
   function place(b, i, group, burn) {
     if (!canPlace(b, i)) return null;
+    if (!Array.isArray(group) || !group.length || group.length > MAXH || group.some(function (color) { return !Number.isInteger(color) || color < 0 || color >= COLORS.length; })) throw new TypeError('Некорректная группа плиток');
     b.cells[i].stack = group.slice();
     var r = resolve(b, burn); r.placed = i; return r;
   }
   function freeCells(b) { var o = []; b.cells.forEach(function (c, i) { if (c.st === 'open' && !c.stack.length) o.push(i); }); return o; }
 
   function randomGroup(rnd, ncol) {
-    ncol = ncol || 6;
+    ncol = ncol == null ? COLORS.length : Math.max(1, Math.min(COLORS.length, Math.floor(Number(ncol))));
+    rnd = typeof rnd === 'function' ? rnd : Math.random;
     var h = 2 + Math.floor(rnd() * 3), c1 = Math.floor(rnd() * ncol), g = [], i;
     var split = rnd() < 0.45 ? 1 + Math.floor(rnd() * (h - 1)) : h, c2 = (c1 + 1 + Math.floor(rnd() * (ncol - 1))) % ncol;
     for (i = 0; i < h; i++) g.push(i < split ? c1 : c2);
@@ -110,6 +116,7 @@
   }
   // Лучший ход: {g, cell, score, points, moves, burned}
   function bestMove(b, tray, burn) {
+    if (!b || !Array.isArray(b.cells) || !Array.isArray(tray)) throw new TypeError('Некорректное поле или лоток');
     var first = [], free = freeCells(b);
     tray.forEach(function (g, gi) {
       if (!g) return;
@@ -127,8 +134,8 @@
     first.sort(function (a, b) { return b.base - a.base; });
     // Two-ply search over the remaining tray: avoid locally attractive moves
     // that leave the other available groups unusable.
-    var limit = Math.min(64, first.length), best = null;
-    for (var fi = 0; fi < limit; fi++) {
+    var best = null;
+    for (var fi = 0; fi < first.length; fi++) {
       var candidate = first[fi], secondBest = evaluate(candidate.board, candidate.points, burn) + candidate.moves * 2 + 35;
       for (var gi = 0; gi < tray.length; gi++) {
         if (gi === candidate.g || !tray[gi]) continue;
@@ -156,8 +163,9 @@
   // Симуляция партии: возвращает { points, turns, log:[...], won, board }
   function simulate(b0, tray0, opt) {
     opt = opt || {};
-    var b = cloneBoard(b0), tray = tray0.map(function (g) { return g && g.slice(); }), rnd = rng(opt.seed || 1), points = opt.points || 0;
-    var goal = opt.goal || GOAL, maxTurns = opt.maxTurns || 80, log = [], turn = 0, burn = opt.burn || BURN, stuck = false;
+    if (!b0 || !Array.isArray(b0.cells) || !Array.isArray(tray0)) throw new TypeError('Некорректное поле или лоток для симуляции');
+    var b = cloneBoard(b0), tray = tray0.map(function (g) { return g && g.slice(); }), rnd = rng(opt.seed == null ? 1 : opt.seed), points = Math.max(0, Number(opt.points) || 0);
+    var goal = Math.max(1, Number(opt.goal) || GOAL), maxTurns = Math.max(1, Math.min(10000, Math.floor(Number(opt.maxTurns) || 80))), log = [], turn = 0, burn = opt.burn == null ? BURN : opt.burn, stuck = false;
     while (points < goal && turn < maxTurns) {
       if (tray.every(function (g) { return !g; })) tray = randomTray(rnd);
       var m = bestMove(b, tray, burn);
