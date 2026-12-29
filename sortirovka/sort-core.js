@@ -160,7 +160,7 @@
   // createSearch(state, cap, {reveal, w, maxNodes}) → { run(budget) → 'running'|'found'|'fail'|'limit', result }
   function createSearch(state, cap, opt) {
     opt = opt || {};
-    var reveal = !!opt.reveal, w = opt.w || 2.5, maxNodes = opt.maxNodes || 200000;
+    var reveal = !!opt.reveal, w = Math.max(1, Number(opt.w) || 2.5), maxNodes = Math.max(1000, Math.min(2000000, Number(opt.maxNodes) || 200000));
     var start = pack(state), goal = reveal ? hasRevealP : isSolvedP;
     var nodes = [{ s: start, g: 0, p: -1, m: null }], seen = {}, heap = new Heap(), expanded = 0;
     seen[key(start)] = 0; heap.push(heur(start) * w, 0);
@@ -170,6 +170,8 @@
       var n = 0;
       while (heap.size && n < budget) {
         var idx = heap.pop(), nd = nodes[idx];
+        // Ignore outdated heap entries after a shorter path replaced this state.
+        if (seen[key(nd.s)] !== nd.g) continue;
         if (goal(nd.s)) {
           var mv = [], t = idx;
           while (nodes[t].p >= 0) { mv.push(nodes[t].m); t = nodes[t].p; }
