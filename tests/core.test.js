@@ -124,6 +124,8 @@ const Flower = require('../flower-board/flower-core.js');
     assert.equal(clear.points, move.points, 'reported points must match the actual board transition');
   });
   assert.deepEqual(simulated, result.board, 'reported final board must match replayed moves');
+  assert.throws(() => Tetra.plan(board, [[[0, 0], [0, 0]]]), TypeError, 'duplicate cells in a piece must be rejected');
+  assert.throws(() => Tetra.plan(board, [[['x', 0]]]), TypeError, 'non-integer piece coordinates must be rejected');
 })();
 
 (function flowerOptimization() {
