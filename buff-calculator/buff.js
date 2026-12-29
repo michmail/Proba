@@ -531,11 +531,11 @@
     function calculateLoss() {
         if (!caveCapacityInput || !lossUnitsElement) return;
 
-        var caveCapacity = parseFloat(caveCapacityInput.value) || 0;
+        var caveCapacity = Math.max(0, parseFloat(caveCapacityInput.value) || 0);
         var powerPerUnit = tierPower[currentLossTier] || 0;
         var mmPerUnit = tierMM[currentLossTier] || 0;
         var efficiency = tierEfficiency[currentLossTier] || '0.00';
-        var lossUnits = Math.floor(caveCapacity);
+        var lossUnits = Math.max(0, Math.floor(caveCapacity));
         var lossTotalPower = lossUnits * powerPerUnit;
 
         lossUnitsElement.textContent = formatNumber(lossUnits);
@@ -573,11 +573,12 @@
 
         for (var i = 0; i < troopsForRecovery.length; i++) {
             var troop = troopsForRecovery[i];
+            var count = Math.max(0, Math.floor(Number(troop.count) || 0));
             var secretionPerUnit = tierSecretion[troop.tier] || 0;
-            totalSecretion += troop.count * secretionPerUnit;
+            totalSecretion += count * secretionPerUnit;
 
             var diamondRow = tierDiamondCostPrecomputed[troop.tier] || { costPerUnit: 0.4 };
-            totalDiamonds += troop.count * diamondRow.costPerUnit;
+            totalDiamonds += count * diamondRow.costPerUnit;
         }
 
         totalDiamonds = Math.ceil(totalDiamonds * 100) / 100;
