@@ -350,7 +350,7 @@ html::after {
 }
 @keyframes mivix-hero-x-axis-360 {
   from { transform: perspective(1400px) rotateX(0deg); }
-  to   { transform: perspective(1400px) rotateX(360deg); }
+  to   { transform: perspective(1400px) rotateX(-360deg); }
 }
 @media (max-width: 640px) {
   .hero-art img.mascot { width: min(360px, 94%); }
