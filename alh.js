@@ -238,16 +238,7 @@
       wrap.className = 'hero-logo-3d';
       img.parentNode.insertBefore(wrap, img);
       wrap.appendChild(img);
-      for (var layer = 18; layer >= 1; layer--) {
-        var side = d.createElement('img');
-        side.className = 'logo-depth';
-        side.src = img.src; side.alt = '';
-        side.setAttribute('aria-hidden', 'true');
-        side.decoding = 'async'; side.loading = 'eager';
-        side.style.transform = 'translateZ(' + (-layer * 1.15) + 'px)';
-        side.style.filter = 'brightness(' + (0.25 + (layer / 18) * 0.18) + ') saturate(.85)';
-        wrap.insertBefore(side, img);
-      }
+      // Убраны 18 дублирующих изображений логотипа: оставлен один исходный IMG.
     });
     $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; });
   })();
