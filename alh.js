@@ -227,9 +227,27 @@
       var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; img.alt = 'MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
       svg.parentNode.replaceChild(img, svg);
     });
-    $$('.hero-art .mascot').forEach(function (svg) {
-      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; img.alt = 'Логотип MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
-      svg.parentNode.replaceChild(img, svg);
+    $('.hero-art .mascot').forEach(function (source) {
+      var img = d.createElement('img');
+      img.className = 'mascot';
+      img.src = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo3d';
+      img.alt = 'Объёмный 3D-логотип VI-MIX';
+      img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
+      source.parentNode.replaceChild(img, source);
+      var wrap = d.createElement('div');
+      wrap.className = 'hero-logo-3d';
+      img.parentNode.insertBefore(wrap, img);
+      wrap.appendChild(img);
+      for (var layer = 18; layer >= 1; layer--) {
+        var side = d.createElement('img');
+        side.className = 'logo-depth';
+        side.src = img.src; side.alt = '';
+        side.setAttribute('aria-hidden', 'true');
+        side.decoding = 'async'; side.loading = 'eager';
+        side.style.transform = 'translateZ(' + (-layer * 1.15) + 'px)';
+        side.style.filter = 'brightness(' + (0.25 + (layer / 18) * 0.18) + ') saturate(.85)';
+        wrap.insertBefore(side, img);
+      }
     });
     $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; });
   })();
