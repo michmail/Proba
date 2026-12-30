@@ -180,24 +180,6 @@
 .tool-head .hex { --size:62px; }
 
 
-/* Hero mascot: continuous full 3D rotation with subtle depth and lighting */
-.hero-art { perspective: 1100px; perspective-origin: 50% 48%; }
-.hero-art .mascot {
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  transform-origin: 50% 52%;
-  filter: drop-shadow(0 22px 24px rgba(35,12,10,.24)) drop-shadow(0 0 20px rgba(213,150,78,.16));
-  animation: mivix-mascot-full-turn 14s cubic-bezier(.45,.05,.55,.95) infinite;
-}
-@keyframes mivix-mascot-full-turn {
-  0% { transform: perspective(900px) rotateY(0deg) rotateX(0deg) rotateZ(-1deg); }
-  25% { transform: perspective(900px) rotateY(90deg) rotateX(5deg) rotateZ(0deg); }
-  50% { transform: perspective(900px) rotateY(180deg) rotateX(0deg) rotateZ(1deg); }
-  75% { transform: perspective(900px) rotateY(270deg) rotateX(-5deg) rotateZ(0deg); }
-  100% { transform: perspective(900px) rotateY(360deg) rotateX(0deg) rotateZ(-1deg); }
-}
-/* Hero emblem rotation is intentionally enabled; see winter.css. */
-
 
 /* ---------- ФОРМА ПОДДЕРЖКИ ПРОЕКТА ---------- */
 .support-form { display: grid; gap: 12px; width: 100%; }
