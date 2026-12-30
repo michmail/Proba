@@ -18,6 +18,16 @@
         bulb.style.setProperty("--delay", (-Math.random() * 4).toFixed(2) + "s");
         bulb.style.setProperty("--speed", (1.7 + Math.random() * 2.5).toFixed(2) + "s");
         bulb.setAttribute("aria-label", "Лампочка гирлянды: нажмите для праздничного эффекта");
+        // Каждая лампочка самостоятельно и плавно меняет цвет, даже если её не нажимать.
+        let colorIndex = i % colors.length;
+        const cycleColor = () => {
+          let next = Math.floor(Math.random() * colors.length);
+          if (next === colorIndex) next = (next + 1) % colors.length;
+          colorIndex = next;
+          bulb.style.setProperty("--bulb", colors[colorIndex]);
+          window.setTimeout(cycleColor, 1900 + Math.random() * 2600);
+        };
+        window.setTimeout(cycleColor, 900 + Math.random() * 1800);
         bulb.addEventListener("click", () => {
           if (bulb.classList.contains("is-burst")) return;
           bulb.classList.add("is-burst");
@@ -34,7 +44,8 @@
           window.setTimeout(() => {
             bulb.classList.remove("is-burst");
             bulb.querySelectorAll(".mivix-spark").forEach(s => s.remove());
-            bulb.style.setProperty("--bulb", colors[Math.floor(Math.random() * colors.length)]);
+            colorIndex = Math.floor(Math.random() * colors.length);
+            bulb.style.setProperty("--bulb", colors[colorIndex]);
           }, 700);
         });
         garland.appendChild(bulb);
