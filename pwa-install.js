@@ -26,7 +26,7 @@
   if (last && Date.now() - last < COOLDOWN) return;
 
   function build() {
-    var logo = '<img class="logo" src="' + BASE + 'IMG_5798.jpeg?v=20261230-vi-mix4" alt="VI-MIX">';
+    var logo = '<img class="logo" src="' + BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5" alt="VI-MIX">';
     var close = '<button class="icon-btn" type="button" id="pwaClose" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="' + BASE + 'icons.svg#i-close"/></svg></button>';
     if (ios) {
       bar.innerHTML = '<div class="pwa-row">' + logo +
