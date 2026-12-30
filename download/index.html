@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Приложение MIVIX — актуальная версия</title>
-<meta name="description" content="Скачать актуальную версию приложения MIVIX для Android.">
+<title>Приложение VI-MIX — актуальная версия</title>
+<meta name="description" content="Скачать актуальную версию приложения VI-MIX для Android.">
 <meta name="theme-color" content="#f7f2e9">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/svg+xml" href="../icons/mivix-winter.svg?v=20261230">
-<link rel="apple-touch-icon" href="../icons/mivix-winter.svg?v=20261230">
+<link rel="icon" type="image/svg+xml" href="../icons/VI-MIX-winter.svg?v=20261230">
+<link rel="apple-touch-icon" href="../icons/VI-MIX-winter.svg?v=20261230">
 <link rel="stylesheet" href="../theme.css">
 <style>
 .download-page{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 18px 24px;text-align:center}
@@ -36,11 +36,11 @@
 <body>
 <main class="download-page">
   <section class="card download-card" aria-labelledby="downloadTitle">
-    <img class="download-logo" src="../icons/mivix-winter.svg?v=20261230" alt="MIVIX">
-    <h1 class="download-title" id="downloadTitle">MIVIX для Android</h1>
+    <img class="download-logo" src="../icons/VI-MIX-winter.svg?v=20261230" alt="VI-MIX">
+    <h1 class="download-title" id="downloadTitle">VI-MIX для Android</h1>
     <div class="download-actions">
-      <a class="btn" id="downloadApk" href="https://vi-mix.ru/updates/mivix/latest.apk" download="MIVIX.apk">Скачать актуальную версию</a>
-      <p class="download-version" id="downloadStatus" role="status" aria-live="polite">Официальная сборка MIVIX для Android.</p>
+      <a class="btn" id="downloadApk" href="https://vi-mix.ru/updates/VI-MIX/latest.apk" download="VI-MIX.apk">Скачать актуальную версию</a>
+      <p class="download-version" id="downloadStatus" role="status" aria-live="polite">Официальная сборка VI-MIX для Android.</p>
     </div>
     <nav class="download-secondary" aria-label="Навигация">
       <a href="../">На главную</a>
@@ -53,8 +53,8 @@
 (function(){
   var link = document.getElementById('downloadApk');
   var status = document.getElementById('downloadStatus');
-  var base = 'https://vi-mix.ru/updates/mivix/';
-  var cacheKey = 'mivix-download-meta-v1';
+  var base = 'https://vi-mix.ru/updates/VI-MIX/';
+  var cacheKey = 'VI-MIX-download-meta-v1';
   var ttl = 24 * 60 * 60 * 1000;
 
   function applyMeta(meta) {
@@ -62,7 +62,7 @@
     var code = Number(meta.versionCode);
     if (!version || !Number.isFinite(code) || code <= 0) throw new Error('Некорректные данные версии');
     link.href = base + 'latest.apk?v=' + encodeURIComponent(code) + '&t=' + Date.now();
-    link.download = 'MIVIX-' + version + '.apk';
+    link.download = 'VI-MIX-' + version + '.apk';
     status.textContent = 'Актуальная версия ' + version + ' · сборка ' + code + '.';
   }
 
