@@ -1,95 +1,171 @@
-/* MIVIX Winter / New Year seasonal layer — visual-only, safe for existing tools */
+/* MIVIX Winter layer v2 — decorations only; preserves the original component surfaces. */
 :root {
-  --mivix-winter-ice: #bfe9ff;
-  --mivix-winter-blue: #79bfe8;
-  --mivix-winter-gold: #f0c77b;
+  --mivix-ice: #c9efff;
+  --mivix-frost: rgba(215, 241, 255, .82);
 }
 
-/* Two lightweight snowfall layers; no DOM nodes and no pointer interception. */
-body::before,
-body::after {
+/* Snow stays in its own overlay; it no longer replaces body::before/after. */
+html::before,
+html::after {
   content: "";
   position: fixed;
   inset: -100vh 0 0;
   pointer-events: none;
-  z-index: 80;
+  z-index: 110;
   background-repeat: repeat;
   will-change: background-position;
 }
-body::before {
-  opacity: .48;
+html::before {
+  opacity: .56;
   background-image:
-    radial-gradient(3px 3px at 22px 32px, rgba(255,255,255,.95) 98%, transparent),
-    radial-gradient(2px 2px at 118px 76px, rgba(205,235,255,.9) 98%, transparent),
-    radial-gradient(3px 3px at 206px 154px, rgba(255,255,255,.85) 98%, transparent),
-    radial-gradient(2px 2px at 72px 218px, rgba(255,255,255,.9) 98%, transparent);
+    radial-gradient(3px 3px at 22px 32px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 118px 76px, #d9f1ff 98%, transparent),
+    radial-gradient(3px 3px at 206px 154px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 72px 218px, #fff 98%, transparent);
   background-size: 260px 280px;
-  animation: mivix-snow-fall 19s linear infinite;
+  animation: mivix-snow-fall-a 19s linear infinite;
 }
-body::after {
-  opacity: .28;
+html::after {
+  opacity: .34;
   background-image:
-    radial-gradient(4px 4px at 54px 62px, rgba(255,255,255,.9) 98%, transparent),
-    radial-gradient(3px 3px at 178px 190px, rgba(185,225,255,.9) 98%, transparent),
-    radial-gradient(2px 2px at 238px 110px, rgba(255,255,255,.9) 98%, transparent);
+    radial-gradient(4px 4px at 54px 62px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 178px 190px, #c8eaff 98%, transparent),
+    radial-gradient(2px 2px at 238px 110px, #fff 98%, transparent);
   background-size: 340px 360px;
-  animation: mivix-snow-fall 29s linear infinite;
+  animation: mivix-snow-fall-b 29s linear infinite;
 }
-@keyframes mivix-snow-fall {
-  from { background-position: 0 -20vh; }
-  to { background-position: 34px 120vh; }
+@keyframes mivix-snow-fall-a { from { background-position: 0 -20vh; } to { background-position: 34px 120vh; } }
+@keyframes mivix-snow-fall-b { from { background-position: 0 -30vh; } to { background-position: -28px 120vh; } }
+
+/* Keep all existing navigation and content panels opaque. */
+.nav {
+  background: var(--panel) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 3px 0 rgba(180, 218, 241, .48), 0 8px 26px rgba(35, 91, 125, .09);
 }
 
-/* Discreet festive lights along the existing navigation, without changing its layout. */
-header.nav {
-  box-shadow: inset 0 3px 0 rgba(180, 218, 241, .48), 0 8px 26px rgba(35, 91, 125, .07);
+/* A real, individually animated string of lights is added by winter.js. */
+.mivix-garland {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 23px;
+  pointer-events: none;
+  overflow: visible;
 }
-header.nav::before {
+.mivix-garland::before {
   content: "";
   position: absolute;
-  z-index: 4;
-  top: 1px;
-  left: 18px;
-  right: 18px;
-  height: 9px;
+  left: 2%;
+  right: 2%;
+  top: 5px;
+  height: 13px;
+  border-top: 2px solid #536a78;
+  border-radius: 50%;
+  transform: rotate(.2deg);
+  opacity: .9;
+}
+.mivix-bulb {
+  --bulb: #ef5260;
+  position: absolute;
+  top: 3px;
+  left: var(--x);
+  width: 18px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 48% 48%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  -webkit-tap-highlight-color: transparent;
+}
+.mivix-bulb::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 6px;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: #64727c;
+}
+.mivix-bulb::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 14px;
+  height: 16px;
+  border-radius: 48% 48% 55% 55%;
+  background: var(--bulb);
+  box-shadow: 0 0 3px 1px color-mix(in srgb, var(--bulb) 65%, transparent);
+  animation: mivix-bulb-glow var(--speed, 2.8s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes mivix-bulb-glow {
+  0%, 18%, 100% { filter: brightness(.58); box-shadow: 0 0 2px 1px color-mix(in srgb, var(--bulb) 50%, transparent); transform: scale(.88); }
+  45%, 72% { filter: brightness(1.55); box-shadow: 0 0 8px 4px color-mix(in srgb, var(--bulb) 70%, transparent), 0 0 20px 8px color-mix(in srgb, var(--bulb) 35%, transparent); transform: scale(1.12); }
+}
+.mivix-bulb:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mivix-bulb.is-burst { pointer-events: none; }
+.mivix-bulb.is-burst::after { animation: mivix-pop .22s ease-out forwards; }
+@keyframes mivix-pop { to { opacity: 0; transform: scale(2.4); filter: brightness(2); } }
+.mivix-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow: 0 0 8px 2px var(--spark);
+  pointer-events: none;
+  animation: mivix-spark-pop .65s ease-out forwards;
+}
+@keyframes mivix-spark-pop {
+  from { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(.15); }
+}
+.mivix-bulb.is-burst::before { opacity: 0; }
+
+/* Frost and little snowdrifts decorate surfaces without making them translucent. */
+.tool, .card, .pricing-panel, .download-card {
+  background-image: none;
+  background-color: var(--panel);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.tool, .card, .pricing-panel, .download-card { position: relative; }
+.mivix-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(circle, #e85c69 0 3px, transparent 3.8px) 0 0 / 58px 9px repeat-x,
-    radial-gradient(circle, #e8c46e 0 3px, transparent 3.8px) 15px 0 / 58px 9px repeat-x,
-    radial-gradient(circle, #70b9e8 0 3px, transparent 3.8px) 30px 0 / 58px 9px repeat-x,
-    radial-gradient(circle, #80c78a 0 3px, transparent 3.8px) 45px 0 / 58px 9px repeat-x;
-  filter: drop-shadow(0 1px 3px rgba(255,255,255,.3));
+    radial-gradient(ellipse 42px 12px at 0 0, rgba(255,255,255,.78), transparent 76%),
+    radial-gradient(ellipse 46px 13px at 100% 100%, rgba(205,235,250,.72), transparent 76%),
+    linear-gradient(120deg, rgba(255,255,255,.34), transparent 12%) top left / 100% 5px no-repeat,
+    linear-gradient(300deg, rgba(255,255,255,.25), transparent 14%) bottom right / 100% 5px no-repeat;
+  opacity: .9;
 }
-
-/* Winter glow on the home hero, preserving the existing palette and component styles. */
+.tool:hover { box-shadow: var(--shadow), inset 0 0 0 1px rgba(177,224,247,.7); }
 .hero {
   background-image:
-    radial-gradient(ellipse at 78% 12%, rgba(143, 205, 239, .16), transparent 42%),
-    radial-gradient(ellipse at 12% 78%, rgba(255, 255, 255, .10), transparent 38%);
+    radial-gradient(ellipse at 78% 12%, rgba(143,205,239,.16), transparent 42%),
+    radial-gradient(ellipse at 12% 78%, rgba(255,255,255,.10), transparent 38%);
 }
-.hero-badge {
-  border-color: color-mix(in srgb, var(--line, #d8dce2) 72%, #9ccfea);
-}
+.hero-badge { border-color: color-mix(in srgb, var(--line, #d8dce2) 72%, #9ccfea); }
 .hero-badge .dot {
   background: #8bc9ec;
-  box-shadow: 0 0 0 3px rgba(139, 201, 236, .2), 0 0 14px rgba(139, 201, 236, .55);
+  box-shadow: 0 0 0 3px rgba(139,201,236,.2), 0 0 14px rgba(139,201,236,.55);
 }
-.hero-title .accent {
-  text-shadow: 0 3px 18px rgba(121, 191, 232, .18);
-}
-
-/* Snowy glint on existing cards; no dimensions, controls, or interaction changed. */
-.tool,
-.card,
-.pricing-panel,
-.download-card {
-  background-image: linear-gradient(135deg, rgba(219, 241, 255, .055), transparent 42%);
-}
-.tool:hover {
-  box-shadow: 0 12px 28px rgba(74, 145, 190, .14);
-}
+.hero-title .accent { text-shadow: 0 3px 18px rgba(121,191,232,.18); }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after { animation: none !important; }
+  html::before, html::after, .mivix-bulb::after { animation: none !important; }
 }
