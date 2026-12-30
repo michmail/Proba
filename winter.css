@@ -305,26 +305,23 @@ html::after {
   body { background-size: min(68vw, 300px) auto, 100% 400px; background-position: center 140px, center top; }
   .hero-art .mascot { width: min(340px, 92%); }
 }
-/* Hero emblem rotation is intentionally enabled; see final X-axis animation below. */
-
-
-/* MAIN HERO: one authoritative full 360-degree X-axis animation for the new VI-MIX 3D emblem. */
+/* 3D emblem turns left-to-right around the vertical axis (Y), not top-to-bottom. */
 .hero-art { perspective: 1400px; perspective-origin: 50% 50%; }
 .hero-art img.mascot {
-  display: block;
-  width: min(440px, 100%);
-  max-height: 460px;
-  object-fit: contain;
-  transform-style: preserve-3d;
-  transform-origin: 50% 50%;
-  backface-visibility: visible;
-  animation: mivix-hero-x-axis-360 10s linear infinite !important;
-  will-change: transform;
+  display:block;
+  width:min(440px,100%);
+  max-height:460px;
+  object-fit:contain;
+  transform-style:preserve-3d;
+  transform-origin:50% 50%;
+  backface-visibility:visible;
+  animation:mivix-hero-y-axis-360 10s linear infinite !important;
+  will-change:transform;
 }
-@keyframes mivix-hero-x-axis-360 {
-  from { transform: perspective(1400px) rotateX(0deg); }
-  to   { transform: perspective(1400px) rotateX(-360deg); }
+@keyframes mivix-hero-y-axis-360 {
+  from { transform:perspective(1400px) rotateY(0deg); }
+  to { transform:perspective(1400px) rotateY(-360deg); }
 }
-@media (max-width: 640px) {
-  .hero-art img.mascot { width: min(360px, 94%); }
+@media (max-width:640px) {
+  .hero-art img.mascot { width:min(360px,94%); }
 }
