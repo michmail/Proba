@@ -201,3 +201,8 @@
   transform-style: preserve-3d;
   backface-visibility: visible;
 }
+
+
+/* Hero logo container dimensions for the layered 3D object. */
+.hero-art .hero-logo-3d { width:min(420px,100%);margin-inline:auto; }
+.hero-art .hero-logo-3d .mascot { width:100%;height:100%; }
