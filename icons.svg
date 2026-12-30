@@ -6,7 +6,7 @@
 
   <!-- ===== Логотип (цветной) ===== -->
   <symbol id="logo" viewBox="0 0 512 512">
-    <image href="icons/mivix-winter.svg?v=20261230" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/>
+    <image href="IMG_5798.jpeg?v=20261230-vi-mix3d" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/>
   </symbol>  <!-- ===== Интерфейс ===== -->
   <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></g></symbol>
   <symbol id="i-tools" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.100L3 17.700 6.300 21l6.300-6.300a4 4 0 0 0 5.100-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></g></symbol>
