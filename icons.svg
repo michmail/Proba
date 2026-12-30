@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <!-- Ant Legion Helper — набор иконок. Использование: <svg class="i"><use href="icons.svg#i-home"/>
-  <symbol id="mivix-logo" viewBox="0 0 100 100"><defs><linearGradient id="mivixGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".52" stop-color="#536dfe"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="#10162b" stroke="url(#mivixGradient)" stroke-width="5"/><path d="M20 70V30h10l20 24 20-24h10v40H68V47L50 68 32 47v23z" fill="url(#mivixGradient)"/><path d="M20 76h60" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="logo" viewBox="0 0 512 512"><image href="IMG_5798.jpeg?v=20261230-vi-mix4" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+  <symbol id="mivix-logo" viewBox="0 0 512 512"><image href="6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+  <symbol id="logo" viewBox="0 0 512 512"><image href="6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
 </svg>
        Линейные иконки (i-*) берут цвет из currentColor. -->  <!-- ===== Интерфейс ===== -->
   <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></g></symbol>
