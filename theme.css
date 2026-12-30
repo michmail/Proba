@@ -554,8 +554,6 @@ button:not(.btn):active,.icon-btn:active,input[type="button"]:active,input[type=
 body::before{opacity:.2}body::after{background:radial-gradient(55% 40% at 90% 0%,rgba(106,87,239,.18),transparent 72%),radial-gradient(50% 40% at 0% 40%,rgba(34,211,238,.09),transparent 70%)}
 .brand .logo{filter:drop-shadow(0 3px 10px rgba(101,79,226,.3));animation:mivix-spin 18s linear infinite}
 @keyframes mivix-spin{to{transform:rotate(360deg)}}
-.hero-art .mascot{animation:mivix-turn 12s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 18px 34px rgba(76,63,200,.22))}
-@keyframes mivix-turn{0%,100%{transform:rotateY(-18deg) rotateZ(-3deg)}50%{transform:rotateY(18deg) rotateZ(3deg)}}
 .walkers,.ant3d,.ant-mascot,.mascot-ant{display:none!important}
 .btn{--b1:#9580ff;--b2:#5b45d6;--edge:#40309f;--on:#fff}.btn-leaf{--b1:#4e9be8;--b2:#2868b8;--edge:#19477f;--on:#fff}
 .hex{--h1:#9b83ff;--h2:#5b45d6;--he:#40309f;--hi:#fff}.hex--leaf{--h1:#69b5ff;--h2:#3679c9;--he:#245b9b}
@@ -566,7 +564,7 @@ body::before{opacity:.2}body::after{background:radial-gradient(55% 40% at 90% 0%
 @media(max-width:700px){.mivix-cookie{display:block;padding:16px}.mivix-cookie-actions{margin-top:12px}.mivix-cookie-actions button{flex:1}}
 
 .brand img.logo{width:40px;height:40px;object-fit:cover;border-radius:12px;filter:drop-shadow(0 3px 9px rgba(0,0,0,.32));animation:mivix-spin 18s linear infinite}
-.hero-art img.mascot{display:block;width:min(100%,420px);height:auto;object-fit:contain;border-radius:28px;animation:mivix-turn 12s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.32))}
+.hero-art img.mascot{display:block;width:min(100%,420px);height:auto;object-fit:contain;border-radius:28px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.32))}
 .pwa-row img.logo{width:42px;height:42px;object-fit:cover;border-radius:11px}
 
 /* MIVIX app palette: obsidian, crimson and warm gold */
