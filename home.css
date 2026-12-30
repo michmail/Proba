@@ -196,9 +196,7 @@
   75% { transform: perspective(900px) rotateY(270deg) rotateX(-5deg) rotateZ(0deg); }
   100% { transform: perspective(900px) rotateY(360deg) rotateX(0deg) rotateZ(-1deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-art .mascot { animation: none !important; }
-}
+/* Hero emblem rotation is intentionally enabled; see winter.css. */
 
 
 /* ---------- ФОРМА ПОДДЕРЖКИ ПРОЕКТА ---------- */
