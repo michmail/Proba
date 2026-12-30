@@ -1,7 +1,7 @@
 {
-  "name": "MIVIX — платформа игровых инструментов",
-  "short_name": "MIVIX",
-  "description": "Игровые помощники, калькуляторы, справочники и интерактивные инструменты MIVIX",
+  "name": "VI-MIX — платформа игровых инструментов",
+  "short_name": "VI-MIX",
+  "description": "Игровые помощники, калькуляторы, справочники и интерактивные инструменты VI-MIX",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,7 +11,7 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "icons/mivix-winter.svg?v=20261230",
+      "src": "icons/VI-MIX-winter.svg?v=20261230",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
