@@ -26,7 +26,7 @@
   if (last && Date.now() - last < COOLDOWN) return;
 
   function build() {
-    var logo = '<img class="logo" src="' + BASE + 'IMG_5798.jpeg" alt="MIVIX">';
+    var logo = '';
     var close = '<button class="icon-btn" type="button" id="pwaClose" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="' + BASE + 'icons.svg#i-close"/></svg></button>';
     if (ios) {
       bar.innerHTML = '<div class="pwa-row">' + logo +
