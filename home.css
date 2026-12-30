@@ -195,3 +195,9 @@
 .support-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); color: var(--ink); font-size: .88rem; line-height: 1.45; }
 .support-note[data-state="error"] { color: #b42318; }
 .support-note[hidden] { display: none; }
+
+/* Large VI-MIX hero logo is the only rotating brand mark. */
+.hero-art .mascot {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
