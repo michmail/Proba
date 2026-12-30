@@ -201,31 +201,6 @@
   }
 
 
-  /* VI-MIX: build a real extruded 3D logo from the original transparent artwork. */
-  (function buildHeroLogo3D() {
-    var model = $('.hero-logo-3d');
-    if (!model || model.dataset.depthBuilt === 'true') return;
-    var front = $('.mascot', model);
-    if (!front) return;
-    var depth = 22;
-    model.dataset.depthBuilt = 'true';
-    model.style.setProperty('--logo-depth', depth + 'px');
-    for (var i = 1; i <= depth; i++) {
-      var side = front.cloneNode(false);
-      side.removeAttribute('alt');
-      side.setAttribute('aria-hidden', 'true');
-      side.className = 'logo-depth';
-      side.style.setProperty('--slice-z', '-' + i + 'px');
-      side.style.setProperty('--slice-shade', String(.34 + .22 * (i / depth)));
-      model.insertBefore(side, front);
-    }
-    var back = front.cloneNode(false);
-    back.removeAttribute('alt');
-    back.setAttribute('aria-hidden', 'true');
-    back.className = 'logo-back';
-    model.appendChild(back);
-  })();
-
   /* MIVIX brand and metadata */
   (function applyMivix() {
     var walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
