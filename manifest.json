@@ -8,13 +8,5 @@
   "orientation": "portrait-primary",
   "background_color": "#090809",
   "theme_color": "#b51e32",
-  "lang": "ru",
-  "icons": [
-    {
-      "src": "IMG_5798.jpeg?v=20261230-vi-mix3d",
-      "sizes": "any",
-      "type": "image/jpeg",
-      "purpose": "any"
-    }
-  ]
+  "lang": "ru"
 }
