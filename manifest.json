@@ -11,15 +11,9 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "icons/mivix-winter.svg",
+      "src": "icons/mivix-winter.svg?v=20261230",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "IMG_5798.jpeg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
