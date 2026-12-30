@@ -224,14 +224,14 @@
       });
     });
     $$('svg.logo').forEach(function (svg) {
-      var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
+      var img = d.createElement('img'); img.className = 'logo'; img.src = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; img.alt = 'MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
       svg.parentNode.replaceChild(img, svg);
     });
     $$('.hero-art .mascot').forEach(function (svg) {
-      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + 'IMG_5798.jpeg'; img.alt = 'Логотип MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
+      var img = d.createElement('img'); img.className = 'mascot'; img.src = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; img.alt = 'Логотип MIVIX'; img.decoding = 'async'; img.loading = 'eager'; img.fetchPriority = 'high';
       svg.parentNode.replaceChild(img, svg);
     });
-    $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + 'IMG_5798.jpeg'; });
+    $$('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (link) { link.href = BASE + '6D34613C-6844-40DC-8A34-581895D93165.png?v=20261230-logo5'; });
   })();
 
   (function cookieConsent() {
