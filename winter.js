@@ -8,7 +8,7 @@
       garland.className = "mivix-garland";
       garland.setAttribute("aria-label", "Новогодняя гирлянда");
       garland.setAttribute("role", "group");
-      const count = Math.max(12, Math.min(24, Math.floor(nav.clientWidth / 48)));
+      const count = Math.max(11, Math.min(17, Math.floor(nav.clientWidth / 66)));
       for (let i = 0; i < count; i++) {
         const bulb = document.createElement("button");
         bulb.type = "button";
