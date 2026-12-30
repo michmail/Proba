@@ -193,3 +193,144 @@ html::after {
 @media (prefers-reduced-motion: reduce) {
   html::before, html::after, .mivix-bulb::after { animation: none !important; }
 }
+
+/* Winter visual pass 3: visible snowfall, decorated surfaces and a quiet tree in the distance. */
+body {
+  background-image:
+    url("icons/winter-tree.svg?v=20261230"),
+    radial-gradient(ellipse at 50% 2%, rgba(116,181,222,.12), transparent 43%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center 115px, center top;
+  background-size: min(42vw, 390px) auto, 100% 520px;
+  background-attachment: fixed, scroll;
+}
+html::before {
+  opacity: .78;
+  background-image:
+    radial-gradient(3px 3px at 22px 32px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 118px 76px, #e4f6ff 98%, transparent),
+    radial-gradient(3px 3px at 206px 154px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 72px 218px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 160px 245px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 238px 35px, #d8efff 98%, transparent);
+  background-size: 260px 280px;
+  animation: mivix-snow-fall-a 15s linear infinite;
+}
+html::after {
+  opacity: .52;
+  background-image:
+    radial-gradient(4px 4px at 54px 62px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 178px 190px, #dff3ff 98%, transparent),
+    radial-gradient(2px 2px at 238px 110px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 112px 285px, #fff 98%, transparent);
+  background-size: 340px 360px;
+  animation: mivix-snow-fall-b 22s linear infinite;
+}
+
+/* Small, hanging bulbs with a curved wire, not large floating dots. */
+.mivix-garland { height: 19px; top: 0; }
+.mivix-garland::before {
+  top: 3px;
+  height: 17px;
+  border-top: 1.5px solid #536a78;
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 -1px 2px rgba(255,255,255,.16);
+}
+.mivix-bulb {
+  width: 14px;
+  height: 20px;
+  top: 2px;
+}
+.mivix-bulb::before {
+  left: 5px;
+  width: 5px;
+  height: 5px;
+}
+.mivix-bulb::after {
+  left: 2px;
+  top: 4px;
+  width: 10px;
+  height: 14px;
+  border-radius: 48% 48% 45% 45% / 38% 38% 62% 62%;
+  background:
+    radial-gradient(ellipse at 31% 20%, rgba(255,255,255,.98) 0 7%, rgba(255,255,255,.55) 12%, transparent 28%),
+    radial-gradient(ellipse at 48% 72%, color-mix(in srgb, var(--bulb) 75%, #fff 25%), transparent 58%),
+    linear-gradient(115deg, color-mix(in srgb, var(--bulb) 48%, #fff), var(--bulb) 42%, color-mix(in srgb, var(--bulb) 62%, #000) 100%);
+  box-shadow:
+    inset 1px 1px 2px rgba(255,255,255,.8),
+    inset -1px -2px 3px rgba(0,0,0,.25),
+    0 0 4px 1px color-mix(in srgb, var(--bulb) 72%, transparent),
+    0 0 11px 4px color-mix(in srgb, var(--bulb) 54%, transparent),
+    0 0 22px 7px color-mix(in srgb, var(--bulb) 30%, transparent);
+}
+
+/* The hero artwork is a transparent, dimensional emblem: ant, M/V and orbit are not baked into a backdrop. */
+.hero-art { perspective: 1250px; perspective-origin: 50% 46%; }
+.hero-art .mascot {
+  display: block;
+  width: min(420px, 100%);
+  max-height: 440px;
+  object-fit: contain;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  transform-origin: 50% 50%;
+  filter:
+    drop-shadow(0 3px 0 rgba(96,18,28,.8))
+    drop-shadow(0 6px 0 rgba(57,9,18,.75))
+    drop-shadow(0 9px 0 rgba(25,6,12,.55))
+    drop-shadow(0 20px 25px rgba(0,0,0,.42))
+    drop-shadow(0 0 24px rgba(237,173,73,.2));
+  animation: mivix-mascot-full-turn 18s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes mivix-mascot-full-turn {
+  0% { transform: rotateY(0deg) rotateX(0deg) rotateZ(-1deg); }
+  25% { transform: rotateY(90deg) rotateX(4deg) rotateZ(0deg); }
+  50% { transform: rotateY(180deg) rotateX(0deg) rotateZ(1deg); }
+  75% { transform: rotateY(270deg) rotateX(-4deg) rotateZ(0deg); }
+  100% { transform: rotateY(360deg) rotateX(0deg) rotateZ(-1deg); }
+}
+
+/* Snow caps and frost glints on buttons and cards, while keeping their original solid fill. */
+.btn, .nav-link, .icon-btn, .tool, .card, .pricing-panel, .download-card {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after, .nav-link::after, .icon-btn::after,
+.tool::after, .card::after, .pricing-panel::after, .download-card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 3px;
+  right: 3px;
+  top: 0;
+  height: 5px;
+  border-radius: 0 0 60% 60%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.88) 12%, rgba(216,241,255,.9) 50%, rgba(255,255,255,.75) 88%, transparent);
+  filter: drop-shadow(0 2px 2px rgba(170,215,244,.28));
+  opacity: .82;
+}
+.btn::before, .nav-link::before, .icon-btn::before,
+.tool::before, .card::before, .pricing-panel::before, .download-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: 8px;
+  top: 3px;
+  width: 4px;
+  height: 7px;
+  background: #eaf7ff;
+  border-radius: 0 0 4px 4px;
+  box-shadow: -18px 1px 0 -1px rgba(255,255,255,.8), -42px 0 0 -1px rgba(226,244,255,.75);
+  opacity: .75;
+}
+.tool, .card, .pricing-panel, .download-card { overflow: hidden; }
+
+@media (max-width: 640px) {
+  body { background-size: min(68vw, 300px) auto, 100% 400px; background-position: center 140px, center top; }
+  .hero-art .mascot { width: min(340px, 92%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .mascot { animation: none !important; }
+}
