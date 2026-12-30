@@ -8,5 +8,13 @@
   "orientation": "portrait-primary",
   "background_color": "#090809",
   "theme_color": "#b51e32",
-  "lang": "ru"
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icons/favicon.svg?v=20261230-vi-mix4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
