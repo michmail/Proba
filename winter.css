@@ -331,6 +331,27 @@ html::after {
   body { background-size: min(68vw, 300px) auto, 100% 400px; background-position: center 140px, center top; }
   .hero-art .mascot { width: min(340px, 92%); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-art .mascot { animation: none !important; }
+/* Hero emblem rotation is intentionally enabled; see final X-axis animation below. */
+
+
+/* MAIN HERO: use the new 3D winter MIVIX emblem and make a complete X-axis turn.
+   This explicit final rule overrides old theme animations and reduced-motion fallbacks. */
+.hero-art { perspective: 1400px; perspective-origin: 50% 50%; }
+.hero-art img.mascot {
+  display: block;
+  width: min(440px, 100%);
+  max-height: 460px;
+  object-fit: contain;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  backface-visibility: visible;
+  animation: mivix-hero-x-axis-360 10s linear infinite !important;
+  will-change: transform;
+}
+@keyframes mivix-hero-x-axis-360 {
+  from { transform: perspective(1400px) rotateX(0deg); }
+  to   { transform: perspective(1400px) rotateX(360deg); }
+}
+@media (max-width: 640px) {
+  .hero-art img.mascot { width: min(360px, 94%); }
 }
